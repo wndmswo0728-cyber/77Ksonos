@@ -337,6 +337,13 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   order and values were right, coordinates one node off. The NIT.N boxes were therefore one row toward the gate (tunnel-side row
   left empty): TEST NITREAD 300 K PGM netcharge -1.0139e-14 vs -8.357e-15, VT(1e-9 A) ~3.63 vs 3.068 V; 77 K ERS +6.3 %. Both
   NITREAD results are INVALID (not a test of the method). Script not fixed (not requested); correct pairing is n k <-> c k+1.
+- FULL STATIC READ DECKS (not run): atlas/V3/SONOS/{300,77}/SONOS_READ_<T>K.in from atlas/V3/SONOS/make_read_decks.py (only set temp
+  differs). Header = SONOS_PE_<T>K.in with the 3 stack MATERIAL lines semiconductor -> insulator (TEST Bb form); LOADs the initial/PGM/ERS
+  .str saved by SONOS_PE_<T>K.in (all saved at Vg 0, VD 0) and reads the ORIGINAL ranges (initial -1 -> 6, PGM 1 -> 8, ERS -2 -> 7 V);
+  drain to 0.1 V in small steps at Vg 0 first, then the gate to the start voltage (not logged). Logs STATIC_SONOS_{initial,PGM,ERS}_
+  ..._temp_<T>|.log. check_deck: only the expected external-LOAD flags (it does not know the bias of external files). Pass: 300 K =
+  original static reads (1e-9 A VT initial/PGM/ERS 0.2455/3.0679/1.3146 V, gm 0.6073/3.4290/1.6770 V, max gm 2.445e-5, netcharge
+  -8.3566e-15 / -3.2081e-15); 77 K all three sweeps complete, max gm ~1.92e-4, ERS VT_gm ~1.7837 V (TEST B), PGM ~2.40 V (77fix).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

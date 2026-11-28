@@ -1,0 +1,314 @@
+# TEST NITREAD 77 K: 77 K ERS state (77fix run) rebuilt with NIT.N and read statically.
+			
+# (c) Silvaco Inc., 2015
+assign name=xs n.value=1.0e-14 ratio=0.1
+
+
+go atlas simflags="-160 -P 6"
+TITLE planar device simulation
+# SONOS P/E, one deck per temperature (only set temp differs between SONOS_PE_77K.in and SONOS_PE_300K.in).
+# Changes vs the original SONOS_PRG_ERS.in and their reasons: CHANGES_KO.md
+#
+set Nsub=1e17
+set Tbox=0.003
+set Nnit=5e19
+set Enit=1.2
+set toxide=sio2  
+#sio2,al2o3, hfo2
+set cwf=4.05
+
+set Ttox=0.008	
+set Tnit=0.007
+set Lgate=1
+set vcgate=16
+set ecgate=-12
+set Tpg=0.08
+
+set TPGM=1.0e-4
+set TERS=5.0e-4
+set Retime=3e8
+set temp=77
+
+set Ltotal=$Lgate*3
+set Lgate_mid=$Ltotal/2
+set Lgate_left=$Lgate_mid - $Lgate/2
+set Lgate_right=$Lgate_mid + $Lgate/2
+
+set Lsc = $Lgate_left*2/3		
+set Ldc = $Ltotal - $Lsc
+set Ls  = $Lgate_left - 0.005
+set Ld  = $Lgate_right + 0.005
+
+mesh   width = 1	
+
+x.mesh loc=0.0   spac=$Lgate*0.25
+x.mesh loc=@Lgate_left   spac=$Lgate*0.05
+x.mesh loc=@Lgate_mid    spac=$Lgate*0.05
+x.mesh loc=@Lgate_right  spac=$Lgate*0.05
+x.mesh loc=@Ltotal   spac=$Lgate*0.25
+
+
+y.mesh loc=-$Tpg-$Ttox-$Tnit-$Tbox        spac=0.1
+y.mesh loc=-$Tpg*0.1-$Ttox-$Tnit-$Tbox    spac=$Ttox*2
+y.mesh loc=-$Ttox-$Tnit-$Tbox             spac=$Ttox/10
+y.mesh loc=-$Tnit-$Tbox                   spac=$Ttox/10
+y.mesh loc=-$Tbox                         spac=$Tbox/10
+y.mesh loc=0                              spac=$Tbox/100
+y.mesh loc=0.01   spac=0.003
+y.mesh loc=0.02   spac=0.005
+y.mesh loc=0.05   spac=0.01
+y.mesh loc=0.1    spac=0.1
+y.mesh loc=0.4    spac=0.5
+
+region number=1  y.min=-$Tpg-$Ttox-$Tnit-$Tbox  material=air
+region number=2  x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tpg-$Ttox-$Tnit-$Tbox y.max=-$Ttox-$Tnit-$Tbox material=conductor
+
+#Oxide on the nitride
+region number=3  x.min=@Lgate_left x.max=@Lgate_right y.min=-$Ttox-$Tnit-$Tbox y.max=-$Tnit-$Tbox material=$toxide
+
+#nitride
+region number=4  x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tnit-$Tbox y.max=-$Tbox material=nitride
+
+#Oxide under the nitride
+region number=5  x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tbox y.max=0  material=oxide
+
+#Substrate
+region number=6  y.min=0   material=silicon
+
+
+electrode name=cgate x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tpg-$Ttox-$Tnit-$Tbox y.max=-$Ttox-$Tnit-$Tbox
+electrode name=source x.min=0.0 x.max=@Lsc y.min=0 y.max=0 
+electrode name=drain  x.min=@Ldc x.max=@Ltotal y.min=0  y.max=0 
+electrode name=substrate bottom
+
+doping uniform conc=@Nsub p.type reg=6
+doping uniform conc=1e21 n.type reg=2
+doping gauss n.type conc=5e20 char=0.03 lat.char=0.005 reg=6 x.r=@Ls
+doping gauss n.type conc=5e20 char=0.03 lat.char=0.005 reg=6 x.l=@Ld
+
+interface n.i dynasonos
+
+#top oxide
+material material=$toxide semiconductor taun0=1.0 taup0=1.0 mc=0.3 mv=1.0 nc300=1e19 nv300=1e19 ni.min=1e-60
+#bottom oxide
+material material=oxide semiconductor taun0=1.0 taup0=1.0 mc=0.3 mv=1.0 nc300=1e19 nv300=1e19 ni.min=1e-60
+
+material material=nitride semiconductor nc300=1e19 nv300=1e19 mun=1.0e-1 mup=1.0e-2 mc=1.0 mv=1.0 taun0=1.0 taup0=1.0 ni.min=1e-60
+
+# MODELS with temperature= before CONTACT/METHOD (manual 2.5.2 order); in the original position 77 K was only partly applied
+models srh temperature=@temp
+
+contact name=cgate workf=$cwf		
+
+nitridecharge nt.p=1.0e19 nt.n=@Nnit tau.n=1.0e-4 tau.p=1.0e-4 elec.depth=@Enit hole.depth=@Enit sigmat.n=$xs sigman.p=0.0 sigmap.n=0.0
+
+method carriers=2
+
+probe name=netcharge sonos.charge integrate x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tnit-$Tbox y.max=-$Tbox
+
+######## ERS at 77 K: trapped charge of 77fix SONOS_ERS .str copied with SOLVE NIT.N/NIT.P, then a static read ####
+models srh ^pf.nitride temperature=@temp
+solve init
+solve prev
+log outf=NITREAD_ERS_T77K_inject.log
+# pass 25 %
+solve nit.n=1.7186e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=1.8439e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=1.8530e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=8.4507e+13 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=2.9405e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=2.0349e+13 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=1.1909e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=9.0121e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=3.6137e+13 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=1.6165e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=1.7102e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=9.6284e+13 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=2.1131e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=2.7889e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=1.9392e+16 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=2.6584e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=4.2957e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=2.2172e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=3.2150e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=6.3868e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=4.7825e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=3.7308e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=9.2050e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=7.0736e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=4.1410e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=1.2879e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=9.9768e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=4.3726e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=1.7470e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=1.3289e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=4.3509e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=2.2817e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=1.6676e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=4.0111e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=2.7083e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=1.7608e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=3.3089e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=1.7270e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=6.8158e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=2.2305e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=1.0884e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=5.6239e+14 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=7.9859e+13 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=1.4596e+11 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=2.0223e+12 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00345 nit.ymax=-0.00309
+# pass 50 %
+solve nit.n=3.4371e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=3.6877e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=3.7060e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=1.6901e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=5.8811e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=4.0699e+13 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=2.3819e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=1.8024e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=7.2274e+13 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=3.2330e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=3.4205e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=1.9257e+14 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=4.2261e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=5.5778e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=3.8783e+16 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=5.3167e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=8.5914e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=4.4345e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=6.4300e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=1.2774e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=9.5650e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=7.4615e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=1.8410e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=1.4147e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=8.2821e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=2.5757e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=1.9954e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=8.7453e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=3.4940e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=2.6578e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=8.7019e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=4.5635e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=3.3352e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=8.0221e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=5.4165e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=3.5215e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=6.6178e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=3.4540e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=1.3632e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=4.4610e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=2.1767e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=1.1248e+15 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=1.5972e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=2.9192e+11 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=4.0445e+12 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00345 nit.ymax=-0.00309
+# pass 75 %
+solve nit.n=5.1557e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=5.5316e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=5.5590e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=2.5352e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=8.8216e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=6.1048e+13 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=3.5728e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=2.7036e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=1.0841e+14 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=4.8495e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=5.1307e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=2.8885e+14 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=6.3392e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=8.3667e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=5.8175e+16 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=7.9751e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=1.2887e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=6.6517e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=9.6450e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=1.9160e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=1.4348e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=1.1192e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=2.7615e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=2.1221e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=1.2423e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=3.8636e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=2.9930e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=1.3118e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=5.2409e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=3.9868e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=1.3053e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=6.8452e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=5.0028e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=1.2033e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=8.1248e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=5.2823e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=9.9267e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=5.1810e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=2.0447e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=6.6915e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=3.2651e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=1.6872e+15 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=2.3958e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=4.3788e+11 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=6.0668e+12 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00345 nit.ymax=-0.00309
+# pass 100 %
+solve nit.n=6.8742e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=7.3755e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=7.4120e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01110 nit.ymax=-0.01040
+solve nit.n=3.3803e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=1.1762e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=8.1398e+13 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.01040 nit.ymax=-0.00960
+solve nit.n=4.7638e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=3.6048e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=1.4455e+14 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00960 nit.ymax=-0.00884
+solve nit.n=6.4660e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=6.8410e+17 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=3.8514e+14 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00884 nit.ymax=-0.00814
+solve nit.n=8.4523e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=1.1156e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=7.7567e+16 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00814 nit.ymax=-0.00749
+solve nit.n=1.0633e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=1.7183e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=8.8690e+17 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00749 nit.ymax=-0.00689
+solve nit.n=1.2860e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=2.5547e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=1.9130e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00689 nit.ymax=-0.00634
+solve nit.n=1.4923e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=3.6820e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=2.8294e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00634 nit.ymax=-0.00582
+solve nit.n=1.6564e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=5.1515e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=3.9907e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00582 nit.ymax=-0.00534
+solve nit.n=1.7491e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=6.9879e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=5.3157e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00534 nit.ymax=-0.00490
+solve nit.n=1.7404e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=9.1269e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=6.6703e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00490 nit.ymax=-0.00449
+solve nit.n=1.6044e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=1.0833e+19 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=7.0430e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00449 nit.ymax=-0.00412
+solve nit.n=1.3236e+15 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=6.9079e+18 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=2.7263e+18 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00412 nit.ymax=-0.00377
+solve nit.n=8.9220e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=4.3535e+16 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=2.2496e+15 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00377 nit.ymax=-0.00345
+solve nit.n=3.1944e+14 nit.xmin=0.9900 nit.xmax=1.0250 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=5.8383e+11 nit.xmin=1.0250 nit.xmax=1.9750 nit.ymin=-0.00345 nit.ymax=-0.00309
+solve nit.n=8.0891e+12 nit.xmin=1.9750 nit.xmax=2.0100 nit.ymin=-0.00345 nit.ymax=-0.00309
+log off
+save outf=NITREAD_ERS_T77K_0V.str
+# read: same at both temperatures (small drain steps: one 0.1 V step diverges at 77 K; up from 0 V, then
+# the negative branch from the saved 0 V state, as the make_cryo reads that worked at 77 K)
+solve vdrain=0.0001
+solve vdrain=0.001
+solve name=drain vstep=0.001 vfinal=0.01
+solve name=drain vstep=0.005 vfinal=0.1
+save outf=NITREAD_ERS_T77K_rd0.str
+log outf=NITREAD_ERS_T77K_IdVg.log
+solve vcgate=0 vstep=0.1 name=cgate vfinal=7
+log off
+load infile=NITREAD_ERS_T77K_rd0.str master
+log outf=NITREAD_ERS_T77K_IdVg_neg.log
+solve vcgate=0 vstep=-0.1 name=cgate vfinal=-2
+log off
+quit

@@ -310,6 +310,13 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   problems. atlas/V3/TANOS/CHANGES_TANOS_KO.md.
 - V3 output names = team names: read logs are <DEV>_PGM_*.log / <DEV>_ERS_*.log again (were TREAD_*), TANOS extra <DEV>_ERSneg_*.log;
   only addition vs the team names is _temp_$temp|. Read logs are transient logs (14 columns, time first, one row per time step).
+- 300 K V3 vs original (results/atlas/V3_300K_SONOS_check, verified): V3 Program/Erase charge = original (-8.3563 vs -8.3566e-15,
+  -3.2081e-15); currents identical above ~1e-8 A; below, the 10 V/us transient read logs the gate charging current (about -1e-9 A),
+  so the team's 1e-9 A CCM VT cannot be read. User requirement: same read method at both T and graphs like the original static
+  reads; team CCM current 1e-9 A. TEST NITREAD (atlas/V3/SONOS/test_nitread, not run): copy the saved Program/Erase trapped charge
+  row by row (15 rows x 3 x-boxes, 4 passes) with SOLVE NIT.N/NIT.P into a fresh device and read statically (0 V start, small drain
+  steps, negative branch from the saved 0 V state). 300 K must match the original reads (1e-9 A VT 3.0679 / 1.3146 V); 77 K ERS
+  tests whether the static read then works. This is a workaround, not the team's method (the team reads the transient state directly).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

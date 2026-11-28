@@ -317,6 +317,16 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   row by row (15 rows x 3 x-boxes, 4 passes) with SOLVE NIT.N/NIT.P into a fresh device and read statically (0 V start, small drain
   steps, negative branch from the saved 0 V state). 300 K must match the original reads (1e-9 A VT 3.0679 / 1.3146 V); 77 K ERS
   tests whether the static read then works. This is a workaround, not the team's method (the team reads the transient state directly).
+- TEST NITREAD 77 K ERS (results/atlas/nitread_77K_ERS, ATLAS-only, verified): static read of the NIT.N-rebuilt 77fix ERS state
+  completed -2 -> 7 V, max gm 1.925e-4 (= fresh), VT_gm 1.829 V, VT_cc 1e-9/1e-7 A 1.704/1.763 V; netcharge -3.352e-15 vs -3.155e-15 of
+  the real state (+6.3 %), so VT is 46 mV (gm) / 59 mV (1e-7 A) above the transient read of the real state (cause not identified).
+  300 K NITREAD not run.
+- Manual p.318 (DYNASONOS): in steady state the trapped charge stays fixed (VT shift calculations); with the gate stack as wide-gap
+  semiconductors SOLVE INIT may add spurious compensating free carriers -> "revert the gate stack materials to insulators" or SOLVE
+  INIT SONOS. p.1629: NIT.N works with or without the SONOS models. TEST B (not run): atlas/V3/SONOS/77/TEST_Ba_ERS_77K.in (LOAD the
+  V3 77 K ERS .str, then MATERIAL ... INSULATOR on the 3 stack materials) and TEST_Bb (insulator in the header, then LOAD); static
+  read 0 -> 2.5 V. Pass: no error, reaches 2.5 V, Id(1.8 V) ~1e-6..6e-6 A (fresh 1.95e-4 A), max gm ~1.9e-4 A/V.
+
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

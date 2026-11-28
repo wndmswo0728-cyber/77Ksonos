@@ -344,6 +344,11 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   ..._temp_<T>|.log. check_deck: only the expected external-LOAD flags (it does not know the bias of external files). Pass: 300 K =
   original static reads (1e-9 A VT initial/PGM/ERS 0.2455/3.0679/1.3146 V, gm 0.6073/3.4290/1.6770 V, max gm 2.445e-5, netcharge
   -8.3566e-15 / -3.2081e-15); 77 K all three sweeps complete, max gm ~1.92e-4, ERS VT_gm ~1.7837 V (TEST B), PGM ~2.40 V (77fix).
+- 77 K STATIC READS (results/atlas/V3_77K_SONOS_static, ATLAS-only, verified): SONOS_READ_77K.in completed all three original ranges
+  (initial -1 -> 6, PGM 1 -> 8, ERS -2 -> 7 V). VT 1e-9 A 0.6557/2.2745/1.6588 V, VT_gm 0.7803/2.4001/1.7837 V, max gm 1.921/1.923/
+  1.922e-4, SS 22.2-22.7, netcharge 0/-4.97106e-15/-3.15475e-15 unchanged; VT_gm = transient reads within 0.3 mV. MW 77 K 0.6157 V
+  (1e-9 A) / 0.6164 V (gm) vs 300 K original 1.7533 / 1.7520 V. The -2 V excursion works with the insulator stack. 300 K run pending;
+  the V3 300 K ERS .str (uploaded) equals the tscan/300 ERS state (nt integral ratio 1.000001).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

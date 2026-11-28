@@ -362,6 +362,12 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   TANOS/TANS at all. Change list atlas/V4/CHANGES_V4_KO.md. Team TANS.in in the repo = 1 nm tunnel oxide (Tbox 0.001); manual:
   DYNASONOS tunneling uses the Nitride-Tunneling Insulator interface and Eq. 3-589 WKB through the oxide (Channel/Oxide and
   Nitride/Oxide interfaces), so a 0 nm tunnel layer has no tunneling path in the model (no explicit "0 nm not allowed" sentence).
+- TEST C1/C2 (not run): atlas/V3/SONOS/77/TEST_C{1,2}_ERS_77K.in, separate runs that LOAD the V3 77 K ERS .str and read -2 -> 7 V with
+  the V4 read block; C1 without, C2 with the 3 "material ... insulator" lines (only difference). Question: is the in-run insulator switch
+  needed? Limits: both are fresh runs (LOAD only); the failed 77fix ERS read was in the same run right after the Erase transient and
+  gate-first, so C1/C2 do not test the V4 in-run condition (only the V4 run itself does). Drain-first alone failed before for cooled
+  300 K ERS states (cool77 v3, with SOLVE INIT SONOS). Reference: STATIC_SONOS_ERS_temp_77 (VT 1e-9 A 1.6588 V, gm 1.922e-4,
+  netcharge -3.15475e-15).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

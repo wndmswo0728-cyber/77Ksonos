@@ -304,6 +304,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   bias and time trace incl. the RELATIVE-after-LOAD trap): SONOS_PE_77K/300K 0 problems; all 22 transient segments identical to the
   77fix decks that ran (Erase split merged; read drain hold 2e-8 s); non-comment diffs only -P 6, _temp_ names, clim.dd. Run times
   (77 K, -P 4): fresh read 0.07 h, Program 1.06 h, Erase 1.69 h, transient reads ~2.0 h (PGM) + ~1.6 h (ERS) -> ~6.4 h total.
+- TANOS V3 (not run): atlas/V3/TANOS/{77,300}/TANOS_PE_<T>K.in = V3 SONOS deck + the team TANOS.in differences (cwf 4.5, gate
+  material TaN without n+ doping, Al2O3 blocking, Sio2 tunnel, material lines renamed, erase itlimit=50, TANOS_/toxide_Al2O3 names);
+  reads widened to the team ranges (PGM 0->8 V, ERS 0->7 V plus a last 0->-2 V branch TREAD_ERSneg, separate LOAD). check_deck 0
+  problems. atlas/V3/TANOS/CHANGES_TANOS_KO.md.
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

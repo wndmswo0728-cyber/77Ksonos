@@ -349,6 +349,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   1.922e-4, SS 22.2-22.7, netcharge 0/-4.97106e-15/-3.15475e-15 unchanged; VT_gm = transient reads within 0.3 mV. MW 77 K 0.6157 V
   (1e-9 A) / 0.6164 V (gm) vs 300 K original 1.7533 / 1.7520 V. The -2 V excursion works with the insulator stack. 300 K run pending;
   the V3 300 K ERS .str (uploaded) equals the tscan/300 ERS state (nt integral ratio 1.000001).
+- 300 K STATIC READS (results/atlas/V3_300K_SONOS_static, ATLAS-only, verified): SONOS_READ_300K.in reproduces the team original reads:
+  same Vg points, Id within 0.57 % at every point (subthreshold included), VT 1e-9 A 0.2458/3.0681/1.3148 V vs 0.2455/3.0679/1.3146,
+  gm VT within 0.2 mV, netcharge equal. MW 1e-9 A 1.7533 V (300 K) vs 0.6157 V (77 K); dVT_PGM 2.8223 vs 1.6188 V, dVT_ERS 1.0690 vs
+  1.0031 V. SONOS read problem solved: same deck at both T (only set temp), original graph form, 1e-9 A CCM usable.
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

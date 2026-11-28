@@ -165,7 +165,7 @@ models srh ^pf.nitride temperature=@temp
 load infile=SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
 solve prev
 method dt.max=1e-9 dt.min=1e-25 cx.tol=1e-5
-log outf=TREAD_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.log master
+log outf=SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.log master
 solve vdrain=0.1 ramptime=1e-8 tstep=1e-12 tstop=2e-8
 solve vcgate=6.0 ramptime=6.0e-07 tstep=1e-12 tstop=6.20e-07
 log off
@@ -213,7 +213,7 @@ models srh ^pf.nitride temperature=@temp
 load infile=SONOS_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
 solve prev
 method dt.max=1e-9 dt.min=1e-25 cx.tol=1e-5
-log outf=TREAD_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.log master
+log outf=SONOS_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.log master
 solve vdrain=0.1 ramptime=1e-8 tstep=1e-12 tstop=2e-8
 solve vcgate=5.0 ramptime=5.0e-07 tstep=1e-12 tstop=5.20e-07
 log off

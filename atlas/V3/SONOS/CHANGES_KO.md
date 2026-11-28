@@ -15,10 +15,10 @@
 | `SONOS_initial_….log` | 새 소자 Id-Vg |
 | `TRNS_PGM_….log` | Program 중 시간별 전하 |
 | `SONOS_PGM_….str` | Program 후 상태 (0 V) |
-| `TREAD_PGM_….log` | Program 후 Id-Vg |
+| `SONOS_PGM_….log` | Program 후 Id-Vg (트랜지언트 읽기) |
 | `TRNS_ERS_….log` | Erase 중 시간별 전하 |
 | `SONOS_ERS_….str` | Erase 후 상태 (0 V) |
-| `TREAD_ERS_….log` | Erase 후 Id-Vg |
+| `SONOS_ERS_….log` | Erase 후 Id-Vg (트랜지언트 읽기) |
 
 ## 1. 문제와 원인, 바꾼 곳
 
@@ -220,7 +220,7 @@ models srh ^pf.nitride temperature=@temp
 load infile=SONOS_PGM_…str master
 solve prev
 method dt.max=1e-9 dt.min=1e-25 cx.tol=1e-5
-log outf=TREAD_PGM_…log master
+log outf=SONOS_PGM_…log master
 solve vdrain=0.1 ramptime=1e-8 tstep=1e-12 tstop=2e-8
 solve vcgate=6.0 ramptime=6.0e-07 tstep=1e-12 tstop=6.20e-07
 log off
@@ -245,7 +245,6 @@ log off
 | 원래 | 현재 | 이유 |
 |---|---|---|
 | (온도마다 `set temp`만 바꿔 같은 덱 사용) | 온도당 덱 하나(V3/SONOS/77, V3/SONOS/300). 29번째 줄만 다름 | 두 온도의 계산 절차가 완전히 같아야 비교가 맞다 |
-| 읽기 로그 `SONOS_PGM_….log`, `SONOS_ERS_….log` | `TREAD_PGM_….log`, `TREAD_ERS_….log` | 읽기 방식이 바뀌어(트랜지언트) 이름을 구분 |
 | 파일 이름 끝 `_cwf_$cwf|` | `_cwf_$cwf|_temp_$temp|` (출력·불러오기 11곳) | 파일 이름만으로 온도를 구분 |
 | 원래 147 `solve init` 뒤 `log off` | 삭제 | 문제 6과 같은 이유. Erase는 저장한 Program 상태에서 시작 |
 | 7~8번 줄 | 설명 주석 2줄 추가 | 덱 설명 (계산에 영향 없음) |

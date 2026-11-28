@@ -308,6 +308,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   material TaN without n+ doping, Al2O3 blocking, Sio2 tunnel, material lines renamed, erase itlimit=50, TANOS_/toxide_Al2O3 names);
   reads widened to the team ranges (PGM 0->8 V, ERS 0->7 V plus a last 0->-2 V branch TREAD_ERSneg, separate LOAD). check_deck 0
   problems. atlas/V3/TANOS/CHANGES_TANOS_KO.md.
+- V3 output names = team names: read logs are <DEV>_PGM_*.log / <DEV>_ERS_*.log again (were TREAD_*), TANOS extra <DEV>_ERSneg_*.log;
+  only addition vs the team names is _temp_$temp|. Read logs are transient logs (14 columns, time first, one row per time step).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

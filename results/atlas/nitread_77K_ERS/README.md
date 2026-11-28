@@ -1,4 +1,4 @@
-# TEST NITREAD 77 K ERS (ATLAS-only, verified)
+# TEST NITREAD 77 K ERS (ATLAS-only) - INVALID: generator parser bug (coordinates one node off), see CLAUDE.md
 
 Deck: atlas/V3/SONOS/test_nitread/TEST_NITREAD_ERS_77K.in (user run 2026-11-28, deck identical to the repo copy).
 Trapped charge of the 77fix ERS state copied with SOLVE NIT.N/NIT.P (15 rows x 3 x-boxes, 4 passes) into a fresh

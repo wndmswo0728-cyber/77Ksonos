@@ -353,6 +353,14 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   same Vg points, Id within 0.57 % at every point (subthreshold included), VT 1e-9 A 0.2458/3.0681/1.3148 V vs 0.2455/3.0679/1.3146,
   gm VT within 0.2 mV, netcharge equal. MW 1e-9 A 1.7533 V (300 K) vs 0.6157 V (77 K); dVT_PGM 2.8223 vs 1.6188 V, dVT_ERS 1.0690 vs
   1.0031 V. SONOS read problem solved: same deck at both T (only set temp), original graph form, 1e-9 A CCM usable.
+- V4 DECKS (not run; user will rerun SONOS from scratch): atlas/V4/<DEV>/<T>/<DEV>_<T>K.in for SONOS, TANOS, TANS from
+  atlas/V4/make_v4_decks.py. One file, two ATLAS runs: part 1 = V3 SONOS_PE lines 1-112, 125-160, 173-208 (reads removed) with the team
+  TANOS/TANS differences (TaN 4.5 eV, Al2O3, Sio2, gate doping off, erase itlimit=50, TANS Tbox 0.001); part 2 = `go atlas ... noauto`,
+  stack MATERIAL lines insulator, static reads of the saved states with the team ranges (TANS PGM 4 -> 11 V). Logs = team names +
+  _temp_<T>|. check_deck (now resets state at GO): 0 problems for all six. Untested: two GO sections in one file; TANOS/TANS at all.
+  Change list atlas/V4/CHANGES_V4_KO.md. Team TANS.in in the repo = 1 nm tunnel oxide (Tbox 0.001); manual: DYNASONOS tunneling uses
+  the Nitride-Tunneling Insulator interface and Eq. 3-589 WKB through the oxide (Channel/Oxide and Nitride/Oxide interfaces), so a
+  0 nm tunnel layer has no tunneling path in the model (no explicit "0 nm not allowed" sentence found).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

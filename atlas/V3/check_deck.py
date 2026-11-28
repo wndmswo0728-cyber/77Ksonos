@@ -63,6 +63,16 @@ def check(path, verbose=False):
             except Exception:
                 env[name] = e
             continue
+        if key == 'go':
+            # GO starts a new simulator run (DeckBuild manual, GO): models, METHOD, biases and time start fresh;
+            # files saved by the earlier run stay on disk
+            pf = False
+            meth = {k: None for k in meth}
+            vg = vd = 0.0
+            t = 0.0
+            transient_since_load = True
+            seen = []
+            continue
         if key in ('models', 'contact', 'method', 'material', 'nitridecharge'):
             seen.append(key)
         if key == 'models':

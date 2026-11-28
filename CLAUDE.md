@@ -368,6 +368,11 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   gate-first, so C1/C2 do not test the V4 in-run condition (only the V4 run itself does). Drain-first alone failed before for cooled
   300 K ERS states (cool77 v3, with SOLVE INIT SONOS). Reference: STATIC_SONOS_ERS_temp_77 (VT 1e-9 A 1.6588 V, gm 1.922e-4,
   netcharge -3.15475e-15).
+- TEST C1/C2 RESULT (results/atlas/V3_77K_SONOS_Ctest, ATLAS-only, verified): C1 (no switch) completed -2 -> 7 V on a false solution,
+  channel never on (max |Id| 9.9e-25 A, gm 1e-28). C2 (switch) = STATIC_SONOS_ERS_temp_77 at every point above 1e-20 A (VT 1e-9 A
+  1.6588 V, gm 1.922e-4, netcharge unchanged). So the insulator switch is REQUIRED and it takes effect after LOAD in a
+  semiconductor-header run; drain-first alone does not fix the 77 K static read. Still untested: in-run read right after the
+  Program/Erase transients (V4 form) - the V4 run tests it.
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

@@ -93,8 +93,9 @@ Program/Erase 줄은 V3 SONOS 덱(77 K·300 K 실행 완료)과 글자 하나까
   - SONOS Program/Erase 줄 = V3 SONOS 덱 (77 K, 300 K 실행 완료. 300 K 전하 = 팀 원본).
   - 읽기 방법: 별도 실행에서 스택을 절연체로 정의하고 읽었을 때 300 K 팀 원본 재현, 77 K 세 상태 완료.
   - 같은 실행 안에서 `load` 뒤 `material … insulator`로 바꾸는 형태(이 덱의 형태)는 77 K ERS 상태를 0→2.5 V 읽은 시험(TEST Ba)에서 별도 실행 결과와 숫자가 완전히 같았다.
+  - TEST C1/C2 (77 K ERS, −2→7 V): 절연체 전환 3줄이 없으면(C1) 7 V까지 채널이 켜지지 않는 잘못된 해가 나왔고, 3줄이 있으면(C2) 검증된 정적 읽기와 모든 점에서 같았다. 그래서 이 3줄은 필요하고, `load` 뒤에 써도 적용된다. `results/atlas/V3_77K_SONOS_Ctest`
 - **확인 안 됨:**
-  - 이 덱처럼 Program/Erase와 같은 실행 안에서 바로 이어서 읽는 것, 그리고 같은 실행 안 전환 형태로 팀 범위 전체(−2 V 포함)를 읽는 것.
+  - 이 덱처럼 Program/Erase와 같은 실행 안에서 바로 이어서 읽는 것 (C1/C2는 저장 파일만 불러온 새 실행).
   - TANOS, TANS는 한 번도 돌리지 않았다. Al2O3 블로킹, TaN 게이트, 1 nm 터널 산화막(TANS)에서 수렴할지 모른다.
 - 정적 검사 `atlas/V3/check_deck.py`: 6개 덱 모두 문제 0건 (변수, models 순서, 저장/불러오기 이름, PF 켜고 끔, 바이어스·시간 추적).
 - 덱 생성: `atlas/V4/make_v4_decks.py` (V3 SONOS 덱에서 만든다).

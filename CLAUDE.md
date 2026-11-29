@@ -438,3 +438,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   (Boltzmann: kT ln(n/Nc)). Manual Eq. 3-564 (Tsu-Esaki) with the .str band edges gives the ratio 6.10 (ATLAS 6.01). Cause: V4/V3/team
   decks have no FERMIDIRAC (make_cryo decks had "models region=6 fermidirac incomplete ioniz cvt ..."), so the degenerate inversion
   electrons are treated as a Boltzmann gas whose energy spread scales with kT. Fix candidate (not run): FERMIDIRAC on silicon, both T.
+- DIAG_PF RESULT (results/atlas/V4_DIAG_PF, ATLAS-only, verified): TANOS 300 K Program charge at 100 us PFon -2.229e-14 (= V4), PFoff
+  -3.698e-14 (still rising; V4 77 K -3.322e-14) -> the 300 K saturation is PF emission. With PF on the emitted electrons vanish: at
+  100 us S/D -2.64e-9 A/um, gate 4.7e-12, blocking 7.4e-14, dQ/dt 5.9e-12 (terminal sum not = -dQ/dt; PFoff and the other V4 cases
+  conserve). So the 300 K TANOS loss size is not reliable (no retrapping, no gate current); report the range -2.23e-14..-3.70e-14.

@@ -442,3 +442,12 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   -3.698e-14 (still rising; V4 77 K -3.322e-14) -> the 300 K saturation is PF emission. With PF on the emitted electrons vanish: at
   100 us S/D -2.64e-9 A/um, gate 4.7e-12, blocking 7.4e-14, dQ/dt 5.9e-12 (terminal sum not = -dQ/dt; PFoff and the other V4 cases
   conserve). So the 300 K TANOS loss size is not reliable (no retrapping, no gate current); report the range -2.23e-14..-3.70e-14.
+- PF sink analysis (DIAG_PF .str, PFon 100 us, x = 1.5 um): nitride CB electron current Jn_y 0.263 A/cm2 (= S/D current) from the tunnel
+  side to y -0.0061, falling to 0.032 at the top nitride row; Jn into Al2O3 ~1e-30. Removal rate (1/q dJ/dy) = SONOS.RATES 832 =
+  sigma*v*n*(Nt-nt) (capture), yet nt in those rows stays nearly constant (PFoff: nt grows at the 832 rate). Reading: PF emission removes
+  trapped electrons without returning them to the nitride CB (manual Eq. 3-583/3-587 says it should). Gross Eq. 3-590 emission with
+  eps 7.5 would be ~14x the observed removal, so ATLAS's e_n is lower than that estimate. Not yet confirmed by a direct test.
+- DIAG_FD (not run): atlas/V4/DIAG_FD/SONOS/{300,77}/DIAG_FD_SONOS_<T>K.in (make_diag_fd.py) = DIAG_INJ + FERMIDIRAC on all 3 MODELS lines.
+- DIAG_SINK (not run): atlas/V4/DIAG_SINK/TANOS/300/DIAG_SINK_TANOS_300K_{PFon,noEmit,TAU}.in (make_diag_sink.py): LOAD the V4 TANOS
+  300 K PGM .str (0 V), hold 0 V to 1 s (make_cryo retention METHOD), SONOS.CURR log, .str at 1 ms / 1 s; PFon / no emission / tau 1e-4 s.
+  Run in the V4 TANOS 300 folder. Conservation test of the emission term (also the retention condition).

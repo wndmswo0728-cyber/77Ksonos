@@ -514,3 +514,6 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   not the Al2O3 carrier/thermionic partner. NOX (^xnorm) aborted at the first step: hole RHS floor 1.05e-17 A/m > CR.TOL 5e-18 (electron RHS
   1e-28); unrelated to the loss. NOX2 (not run) = ^xnorm cr.tol=1e-16 on every METHOD (still ~9 orders below the lost flux per node).
   Remaining reading: loss inside the DYNASONOS + PF.NITRIDE transient equations (L1, L2); ^pf.nitride (tau removed) conserves 98 %.
+- NOX2 (^xnorm cr.tol=1e-16) failed identically to NOX (same numbers to the last step; printed continuity RHS criterion still -17.3, so the
+  cr.tol setting was not used; p rhs floor 1.05e-17 A/m from t = 0). RHS-only convergence is not usable. Remaining no-run check: n rhs column of
+  converged iterations after ~1e-4 s in the PFon/CX6 ATLAS output (< 5e-18 A/m -> loss is inside the solved equations, not a residual).

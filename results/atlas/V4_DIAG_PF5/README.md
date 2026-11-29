@@ -34,3 +34,16 @@ What remains: the loss is in the DYNASONOS + PF.NITRIDE transient equations of t
 
 Without emission (^pf.nitride, tau removed) the same run conserves 98 %. NOX2 is the last convergence check: if it converges
 with the same loss, the equations themselves lose the electrons.
+
+## NOX2 (^xnorm cr.tol=1e-16): failed the same way (user paste of the ATLAS output, 2026-11-30)
+- Aborted at the first time step after LOAD ("Cannot reduce time step", 16.6 min).
+- The printed criterion row still shows the continuity RHS criterion as -17.3 (= 5e-18). So the cr.tol=1e-16 on the METHOD lines
+  did not change the criterion used. The cause is not identified; the parameter name in the manual is CR.TOLER, alias CR.TOL.
+- The numbers equal the NOX run to the last step: p rhs 10^-16.98 in every iteration, n rhs 10^-26.8 .. 10^-31.
+- The RHS-only route is therefore not usable here: the hole equation has a 1.05e-17 A/m residual from t = 0.
+
+Cheaper check without a new run: the default runs (PFon, CX6) print the electron-continuity RHS (n rhs column) at every Newton
+iteration.
+- If the converged iterations after ~1e-4 s show n rhs below 5e-18 A/m, the discretised electron equation is balanced to
+  < 5e-18 A/m. The ~7e-7 A/m per node that disappears at the top nitride node is then a term inside the equations ATLAS solves,
+  not a convergence residual.

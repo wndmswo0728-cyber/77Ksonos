@@ -66,3 +66,22 @@ e/h, 108/211/210 |J| total/electron/hole, 103 |E|, 513 region, 77/78 Eg/affinity
 - Current density: nitride <= 1.6e-9 A/cm2, oxides ~0. The Si-surface |J| of the PGM states (2e-3 to 9 A/cm2) is 1e-12..3e-10
   of the drift term q p mu E (mu 100) in the accumulation layer: numerical residue of the drift/diffusion balance, not a physical
   current (initial/ERS states with low surface p show ~0).
+
+## Why the TANOS window is larger at 77 K (analysis of the TRNS_PGM logs and .str)
+- The window difference is the Program charge (-2.23e-14 at 300 K vs -3.32e-14 at 77 K); Erase is nearly complete at both T.
+- TANOS 300 K: stored charge saturates from ~1-10 us while the S/D currents stay at about -1.3e-9 A/um each up to 100 us.
+  Charge balance (sum of electrode currents vs -dQ/dt of the trapped charge): balanced within tens of % for SONOS at both T
+  and TANOS 77 K, but TANOS 300 K has a persistent imbalance of ~-3e-9 A/um from 1 us to 100 us (dQ/dt only 8e-12 at 100 us).
+  Integral of the S/D current over the pulse: TANOS 300 K 3.6e-13 C/um (16x the stored charge), 77 K 4.2e-14 (1.3x).
+  Reading: at 300 K electrons keep flowing through the stack (channel -> nitride -> gate side) while the stored charge stays
+  flat; the nitride -> gate part is not in the gate electrode current (Ig ~ image current only; SONOS.CURR not logged).
+- Trapped profile: TANOS blocking-side row 1.5e18 (300 K) vs 4.7e19 (77 K).
+- Candidate mechanism in the model: field-enhanced Poole-Frenkel emission (PF.B 1e13, ELEC.DEPTH 1.2 eV, nitride eps 7.5):
+  300 K rate 1.4e2 / 1.8e4 / 1.0e6 s^-1 at 4 / 6 / 8 MV/cm, 77 K < 1e-14 s^-1. Empty-trap nitride field at +16 V: TANOS ~8 MV/cm,
+  SONOS ~5.5 MV/cm (EOT 10.0 vs 14.6 nm). Emitted electrons drift to the blocking side and leave. Not proven: check with
+  SONOS.CURR (blocking insulator current) or a 300 K TANOS Program without pf.nitride.
+- Model note: the TANOS "Al2O3" layer has eps 9.3 (checked from field ratios) but Eg 9.0 eV and affinity 0.9 eV, i.e. the SiO2
+  band values (team deck sets no Al2O3 band parameters). Real Al2O3 has a lower barrier to the nitride.
+- Open: the injection is 3.5-6x slower at 77 K from the first ns in both devices (dQ/dt at 2 ns: SONOS 8.3e-10 vs 1.4e-10,
+  TANOS 3.2e-7 vs 5.7e-8 A/um). Direct/FN tunneling through SiO2 is weakly T-dependent, so this needs a check; it is why the
+  SONOS window shrinks at 77 K.

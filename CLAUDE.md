@@ -388,6 +388,11 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - V4 .str analysis (results/atlas/V4_README.md, V4_bands_trapped.png): .str codes 114/113 Ec/Ev, 100 psi, 106/107 n/p, 169/168 nt/pt,
   108/211/210 |J|/|Jn|/|Jp|, 103 |E|, 513 region. Bands and trapped profiles consistent with the charges; Si-surface |J| in PGM states
   (2e-3..9 A/cm2) is numerical residue (1e-12..3e-10 of q p mu E), not a current. TANOS blocking row 1.5e18 (300 K) vs 4.7e19 (77 K).
+- TANOS 77 K window > 300 K (results/atlas/V4_README.md): Program charge -3.32e-14 vs -2.23e-14. At 300 K TANOS the stored charge saturates
+  from ~1-10 us while S/D current stays ~-2.6e-9 A/um (charge-balance imbalance ~3e-9 A/um, S/D integral 16x the stored charge;
+  77 K 1.3x): electrons pass through the stack at 300 K. Candidate: field-enhanced PF emission (TANOS nitride ~8 MV/cm at +16 V:
+  ~1e6 /s at 300 K, ~0 at 77 K), then loss to the gate side. Al2O3 in the decks has eps 9.3 but SiO2 band values (Eg 9.0, chi 0.9).
+  Open: injection 3.5-6x slower at 77 K from the first ns in both devices (why SONOS window shrinks at 77 K).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

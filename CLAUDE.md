@@ -481,3 +481,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   length" (aborted at the INTERFACE line). Replaced by heavyGate (not run): Al2O3 MATERIAL mc=0.3 -> mc=10 (only change vs DIAG_HF PFon;
   WKB exponent x5.8, gate-side electron tunnelling ~0 while paths exist; nc300 fixed so DOS unchanged). Sink gone -> gate-side tunnelling
   missing from the current bookkeeping; sink stays -> PF emission at the N.I interface nodes.
+- DIAG_PF3 heavyGate RESULT (results/atlas/V4_DIAG_PF3, ATLAS-only, verified): gate-side tunnelling suppressed (blocking current 1e-16 ->
+  1e-25 A/um, top-row 830 -6.8e18 -> -1.5) but netcharge equals DIAG_HF PFon within 2e-6 and the top-row nt/n/Jn/832 are identical.
+  -> The PF sink is NOT gate-side tunnelling. CAUSE: PF emission at the blocking-interface nitride nodes (N.I double points) removes
+  trapped electrons without returning them to the CB or to any current; interior PF emission is correct; PF off -> electrons accumulate.
+  Fix options: (A) Program transient with ^pf.nitride (tau removed), PF on for Erase/retention (both conserving); (B) keep PF, set the
+  acceptor trap density to 0 on the blocking-interface row with F.NITACC (C-interpreter nitacc(), manual App. A; prototype from
+  `atlas -T`), then test with DIAG_HF. Report to Silvaco.

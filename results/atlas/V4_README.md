@@ -52,3 +52,17 @@ Kinetics: injection at 77 K is 3.5-6x slower from the start in both devices (cha
 still rising at 100 us, so 77 K ends lower (-4.97 vs -8.36e-15). TANOS 300 K saturates from ~10 us (-2.10 -> -2.23e-14),
 77 K keeps rising to -3.32e-14: a loss process at 300 K that is weak at 77 K (not identified). Open: TANOS 77 K SS of
 the PGM/ERS reads 25.5 / 30.8 vs 20.7 mV/dec (300 K equal) - check after a correct re-read.
+
+## Bands, trapped charge, current density (saved 0 V states, x = 1.5 um; figure V4_bands_trapped.png)
+Field codes (checked against physics in the initial 300 K state): 114/113 Ec/Ev, 100 potential, 106/107 n/p, 169/168 trapped
+e/h, 108/211/210 |J| total/electron/hole, 103 |E|, 513 region, 77/78 Eg/affinity, 124 lattice T.
+- Si surface at 0 V: initial depleted (psi_s - psi_b 0.53 V SONOS 300 K), PGM accumulated (p 1.7e19 SONOS 300 K, 8.2e20 TANOS
+  77 K), ERS near flat band (SONOS) or = initial (TANOS). Nitride bands raised in proportion to the trapped charge.
+- Trapped e/h within NT.N 5e19 / NT.P 1e19 everywhere. SONOS 300 K PGM fills the tunnel-side rows (4.9e19), 77 K spreads into
+  the nitride and piles at the blocking row (7.3e17 vs 6.4e10). TANOS blocking row: 300 K 1.5e18, 77 K 4.7e19. SONOS 300 K ERS:
+  tunnel rows emptied, holes to 3e17, blocking row gains 1.2e17 (gate injection); 77 K: only two rows emptied, holes ~1e9.
+  TANOS 300 K ERS: electrons removed, holes 1e17-3e17 (net +); 77 K: blocking row keeps 1.2e19, holes ~1e10. TANOS 300 K PGM has
+  holes up to 3.6e18 at the tunnel row. Tiny negative values (-2e11) = numerical noise.
+- Current density: nitride <= 1.6e-9 A/cm2, oxides ~0. The Si-surface |J| of the PGM states (2e-3 to 9 A/cm2) is 1e-12..3e-10
+  of the drift term q p mu E (mu 100) in the accumulation layer: numerical residue of the drift/diffusion balance, not a physical
+  current (initial/ERS states with low surface p show ~0).

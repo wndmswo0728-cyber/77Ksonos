@@ -385,6 +385,9 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   within 2 mV; V4 PGM reads exceed it by 0.18-0.52 V (TANOS 77 K ERS +70 mV). Derived TANOS VT 1e-9 A: 300 K 0.496/4.518/0.463 V
   (MW 4.05), 77 K 0.852/6.293/0.923 V (MW 5.37). Injection 3.5-6x slower at 77 K in both devices; TANOS 300 K saturates (~10 us)
   while 77 K keeps rising; SONOS 300 K not saturated. Open: TANOS 77 K PGM/ERS SS 25.5/30.8 vs 20.7 mV/dec.
+- V4 .str analysis (results/atlas/V4_README.md, V4_bands_trapped.png): .str codes 114/113 Ec/Ev, 100 psi, 106/107 n/p, 169/168 nt/pt,
+  108/211/210 |J|/|Jn|/|Jp|, 103 |E|, 513 region. Bands and trapped profiles consistent with the charges; Si-surface |J| in PGM states
+  (2e-3..9 A/cm2) is numerical residue (1e-12..3e-10 of q p mu E), not a current. TANOS blocking row 1.5e18 (300 K) vs 4.7e19 (77 K).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

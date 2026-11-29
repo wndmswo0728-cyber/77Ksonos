@@ -509,3 +509,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Hypothesis: false solution (nitride n 1e6-1e11 and Al2O3 n 1e-41-1e-20 below CLIM.DD ~3e13, X-norm convergence, manual 21.5.9).
 - DIAG_PF5 (not run): atlas/V4/DIAG_PF5/TANOS/300/DIAG_HF5_TANOS_300K_{CX6,NOX,INS}.in (make_diag_pf5.py) = DIAG_HF PFon with one change:
   CX6 cx.tol=1e-6 on every METHOD; NOX ^xnorm on every METHOD (RHS-only convergence); INS Al2O3 MATERIAL insulator. Run in V4 TANOS 300.
+- DIAG_PF5 RESULT (results/atlas/V4_DIAG_PF5, ATLAS-only, verified): CX6 (cx.tol 1e-6) = PFon to 6 digits; INS (Al2O3 insulator, applied: Al2O3
+  carrier fields 0) = PFon (Q 10 ms -2.09204 vs -2.09198e-14, top nitride node still absorbs 1.413e-3 A/cm2). -> not the X-norm tolerance,
+  not the Al2O3 carrier/thermionic partner. NOX (^xnorm) aborted at the first step: hole RHS floor 1.05e-17 A/m > CR.TOL 5e-18 (electron RHS
+  1e-28); unrelated to the loss. NOX2 (not run) = ^xnorm cr.tol=1e-16 on every METHOD (still ~9 orders below the lost flux per node).
+  Remaining reading: loss inside the DYNASONOS + PF.NITRIDE transient equations (L1, L2); ^pf.nitride (tau removed) conserves 98 %.

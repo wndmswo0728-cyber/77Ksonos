@@ -20,6 +20,9 @@ Each deck = atlas/V4/DIAG_PF2/TANOS/300/DIAG_HF_TANOS_300K_PFon.in (LOAD V4 TANO
   NOX  ^xnorm on every METHOD line: convergence only by the RHS norm (residual of every equation, A/m). Loss gone ->
        unconverged ("false") solution; loss stays with RHS converged -> the model equations themselves do not
        conserve. May be slow or fail to converge (then send the ATLAS output).
+  NOX2 ^xnorm cr.tol=1e-16 on every METHOD line: NOX stopped at the first time step (t ~1e-25 s) because the hole-continuity
+       residual stays at 1.05e-17 A/m (default CR.TOL 5e-18; electron residual 1e-28). 1e-16 A/m is still ~9 orders below the
+       electron flux that disappears at one nitride node (~5e-7 A/m), so the test keeps its meaning.
   INS  Al2O3 MATERIAL line semiconductor -> insulator (same form as the V3 read header): no carrier equation in
        Al2O3, the nitride/Al2O3 boundary is a nitride/insulator boundary. Deviates from the manual's DYNASONOS rule
        (stack as semiconductors); ATLAS may refuse it.
@@ -34,20 +37,23 @@ AL = 'material material=Al2O3 semiconductor taun0=1.0 taup0=1.0 mc=0.3 mv=1.0 nc
 WHAT = {
     'CX6': 'cx.tol=1e-6 on every METHOD line',
     'NOX': '^xnorm on every METHOD line (RHS-norm convergence only)',
+    'NOX2': '^xnorm cr.tol=1e-16 on every METHOD line (RHS-norm convergence, criterion above the hole-residual floor)',
     'INS': 'Al2O3 MATERIAL line semiconductor -> insulator',
 }
 
 
 def deck(tag):
     d = open(SRC).read().split('\n')
-    if tag in ('CX6', 'NOX'):
+    if tag in ('CX6', 'NOX', 'NOX2'):
         n = 0
         for i, l in enumerate(d):
             if l.startswith('method '):
                 if tag == 'CX6':
                     d[i] = l.replace('cx.tol=1e-4', 'cx.tol=1e-6') if 'cx.tol=' in l else l + ' cx.tol=1e-6'
-                else:
+                elif tag == 'NOX':
                     d[i] = l + ' ^xnorm'
+                else:
+                    d[i] = l + ' ^xnorm cr.tol=1e-16'
                 n += 1
         assert n == 6, n
     else:

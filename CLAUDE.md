@@ -517,3 +517,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - NOX2 (^xnorm cr.tol=1e-16) failed identically to NOX (same numbers to the last step; printed continuity RHS criterion still -17.3, so the
   cr.tol setting was not used; p rhs floor 1.05e-17 A/m from t = 0). RHS-only convergence is not usable. Remaining no-run check: n rhs column of
   converged iterations after ~1e-4 s in the PFon/CX6 ATLAS output (< 5e-18 A/m -> loss is inside the solved equations, not a residual).
+- HOLES (results/atlas/V4_DIAG_PF6/README.md, from existing .str): netcharge = q(int pt - int nt) (5 digits). With PF on, trapped holes grow
+  1.55e-16 -> ~2.3e-15 C/um by 1 ms with no hole current (no-emission: constant); most of the early "loss" (first 10 us) is this hole build-up;
+  free holes 9.5e18 at the tunnel-side nitride node. Electrons still lost (10 ms: 1.49e-13 injected, trapped +5.9e-16). Early net loss rate
+  2.6e-11 A/um for steps 4e-11..3e-6 s -> not a time-integration error. Team originals: no pf.nitride (TAU.N 1e-4), no HOLE.DEPTH (mine).
+- DIAG_PF6 (not run): atlas/V4/DIAG_PF6/TANOS/300/DIAG_HF6_TANOS_300K_{CAPLO,PFB3,HD3,NOHT,RATE}.in (make_diag_pf6.py): CAPLO = noEmit +
+  sigmat.n 1e-17 (L2 without PF); PFB3 pf.barrier=3.0 (electron PF off); HD3 hole.depth=3.0 (hole PF off); NOHT nt.p=0; RATE = PFon to 1 ms
+  + 1 us at dt.max 1e-8 with .str (per-node trap rate vs 832). Run in the V4 TANOS 300 folder.

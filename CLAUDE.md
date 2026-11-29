@@ -458,3 +458,9 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   22 % loss = back-tunnelling, integral matches within 3 %). At 0 V the nitride field is 0.1-1.7 MV/cm (Eq. 3-590 <= 0.1 /s), so the
   test did not reach the emission regime: PF sink not tested by it. TAU 1e4 /s: steady -6.5e-13 A/um tunnel-out with almost no charge
   loss and no terminal current (inconsistent bookkeeping with strong emission).
+- PF cause hypothesis (manual): PF.NITRIDE sets the DYNASONOS trap emission rate (Eq. 3-590, removes trapped electrons in transients)
+  AND adds the PF generation term to the electron continuity equation (manual 3.14), which "only applies to steady state simulations".
+  If the generation term is off in transients, emitted electrons never reach the nitride CB (Program sink); in static solves it feeds
+  free electrons while traps are frozen (diag B1). DIAG_PF2 (not run): atlas/V4/DIAG_PF2/TANOS/300/DIAG_{HF,RET}_TANOS_300K_{PFon,noEmit}.in
+  (make_diag_pf2.py, no FERMIDIRAC so results compare with DIAG_PF/SINK): HF = LOAD V4 PGM, ramp to +12 V (Program ramp form), hold to
+  10 ms, .str 10 us/1 ms/10 ms; RET = 0 V hold to 1e4 s (retention METHOD), .str 1 s/100 s/1e4 s. Run in the V4 TANOS 300 folder.

@@ -1,0 +1,7 @@
+# Writes the ATLAS C-Interpreter template file template.lib into the folder of this deck. No simulation is run.
+# Manual (ATLAS, "Using the C-Interpreter to Specify Models"): atlas -T <filename> creates the default template file.
+# DeckBuild SYSTEM statement (DeckBuild manual 4.14) runs a UNIX command from a deck; it must be enabled in the DeckBuild
+# preferences (Simulation settings: system commands must not be disabled).
+# If "atlas" is not found, replace it with the full path of the Silvaco atlas command on the server.
+system atlas -T template.lib
+system ls -l template.lib

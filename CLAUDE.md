@@ -488,3 +488,5 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Fix options: (A) Program transient with ^pf.nitride (tau removed), PF on for Erase/retention (both conserving); (B) keep PF, set the
   acceptor trap density to 0 on the blocking-interface row with F.NITACC (C-interpreter nitacc(), manual App. A; prototype from
   `atlas -T`), then test with DIAG_HF. Report to Silvaco.
+- DIAG_PF4 step 1: atlas/V4/DIAG_PF4/MAKE_TEMPLATE.in (DeckBuild SYSTEM statement, `atlas -T template.lib`, manual) writes the C-Interpreter
+  template; the nitacc() prototype from it is needed for the F.NITACC fix (blocking-interface row trap depth). Not run.

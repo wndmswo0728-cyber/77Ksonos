@@ -416,3 +416,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   read blocks with the three header "material ... semiconductor" lines inserted before every LOAD (B form); logs BTEST_SONOS_*; no
   Program/Erase, LOADs the V4 .str, so it runs in the V4 SONOS <T> folder. check_deck: only the expected external-LOAD flags. Pass = V3
   static reads (1e-9 A 300 K 0.2458/3.0681/1.3148, 77 K 0.6557/2.2745/1.6588 V). Not covered: reads right after the P/E transients in-run.
+- Hur et al. 2023 PDF (user upload) checked: experimental SONS FinFET = n+ poly-Si 100 nm / TEOS SiO2 2 nm / Si3N4 3.5 nm / Si (SOI fin);
+  no cell TCAD, no Al2O3, no band or PF parameters. Program (4.5-6.5 V, 0.2-5 us): "MW at 77 K is comparable to that at RT" (Fig 4/6,
+  ~0.25 V at 6.5 V/1 us, ~0.4 V at 5 us); Fig 8a SONOS ref [9]: PGM 16 V 100 us, ERS 16 V 400 us. Al2O3 band values must come from other
+  papers (TANOS modeling: Padovani/Vandelli/Larcher JAP 110 014505 2011, IEEE TED 2011 doi 10.1109/TED.2011.2159722); their open hosts
+  are blocked in this session (user declined the environment change) -> user uploads PDFs.

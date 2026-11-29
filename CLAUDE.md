@@ -412,3 +412,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - Al2O3/SiO2 band values: the deck MATERIAL lines set no EG300/AFFINITY; .str shows Al2O3 Eg 9.000, chi 0.900 = SiO2 at 300 K (77 K: SiO2
   Eg 9.035, Al2O3 9.000); only the permittivity (ATLAS default 9.3 for the name Al2O3) differs. Manual B.2.2: an insulator treated as a
   semiconductor needs all semiconductor parameters (EG300, AFFINITY, ...) on MATERIAL. Team decision, not changed.
+- BTEST (not run): atlas/V4/BTEST/SONOS/{300,77}/BTEST_SONOS_<T>K.in from atlas/V4/BTEST/make_btest.py = V4 SONOS header + the three V4
+  read blocks with the three header "material ... semiconductor" lines inserted before every LOAD (B form); logs BTEST_SONOS_*; no
+  Program/Erase, LOADs the V4 .str, so it runs in the V4 SONOS <T> folder. check_deck: only the expected external-LOAD flags. Pass = V3
+  static reads (1e-9 A 300 K 0.2458/3.0681/1.3148, 77 K 0.6557/2.2745/1.6588 V). Not covered: reads right after the P/E transients in-run.

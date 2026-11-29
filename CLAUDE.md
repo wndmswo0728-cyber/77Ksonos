@@ -477,3 +477,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   (2) PF emission at the N.I interface nodes not returned to the CB (sink stays with noGate). Run in the V4 TANOS 300 folder.
 - DIAG_PF3 pfbar RESULT (results/atlas/V4_DIAG_PF3, ATLAS-only, verified): identical to DIAG_HF PFon (log columns and .str equal to 1e-15):
   explicit PF.BARRIER = ELEC.DEPTH changes nothing; no sign that PF alters the depth used by other terms. noGate result pending.
+- DIAG_PF3 noGate (INTERFACE nom.dist=0.001) was REFUSED by ATLAS: "Error: No valid tunnelling paths in DYNASONOS model, Increase NOM.DIST
+  length" (aborted at the INTERFACE line). Replaced by heavyGate (not run): Al2O3 MATERIAL mc=0.3 -> mc=10 (only change vs DIAG_HF PFon;
+  WKB exponent x5.8, gate-side electron tunnelling ~0 while paths exist; nc300 fixed so DOS unchanged). Sink gone -> gate-side tunnelling
+  missing from the current bookkeeping; sink stays -> PF emission at the N.I interface nodes.

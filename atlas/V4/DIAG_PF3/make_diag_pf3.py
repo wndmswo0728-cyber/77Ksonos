@@ -1,4 +1,4 @@
-"""Write the PF sink cause tests atlas/V4/DIAG_PF3/TANOS/300/DIAG_HF3_TANOS_300K_{noGate,pfbar}.in.
+"""Write the PF sink cause tests atlas/V4/DIAG_PF3/TANOS/300/DIAG_HF3_TANOS_300K_{heavyGate,pfbar}.in.
 
 Known (V4_DIAG_PF2): with pf.nitride on and the gate at +12 V, electrons that reach the top nitride row (the nitride/blocking
 interface) are captured there and vanish (row does not fill, no current into Al2O3 or the gate). Interior PF emission returns
@@ -9,8 +9,12 @@ Two candidate internal causes:
       current, possibly enhanced because PF lowers the trap depth used in that tunnelling;
   (2) PF emission at the interface nodes (N.I double points) removes trapped electrons without returning them to the nitride CB.
 Tests (each = DIAG_HF_TANOS_300K_PFon.in with ONE change):
-  noGate: INTERFACE ... NOM.DIST=0.001 (manual: rejects tunnelling paths longer than NOM.DIST um from the Nitride-Blocking
-          interface; Al2O3 is 8 nm, so all gate-side paths are off). Sink gone -> (1); sink stays -> (2).
+  heavyGate: Al2O3 MATERIAL mc=0.3 -> mc=10 (electron tunnelling mass of the blocking layer; manual: MC/MV of the insulator
+          set the tunnelling masses). WKB exponent x sqrt(10/0.3) = 5.8: gate-side electron tunnelling (free or trapped
+          electrons of the top row, through 8 nm Al2O3) becomes ~0, while the paths still exist. Al2O3 sets nc300, so the DOS
+          does not change. Sink gone -> (1); sink stays -> (2).
+          (The first form, INTERFACE nom.dist=0.001, was refused by ATLAS: "No valid tunnelling paths in DYNASONOS model,
+          Increase NOM.DIST length".)
   pfbar : NITRIDECHARGE ... PF.BARRIER=@Enit (manual: PF.BARRIER replaces ELEC.DEPTH in the detrapping rate; "use the
           Poole-Frenkel model without modifying ELEC.DEPTH"). Same value, so any change means PF also alters the depth used elsewhere.
 Run in the V4 TANOS 300 K folder (it LOADs TANOS_PGM_..._temp_300|.str).
@@ -25,10 +29,11 @@ NITCHG = 'nitridecharge nt.p=1.0e19 nt.n=@Nnit tau.n=1.0e-4 tau.p=1.0e-4 elec.de
 
 def deck(tag):
     d = open(SRC).read().split('\n')
-    if tag == 'noGate':
-        i = d.index('interface n.i dynasonos')
-        d[i:i + 1] = ['# noGate: gate-side DYNASONOS tunnelling paths off (NOM.DIST 1 nm < 8 nm Al2O3); only change vs DIAG_HF PFon',
-                      'interface n.i dynasonos nom.dist=0.001']
+    if tag == 'heavyGate':
+        old = 'material material=Al2O3 semiconductor taun0=1.0 taup0=1.0 mc=0.3 mv=1.0 nc300=1e19 nv300=1e19 ni.min=1e-60'
+        i = d.index(old)
+        d[i:i + 1] = ['# heavyGate: blocking-layer electron tunnelling mass 0.3 -> 10 (gate-side tunnelling ~0); only change vs DIAG_HF PFon',
+                      old.replace(' mc=0.3 ', ' mc=10 ')]
     else:
         i = d.index(NITCHG)
         d[i:i + 1] = ['# pfbar: PF.BARRIER = ELEC.DEPTH (same 1.2 eV) given explicitly; only change vs DIAG_HF PFon',
@@ -41,5 +46,5 @@ def deck(tag):
 
 if __name__ == '__main__':
     os.makedirs('TANOS/300', exist_ok=True)
-    for tag in ('noGate', 'pfbar'):
+    for tag in ('heavyGate', 'pfbar'):
         open(f'TANOS/300/DIAG_HF3_TANOS_300K_{tag}.in', 'w').write(deck(tag))

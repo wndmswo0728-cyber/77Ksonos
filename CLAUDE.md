@@ -490,3 +490,12 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   `atlas -T`), then test with DIAG_HF. Report to Silvaco.
 - DIAG_PF4 step 1: atlas/V4/DIAG_PF4/MAKE_TEMPLATE.in (DeckBuild SYSTEM statement, `atlas -T template.lib`, manual) writes the C-Interpreter
   template; the nitacc() prototype from it is needed for the F.NITACC fix (blocking-interface row trap depth). Not run.
+- CORRECTION (row check, DIAG_HF PFon .str 1 ms/10 ms, quasi-steady): integrated SONOS.RATES 832 over the nitride = injection (1.54e-11
+  A/um), but trapped charge does not grow; per row |832| is ~100x the actual d(nt)/dt in EVERY row (both signs: net capture at the gate
+  side and tunnel side, net emission in the middle). So the "blocking-interface row only" localization is NOT established; the PF
+  trap-emission term and the CB generation term disagree throughout the nitride, losing exactly the injected flux overall (strong-
+  emission transients only; 0 V conserving). Location to be decided by DIAG_PF4.
+- DIAG_PF4 (not run): atlas/V4/DIAG_PF4/TANOS/300/{nitacc_B1.lib, nitacc_B3.lib, DIAG_HF4_TANOS_300K_B1.in, _B3.in} (make_diag_pf4.py).
+  nitacc() prototype from the user's `atlas -T` template: int nitacc(int ireg,double x,double y,double *conc,double *energy_depth), x/y um.
+  Team values except depth 3.0 eV (PF off, traps kept) for B1 y < -0.0099 (interface row) / B3 y < -0.0069 (gate-side 3 nm). One change vs
+  DIAG_HF PFon (f.nitacc=). Result identical to PFon -> function not applied. Run in the V4 TANOS 300 folder with the .lib files.

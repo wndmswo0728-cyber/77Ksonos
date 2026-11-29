@@ -85,3 +85,19 @@ e/h, 108/211/210 |J| total/electron/hole, 103 |E|, 513 region, 77/78 Eg/affinity
 - Open: the injection is 3.5-6x slower at 77 K from the first ns in both devices (dQ/dt at 2 ns: SONOS 8.3e-10 vs 1.4e-10,
   TANOS 3.2e-7 vs 5.7e-8 A/um). Direct/FN tunneling through SiO2 is weakly T-dependent, so this needs a check; it is why the
   SONOS window shrinks at 77 K.
+
+## Full re-analysis (2026-11-29)
+Checks: .str parsing verified (integral of q(pt-nt) over the nitride = netcharge probe to 4 digits, all 8 states; code 73 = pt-nt).
+Trapped charge is uniform along the channel (interior column dVT spread <= 21 mV) for all states.
+Per state (gate average, cm^-2; centroid = distance of the net charge from the tunnel-oxide interface):
+| | electrons | holes | centroid | tunnel 3 rows | blocking 3 rows |
+|---|---|---|---|---|---|
+| SONOS 300 PGM / ERS | 5.08e12 / 1.96e12 | 1e3 / 2.2e10 | 0.59 / 0.99 nm | 68.8 / 26.5 % | 0.00 / 0.40 % |
+| SONOS 77 PGM / ERS | 3.02e12 / 1.91e12 | ~0 / ~0 | 1.39 / 1.95 nm | 41.4 / 10.9 % | 2.5 / 3.1 % |
+| TANOS 300 PGM / ERS | 1.36e13 / 2.0e10 | 9.3e10 / 1.3e11 | 1.81 / - nm | 26.4 / 3.0 % | 2.5 / 85 % |
+| TANOS 77 PGM / ERS | 2.02e13 / 4.2e11 | ~0 / ~0 | 2.87 / 6.98 nm | 17.0 / 0.0 % | 17.2 / 99.6 % |
+SONOS 300 K ERS has more electrons than PGM only in the 4 rows next to the blocking oxide (7.8e9 vs 2e6 cm^-2, 0.4 % of the ERS
+electrons; uniform 1.2e17 cm^-3 along the gate, 1.7e18 at the drain-side edge): electrons injected from the n+ poly gate during
+the -12 V erase (the erase field pushes nitride electrons toward the Si, so the gate is the only source there). At 77 K this
+injection is hardly visible (blocking row 7.3e17 -> 7.4e17). Kinetics figure: V4_kinetics.png (TANOS 77 K erases faster than
+300 K up to ~3 us, then leaves 2 %).

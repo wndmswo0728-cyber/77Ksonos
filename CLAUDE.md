@@ -393,6 +393,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   77 K 1.3x): electrons pass through the stack at 300 K. Candidate: field-enhanced PF emission (TANOS nitride ~8 MV/cm at +16 V:
   ~1e6 /s at 300 K, ~0 at 77 K), then loss to the gate side. Al2O3 in the decks has eps 9.3 but SiO2 band values (Eg 9.0, chi 0.9).
   Open: injection 3.5-6x slower at 77 K from the first ns in both devices (why SONOS window shrinks at 77 K).
+- V4 full re-analysis (results/atlas/V4_README.md, V4_kinetics.png): .str parsing verified (integral = probe, 4 digits). SONOS 300 K ERS has
+  more electrons than PGM only in the 4 blocking-side rows (0.4 % of ERS electrons, gate injection during -12 V erase; absent at 77 K).
+  Totals e cm^-2 PGM/ERS: SONOS 300 5.08e12/1.96e12, 77 3.02e12/1.91e12; TANOS 300 1.36e13/2.0e10 (+1.3e11 holes), 77 2.02e13/4.2e11.
+  Centroid from the tunnel interface: SONOS PGM 0.59 nm (300) vs 1.39 nm (77) -> 77 K erase weaker (37 vs 62 % removed).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

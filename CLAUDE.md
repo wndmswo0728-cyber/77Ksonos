@@ -403,3 +403,12 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - Do not tune models toward the expected conclusion; add mechanisms to both
   temperatures and report sensitivity ranges for uncalibrated parameters.
 - Mark every result as Python-only, ATLAS-only or coupled, and as verified or not run.
+- DIAG_INJ (not run): atlas/V4/DIAG_INJ/SONOS/{300,77}/DIAG_INJ_SONOS_<T>K.in from atlas/V4/DIAG_INJ/make_diag_inj.py = V4 SONOS deck up to
+  the Program transient, stopped at 10 ns, + LOG SONOS.CURR (tunneling insulator / blocking insulator current, A/m) + OUTPUT SONOS.RATES
+  with .str at 1 ns and 10 ns (Vg +16 V); initial save dropped; only set temp differs; check_deck 0 problems. Question: why the 77 K
+  injection is 3.5-6x slower from the first ns. Its netcharge(t) must equal the V4 TRNS_PGM log up to 10 ns.
+- TANOS 77 K SS correction: the V4_README "PGM/ERS SS 25.5/30.8 mV/dec" was the slope of the 0.1 V step that crosses 1e-9 A (includes the
+  knee); below it all three TANOS 77 K reads have 20.0 mV/dec (initial 19.9-20.7). The V4 read artifact is a pure shift (SS, gm unchanged).
+- Al2O3/SiO2 band values: the deck MATERIAL lines set no EG300/AFFINITY; .str shows Al2O3 Eg 9.000, chi 0.900 = SiO2 at 300 K (77 K: SiO2
+  Eg 9.035, Al2O3 9.000); only the permittivity (ATLAS default 9.3 for the name Al2O3) differs. Manual B.2.2: an insulator treated as a
+  semiconductor needs all semiconductor parameters (EG300, AFFINITY, ...) on MATERIAL. Team decision, not changed.

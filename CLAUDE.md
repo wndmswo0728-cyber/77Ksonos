@@ -464,3 +464,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   free electrons while traps are frozen (diag B1). DIAG_PF2 (not run): atlas/V4/DIAG_PF2/TANOS/300/DIAG_{HF,RET}_TANOS_300K_{PFon,noEmit}.in
   (make_diag_pf2.py, no FERMIDIRAC so results compare with DIAG_PF/SINK): HF = LOAD V4 PGM, ramp to +12 V (Program ramp form), hold to
   10 ms, .str 10 us/1 ms/10 ms; RET = 0 V hold to 1e4 s (retention METHOD), .str 1 s/100 s/1e4 s. Run in the V4 TANOS 300 folder.
+- DIAG_PF2 RESULT (results/atlas/V4_DIAG_PF2, ATLAS-only, verified): +12 V 10 ms: noEmit conserves (int TunE 1.635e-14 = dQ within 3 %),
+  PFon loses all injected electrons (int TunE 1.487e-13, Q -2.229 -> -2.092e-14, blocking current ~0). 1 ms .str: interior PF emission feeds
+  the CB (Jn grows where 832 < 0); the flow reaching the top nitride row (blocking interface, 1.18e-3 A/cm2) is captured there and
+  vanishes (row not filling, no current into Al2O3/gate); PFoff accumulates there. Sink = blocking-interface row with PF on under
+  positive gate bias. 0 V 1e4 s: PFon extra loss 1.22e-15 = extra tunnel current to the channel 1.32e-15 -> conserving at 0 V
+  (retention OK). Thermal part 5 % vs back-tunnelling 47 % of the initial TANOS charge by 1e4 s at 300 K.
+  Proposed fix (not applied): Program transient with ^pf.nitride (tau removed), Erase/retention with pf.nitride.

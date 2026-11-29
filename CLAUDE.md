@@ -475,3 +475,5 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   noGate = INTERFACE nom.dist=0.001 (all gate-side DYNASONOS tunnelling paths off; manual default 1 um); pfbar = NITRIDECHARGE pf.barrier=@Enit.
   Candidate causes of the blocking-interface sink: (1) gate-side tunnelling not counted in BlkE/gate current (sink gone with noGate),
   (2) PF emission at the N.I interface nodes not returned to the CB (sink stays with noGate). Run in the V4 TANOS 300 folder.
+- DIAG_PF3 pfbar RESULT (results/atlas/V4_DIAG_PF3, ATLAS-only, verified): identical to DIAG_HF PFon (log columns and .str equal to 1e-15):
+  explicit PF.BARRIER = ELEC.DEPTH changes nothing; no sign that PF alters the depth used by other terms. noGate result pending.

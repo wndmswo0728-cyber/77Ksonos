@@ -451,3 +451,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - DIAG_SINK (not run): atlas/V4/DIAG_SINK/TANOS/300/DIAG_SINK_TANOS_300K_{PFon,noEmit,TAU}.in (make_diag_sink.py): LOAD the V4 TANOS
   300 K PGM .str (0 V), hold 0 V to 1 s (make_cryo retention METHOD), SONOS.CURR log, .str at 1 ms / 1 s; PFon / no emission / tau 1e-4 s.
   Run in the V4 TANOS 300 folder. Conservation test of the emission term (also the retention condition).
+- DIAG_FD RESULT (results/atlas/V4_DIAG_FD, ATLAS-only, verified): with FERMIDIRAC the channel->nitride current is 3.45e-9 (300 K) /
+  3.80e-9 A/um (77 K), ratio 0.91 (Boltzmann 6.01); surface Ef-Ec 198.5 / 204.4 meV; oxide field equal. Diagnosis confirmed: add
+  FERMIDIRAC at both T (300 K injection also x4.2 -> all P/E results change, also vs the team 300 K original).
+- DIAG_SINK RESULT (results/atlas/V4_DIAG_SINK, ATLAS-only, verified): 0 V hold 1 s, PFon = noEmit (Q 1 s -1.73969 vs -1.73996e-14;
+  22 % loss = back-tunnelling, integral matches within 3 %). At 0 V the nitride field is 0.1-1.7 MV/cm (Eq. 3-590 <= 0.1 /s), so the
+  test did not reach the emission regime: PF sink not tested by it. TAU 1e4 /s: steady -6.5e-13 A/um tunnel-out with almost no charge
+  loss and no terminal current (inconsistent bookkeeping with strong emission).

@@ -471,3 +471,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   positive gate bias. 0 V 1e4 s: PFon extra loss 1.22e-15 = extra tunnel current to the channel 1.32e-15 -> conserving at 0 V
   (retention OK). Thermal part 5 % vs back-tunnelling 47 % of the initial TANOS charge by 1e4 s at 300 K.
   Proposed fix (not applied): Program transient with ^pf.nitride (tau removed), Erase/retention with pf.nitride.
+- DIAG_PF3 (not run): atlas/V4/DIAG_PF3/TANOS/300/DIAG_HF3_TANOS_300K_{noGate,pfbar}.in (make_diag_pf3.py) = DIAG_HF PFon with one change:
+  noGate = INTERFACE nom.dist=0.001 (all gate-side DYNASONOS tunnelling paths off; manual default 1 um); pfbar = NITRIDECHARGE pf.barrier=@Enit.
+  Candidate causes of the blocking-interface sink: (1) gate-side tunnelling not counted in BlkE/gate current (sink gone with noGate),
+  (2) PF emission at the N.I interface nodes not returned to the CB (sink stays with noGate). Run in the V4 TANOS 300 folder.

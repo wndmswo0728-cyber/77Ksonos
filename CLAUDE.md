@@ -426,3 +426,15 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   100 us (Vg 16 V). PFoff differs only by ^pf.nitride on the Program MODELS line and tau.n/tau.p removed (manual default TAU.N 1e300 s =
   no emission). Question: is the 300 K TANOS Program saturation PF emission? PFon netcharge(t) must equal the V4 TRNS_PGM log.
   Team decides the Al2O3 band values later (user, 2026-11-29).
+- BTEST RESULT (results/atlas/V4_BTEST, ATLAS-only, verified): B form FAILS. Reads = V4 in-run reads (Id within 2.2e-4 at 300 K,
+  identical at 77 K): PGM 3.4685 / 2.4588 V, ERS 1.3165 / 1.6691 V (1e-9 A, 300/77 K) vs correct V3 static 3.0681 / 2.2745, 1.3148 /
+  1.6588. In a semiconductor-header run only the first LOAD + insulator switch is correct; later LOADs of charged states get the shift
+  even when the stack is switched back to semiconductor first (the "LOAD into an insulator stack" explanation was incomplete).
+  Verified read = insulator-header run (V3 SONOS_READ, 3 LOADs). A single ATLAS run with correct reads of all three states is not
+  available with the tested forms; options: second `go atlas` in the same .in (insulator header) or a separate read deck.
+- DIAG_INJ RESULT (results/atlas/V4_DIAG_INJ, ATLAS-only, verified): channel->nitride electron current (SONOS.CURR 2279) 8.27e-10 (300 K)
+  vs 1.377e-10 (77 K) from 1 to 10 ns (6.0x); its integral = -netcharge (4 digits), blocking/hole currents negligible -> the 77 K deficit
+  is the injection current. 1 ns .str: tunnel-oxide field equal (1.094e7 vs 1.097e7 V/cm), Si surface Ec-Ef -0.1008 vs -0.0455 eV
+  (Boltzmann: kT ln(n/Nc)). Manual Eq. 3-564 (Tsu-Esaki) with the .str band edges gives the ratio 6.10 (ATLAS 6.01). Cause: V4/V3/team
+  decks have no FERMIDIRAC (make_cryo decks had "models region=6 fermidirac incomplete ioniz cvt ..."), so the degenerate inversion
+  electrons are treated as a Boltzmann gas whose energy spread scales with kT. Fix candidate (not run): FERMIDIRAC on silicon, both T.

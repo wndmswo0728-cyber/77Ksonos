@@ -373,6 +373,14 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   1.6588 V, gm 1.922e-4, netcharge unchanged). So the insulator switch is REQUIRED and it takes effect after LOAD in a
   semiconductor-header run; drain-first alone does not fix the 77 K static read. Still untested: in-run read right after the
   Program/Erase transients (V4 form) - the V4 run tests it.
+- V4 RESULT (results/atlas/V4_README.md, ATLAS-only): SONOS/TANOS 300/77 K all finished (1.59/2.77/1.83/3.08 h). P/E states = V3
+  (verified). V4 IN-RUN READS ARE WRONG for charged states: rigid shift vs the V3 static reads with identical netcharge and gm (SONOS
+  300 K PGM +400 mV, ERS +1.8; 77 K PGM +184, ERS +10.4; initial 0). Cause: trapped charge of both nitride interface rows (N.I double
+  points) counted twice when a state is LOADed after the stack was switched to insulator in a semiconductor-header run (prediction
+  1.8/384/10.8/176 mV vs observed 1.8/400/10.4/184). C2 (LOAD before the switch) and insulator-header runs (V3 SONOS_READ) are fine.
+  Correct SONOS values = V3 static reads. TANOS V4 read VTs contain the artifact (est. 300 K PGM +0.22 V, 77 K PGM +0.51 V, ERS +0.07 V);
+  re-read the saved .str. Fix options: separate read run with insulator header (verified) or toggle back to semiconductor before each
+  LOAD (untested).
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

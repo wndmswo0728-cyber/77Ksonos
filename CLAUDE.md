@@ -499,3 +499,13 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   nitacc() prototype from the user's `atlas -T` template: int nitacc(int ireg,double x,double y,double *conc,double *energy_depth), x/y um.
   Team values except depth 3.0 eV (PF off, traps kept) for B1 y < -0.0099 (interface row) / B3 y < -0.0069 (gate-side 3 nm). One change vs
   DIAG_HF PFon (f.nitacc=). Result identical to PFon -> function not applied. Run in the V4 TANOS 300 folder with the .lib files.
+- DIAG_PF4 RESULT (results/atlas/V4_DIAG_PF4, ATLAS-only, verified): F.NITACC applied. B1 (top row PF off) Q(10 ms) -2.266e-14, retained
+  0.3 % of the injected; after the top row fills (~1 ms, nt 5.0006e19) the nitride CB current 1.12e-3 A/cm2 (= injection) still flows into
+  the nitride/Al2O3 node and vanishes there (n 1.5e-10, no capture, Al2O3 Jn 1e-51, gate 2.8e-14 A/um) -> L2: loss at the blocking N.I node
+  WITHOUT PF at that node; the "PF emission at the N.I nodes" conclusion is WRONG. B3 (top 5 rows PF off) -3.978e-14, retained 77 % (BE) /
+  67 % (trap.): rows fill, flux to the node rises (4.9e-5 A/cm2 at 10 ms) -> only delays L2, not a fix. L1: in the first 10 us all PF runs
+  lose stored charge (-2.4 / -2.2 / -1.2 x injected for PFon / B1 / B3; noEmit +0.99) before electrons reach the node: loss inside PF rows
+  (trap occupancy does not follow 832). N.I ratio r = n_nit/(n_ox exp(dEc/kT)): tunnel side 1.00, blocking side 162-201 (also noEmit).
+  Hypothesis: false solution (nitride n 1e6-1e11 and Al2O3 n 1e-41-1e-20 below CLIM.DD ~3e13, X-norm convergence, manual 21.5.9).
+- DIAG_PF5 (not run): atlas/V4/DIAG_PF5/TANOS/300/DIAG_HF5_TANOS_300K_{CX6,NOX,INS}.in (make_diag_pf5.py) = DIAG_HF PFon with one change:
+  CX6 cx.tol=1e-6 on every METHOD; NOX ^xnorm on every METHOD (RHS-only convergence); INS Al2O3 MATERIAL insulator. Run in V4 TANOS 300.

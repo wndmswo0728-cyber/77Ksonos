@@ -381,6 +381,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Correct SONOS values = V3 static reads. TANOS V4 read VTs contain the artifact (est. 300 K PGM +0.22 V, 77 K PGM +0.51 V, ERS +0.07 V);
   re-read the saved .str. Fix options: separate read run with insulator header (verified) or toggle back to semiconductor before each
   LOAD (untested).
+- V4 physics self-check (results/atlas/V4_README.md): dVT from each state's own saved charge (1-D) matches the verified SONOS reads
+  within 2 mV; V4 PGM reads exceed it by 0.18-0.52 V (TANOS 77 K ERS +70 mV). Derived TANOS VT 1e-9 A: 300 K 0.496/4.518/0.463 V
+  (MW 4.05), 77 K 0.852/6.293/0.923 V (MW 5.37). Injection 3.5-6x slower at 77 K in both devices; TANOS 300 K saturates (~10 us)
+  while 77 K keeps rising; SONOS 300 K not saturated. Open: TANOS 77 K PGM/ERS SS 25.5/30.8 vs 20.7 mV/dec.
 
 ## Rules for this project
 - Keep the original 300 K decks unchanged; derive everything through make_cryo_decks.py.

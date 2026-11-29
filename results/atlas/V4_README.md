@@ -31,3 +31,24 @@ to insulators (the initial block switches it). TEST C2 (LOAD before the switch, 
 | 77 K estimated artifact | 0 | +510 mV | +71 mV |
 | netcharge 300 K / 77 K (C/um) | 0 / 0 | -2.22901e-14 / -3.32196e-14 | +1.88307e-16 / -6.99422e-16 |
 Max gm equal within each T (300 K 3.55e-5, 77 K 2.79e-4 A/V). TANOS VTs need a re-read of the saved .str (P/E is fine).
+
+## Physics checks inside the V4 results (no reference to earlier runs)
+Charge -> VT check: dVT expected from each saved state's own trapped-charge profile (1-D, column average, eps SiO2 3.9,
+Si3N4 7.5, Al2O3 9.3; script V4_selfcheck_charge_vs_vt.py) vs dVT of the V4 read (VT 1e-9 A minus initial):
+| | expected | V4 read | difference |
+|---|---|---|---|
+| SONOS 300 K PGM / ERS | 2.8219 / 1.0708 | 3.2227 / 1.0708 | +400.8 / 0.0 mV |
+| SONOS 77 K PGM / ERS | 1.6208 / 1.0044 | 1.8031 / 1.0134 | +182.3 / +9.0 mV |
+| TANOS 300 K PGM / ERS | 4.0214 / -0.0327 | 4.2487 / -0.0310 | +227.3 / +1.8 mV |
+| TANOS 77 K PGM / ERS | 5.4410 / 0.0713 | 5.9636 / 0.1410 | +522.6 / +69.7 mV |
+The 1-D estimate matches the verified SONOS static reads within 2 mV (2.8223, 1.0690, 1.6188, 1.0031 V), so the
+PGM reads are off by the amounts above. Derived TANOS VT (1e-9 A, initial read + 1-D dVT, not a read):
+300 K 0.496 / 4.518 / 0.463 V (MW 4.05 V), 77 K 0.852 / 6.293 / 0.923 V (MW 5.37 V).
+
+Trends that match device physics: VT_init rises on cooling (+0.41 SONOS, +0.36 TANOS); SS 90.8 -> 22.7 (SONOS) and
+81.4 -> 20.7 mV/dec (TANOS), ratio ~4 = T ratio; max gm x7.9 at 77 K; gm TANOS/SONOS 1.45 = EOT ratio 1.47 (14.6/10.0 nm);
+off current 1e-16 A -> numerical zero; TANOS programs and erases far more than SONOS; max gm equal for all states at one T.
+Kinetics: injection at 77 K is 3.5-6x slower from the start in both devices (charge at 10 ns / 10 us). SONOS 300 K is
+still rising at 100 us, so 77 K ends lower (-4.97 vs -8.36e-15). TANOS 300 K saturates from ~10 us (-2.10 -> -2.23e-14),
+77 K keeps rising to -3.32e-14: a loss process at 300 K that is weak at 77 K (not identified). Open: TANOS 77 K SS of
+the PGM/ERS reads 25.5 / 30.8 vs 20.7 mV/dec (300 K equal) - check after a correct re-read.

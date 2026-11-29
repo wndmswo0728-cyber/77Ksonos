@@ -421,3 +421,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   ~0.25 V at 6.5 V/1 us, ~0.4 V at 5 us); Fig 8a SONOS ref [9]: PGM 16 V 100 us, ERS 16 V 400 us. Al2O3 band values must come from other
   papers (TANOS modeling: Padovani/Vandelli/Larcher JAP 110 014505 2011, IEEE TED 2011 doi 10.1109/TED.2011.2159722); their open hosts
   are blocked in this session (user declined the environment change) -> user uploads PDFs.
+- DIAG_PF (not run): atlas/V4/DIAG_PF/TANOS/300/DIAG_PF_TANOS_300K_{PFon,PFoff}.in from atlas/V4/DIAG_PF/make_diag_pf.py = V4 TANOS 300 K
+  deck up to the end of the 100 us Program hold (same pulse/METHOD/time grid), + LOG SONOS.CURR + OUTPUT SONOS.RATES, .str at 1 us and
+  100 us (Vg 16 V). PFoff differs only by ^pf.nitride on the Program MODELS line and tau.n/tau.p removed (manual default TAU.N 1e300 s =
+  no emission). Question: is the 300 K TANOS Program saturation PF emission? PFon netcharge(t) must equal the V4 TRNS_PGM log.
+  Team decides the Al2O3 band values later (user, 2026-11-29).

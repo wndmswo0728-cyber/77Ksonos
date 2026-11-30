@@ -571,4 +571,11 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   no-FD state is the trigger (not proven which term). Fix (not run): R2GO part 1 without LOAD (fresh device + 1 ns transient); R2GO part 3
   and all E_ decks: LOAD + solve prev with ^fermidirac, then fermidirac (part 3: solve prev again; E_: the Erase transient). Open for V5:
   LOAD + static solve of an FD-computed state at 77 K (V5 Erase start) not tested; alternative: Erase as a continued transient (no LOAD).
+- V5 DECKS (2026-11-30, not run; user: "minimum tests, then apply"): atlas/V5/make_v5.py -> atlas/V5/<DEV>/<T>/<DEV>_<T>K.in (SONOS/TANOS/TANS,
+  only set temp differs). Part 1 (stack semiconductor): V4 + FERMIDIRAC, no tau, ^pf.nitride in pulses, D100 holds, 1 us 0 V holds at
+  dt.max 1e-8, Erase continues from the Program state in the same transient run (no LOAD; RELATIVE ramp/holds), sonos.curr in TRNS logs.
+  Part 2 = second `go atlas` with the stack as insulators in the header, V4 read blocks without the in-run material switch (V3 SONOS_READ
+  form, no FD), team ranges. Output names = V4 names (do not run in V4 folders). check_deck: only "pulse rise with pf.nitride off".
+  Minimal plan given to the user: run V5 TANOS 300/77 + V5TEST P_D50 300/77 (step check vs the D100 Program); other V5TEST decks dropped
+  (PF-effect tests postponed, report the limitation). SONOS/TANS V5 after TANOS works (or in parallel if cores allow).
 

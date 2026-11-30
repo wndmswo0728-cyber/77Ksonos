@@ -578,4 +578,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   form, no FD), team ranges. Output names = V4 names (do not run in V4 folders). check_deck: only "pulse rise with pf.nitride off".
   Minimal plan given to the user: run V5 TANOS 300/77 + V5TEST P_D50 300/77 (step check vs the D100 Program); other V5TEST decks dropped
   (PF-effect tests postponed, report the limitation). SONOS/TANS V5 after TANOS works (or in parallel if cores allow).
+- V5 order corrected (user, 2026-11-30): SONOS first (agreed plan: SONOS, then TANOS). Step-check decks atlas/V5/<DEV>/<T>/<DEV>_<T>K_PD50.in
+  (make_v5.py d50_check: V5 part 1 to the end of the Program hold with D50 instead of D100, only difference; no saves; log TRNS_PGM_D50_*).
+  Run now: V5 SONOS 300/77 + SONOS PD50 300/77. TANOS/TANS afterwards (the V5TEST TANOS P_D50 decks are superseded by the PD50 decks).
 

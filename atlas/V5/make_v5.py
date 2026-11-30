@@ -124,8 +124,26 @@ def deck(dev, t):
     return '\n'.join(part1 + part2 + ['quit', ''])
 
 
+def d50_check(dev, t):
+    """<DEV>_<T>K_PD50.in = part 1 of the V5 deck up to the end of the Program hold, with D50 instead of D100 steps (only
+    difference). Its TRNS_PGM_D50 log vs the V5 TRNS_PGM log at 100 us shows whether D100 is fine (step check, problem 5).
+    No .str saves, so it can run in the same folder as the V5 deck."""
+    lines = deck(dev, t).split('\n')
+    i0 = lines.index('# hold with D100 steps (dt.max = end of the time decade / 100); replaces the V4 hold METHODs')
+    i1 = lines.index('solve tstop=1.0e-4 proj')
+    hold = ['# hold with D50 steps (dt.max = end of the time decade / 50): the only difference vs the V5 deck Program']
+    for dtmax, a, b in d100(1e-4):
+        hold += [f'method dt.max={f(dtmax * 2)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b)} proj']
+    out = lines[:i0] + hold + ['log off', '', 'quit', '']
+    out[7] = f'# {dev} {t} K step check: V5 deck Program (to 100 us) with D50 steps instead of D100 (only difference); no saves.'
+    out = [l for l in out if not l.startswith('save outf=')]
+    out = [l.replace('log outf=TRNS_PGM_', 'log outf=TRNS_PGM_D50_') for l in out]
+    return '\n'.join(out)
+
+
 if __name__ == '__main__':
     for dev in ('SONOS', 'TANOS', 'TANS'):
         for t in (300, 77):
             os.makedirs(f'{dev}/{t}', exist_ok=True)
             open(f'{dev}/{t}/{dev}_{t}K.in', 'w').write(deck(dev, t))
+            open(f'{dev}/{t}/{dev}_{t}K_PD50.in', 'w').write(d50_check(dev, t))

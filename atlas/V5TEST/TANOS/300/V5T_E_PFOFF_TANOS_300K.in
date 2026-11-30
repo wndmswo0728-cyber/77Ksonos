@@ -107,7 +107,10 @@ method carriers=2
 probe name=netcharge sonos.charge integrate x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tnit-$Tbox y.max=-$Tbox
 
 ######## start: V4 TANOS Program state (saved at 0 V; that .str must be in the run folder) ########
-models srh ^pf.nitride fermidirac temperature=@temp
+# The V4 state was computed WITHOUT FD. A LOAD of such a state followed by a static solve WITH FD gave NaN in the
+# first Newton iteration at 77 K (V5T_R2GO_SONOS_77K part 1, 2026-11-30). So: static solve without FD (as the
+# state was computed), FD switched on for the Erase transient below.
+models srh ^pf.nitride ^fermidirac temperature=@temp
 # V4 file as copied on the user drive ("|" shown as %7C); same file as TANOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_Al2O3|_cwf_$cwf|_temp_$temp|.str
 load infile=TANOS_PGM_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_Al2O3%7C_cwf_4.5%7C_temp_300%7C.str master
 solve prev

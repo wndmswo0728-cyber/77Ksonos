@@ -107,13 +107,11 @@ method carriers=2
 probe name=netcharge sonos.charge integrate x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tnit-$Tbox y.max=-$Tbox
 
 ######## part 1: stand-in for the P/E part of a V5 file (gate stack as semiconductors, FD, no emission) ########
+# fresh device, no LOAD (the earlier LOAD of the V4 no-FD state + static solve with FD gave NaN at 77 K)
 models srh fermidirac temperature=@temp
 solve init
 solve prev
 models srh ^pf.nitride fermidirac temperature=@temp
-# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
-load infile=SONOS_PGM_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_77%7C.str master
-solve prev
 # a short DYNASONOS transient at 0 V, as a V5 file has its P/E transients before the read part
 log outf=V5T_R2GO_part1_SONOS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.log
 method dt.max=1.0e-10 dt.min=1e-25
@@ -272,7 +270,9 @@ solve vcgate=-2 vstep=0.1 name=cgate vfinal=7
 log off
 
 
-######## part 3: = part 2 with FERMIDIRAC on every MODELS line (V5 read physics), logs V5T_R2GOFD_* ########
+######## part 3: = part 2 read with FERMIDIRAC (V5 read physics), logs V5T_R2GOFD_* ########
+# each V4 state (computed without FD) is first solved without FD after the LOAD, then FD is switched on and the
+# state is solved again before the drain/gate steps (a direct static FD solve of a LOADed no-FD state gave NaN at 77 K)
 go atlas simflags="-160 -P 6"
 TITLE planar device simulation
 # SONOS static reads (initial, PGM, ERS) of the states saved by SONOS_PE_77K.in (same folder). Gate stack as insulators (manual p.318); original read ranges.
@@ -376,9 +376,11 @@ method carriers=2
 probe name=netcharge sonos.charge integrate x.min=@Lgate_left x.max=@Lgate_right y.min=-$Tnit-$Tbox y.max=-$Tbox
 
 ######## initial read: original range -1 -> 6 V ########
-models srh ^pf.nitride fermidirac temperature=@temp
+models srh ^pf.nitride ^fermidirac temperature=@temp
 # V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_initial_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
 load infile=SONOS_initial_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_77%7C.str master
+solve prev
+models srh ^pf.nitride fermidirac temperature=@temp
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001
@@ -392,9 +394,11 @@ solve vcgate=-1 vstep=0.1 name=cgate vfinal=6
 log off
 
 ######## PGM read: original range 1 -> 8 V ########
-models srh ^pf.nitride fermidirac temperature=@temp
+models srh ^pf.nitride ^fermidirac temperature=@temp
 # V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
 load infile=SONOS_PGM_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_77%7C.str master
+solve prev
+models srh ^pf.nitride fermidirac temperature=@temp
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001
@@ -408,9 +412,11 @@ solve vcgate=1 vstep=0.1 name=cgate vfinal=8
 log off
 
 ######## ERS read: original range -2 -> 7 V ########
-models srh ^pf.nitride fermidirac temperature=@temp
+models srh ^pf.nitride ^fermidirac temperature=@temp
 # V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
 load infile=SONOS_ERS_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_77%7C.str master
+solve prev
+models srh ^pf.nitride fermidirac temperature=@temp
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001

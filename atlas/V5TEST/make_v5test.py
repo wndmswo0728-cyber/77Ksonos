@@ -118,7 +118,10 @@ def erase(tag, t, sch, saves, comment, label, pf_on=False):
     nm = NAME['TANOS']
     h = header('TANOS', t, comment)
     body = ['', '######## start: V4 TANOS Program state (saved at 0 V; that .str must be in the run folder) ########',
-            'models srh ^pf.nitride fermidirac temperature=@temp',
+            '# The V4 state was computed WITHOUT FD. A LOAD of such a state followed by a static solve WITH FD gave NaN in the',
+            '# first Newton iteration at 77 K (V5T_R2GO_SONOS_77K part 1, 2026-11-30). So: static solve without FD (as the',
+            '# state was computed), FD switched on for the Erase transient below.',
+            'models srh ^pf.nitride ^fermidirac temperature=@temp',
             f'load infile=TANOS_PGM{nm}.str master', 'solve prev',
             '# SONOS.RATES added to the saved structures', OUT + ' sonos.rates', '',
             '#################### Erase #########################',
@@ -157,9 +160,9 @@ def r2go(t):
     nm = NAME['SONOS']
     h = header('SONOS', t, f'# V5 test R2GO: SONOS {t} K reads in a 2nd/3rd `go atlas` part of the same file (problem 3). Needs the V4 SONOS .str.')
     p1 = ['', '######## part 1: stand-in for the P/E part of a V5 file (gate stack as semiconductors, FD, no emission) ########',
+          '# fresh device, no LOAD (the earlier LOAD of the V4 no-FD state + static solve with FD gave NaN at 77 K)',
           M_STATIC, 'solve init', 'solve prev',
           'models srh ^pf.nitride fermidirac temperature=@temp',
-          f'load infile=SONOS_PGM{nm}.str master', 'solve prev',
           '# a short DYNASONOS transient at 0 V, as a V5 file has its P/E transients before the read part',
           f'log outf=V5T_R2GO_part1_SONOS{nm}.log',
           'method dt.max=1.0e-10 dt.min=1e-25', 'solve tstep=1e-12 tfinal=1e-9', 'log off', '']
@@ -167,14 +170,19 @@ def r2go(t):
     part = rd[rd.index('go atlas simflags="-160 -P 6"'):rd.index('quit')]
     p2 = ['######## part 2: = atlas/V3/SONOS/{0}/SONOS_READ_{0}K.in (verified static reads), logs V5T_R2GO_* ########'.format(t)]
     p2 += [l.replace('log outf=STATIC_SONOS_', 'log outf=V5T_R2GO_SONOS_') for l in part]
-    p3 = ['', '######## part 3: = part 2 with FERMIDIRAC on every MODELS line (V5 read physics), logs V5T_R2GOFD_* ########']
+    p3 = ['', '######## part 3: = part 2 read with FERMIDIRAC (V5 read physics), logs V5T_R2GOFD_* ########',
+          '# each V4 state (computed without FD) is first solved without FD after the LOAD, then FD is switched on and the',
+          '# state is solved again before the drain/gate steps (a direct static FD solve of a LOADed no-FD state gave NaN at 77 K)']
     n = 0
-    for l in part:
+    for i, l in enumerate(part):
         if l.startswith('models '):
             assert l.endswith(' temperature=@temp')
-            l = l.replace(' temperature=@temp', ' fermidirac temperature=@temp')
+            nxt = part[i + 1] if i + 1 < len(part) else ''
+            l = l.replace(' temperature=@temp', (' ^fermidirac' if nxt.startswith('load ') else ' fermidirac') + ' temperature=@temp')
             n += 1
         p3.append(l.replace('log outf=STATIC_SONOS_', 'log outf=V5T_R2GOFD_SONOS_'))
+        if l == 'solve prev' and part[i - 1].startswith('load '):
+            p3 += ['models srh ^pf.nitride fermidirac temperature=@temp', 'solve prev']
     assert n == 4, n
     return '\n'.join(h + p1 + p2 + p3 + ['', 'quit', ''])
 

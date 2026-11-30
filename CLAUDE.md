@@ -565,4 +565,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - V5TEST LOAD FIX (2026-11-30): R2GO 300/77 stopped at the first LOAD ("Could not open MASTER file SONOS_PGM_...|_temp_300|.str"); the user's
   folder (thinclient drive, Windows view) holds the copied V4 files as SONOS_PGM_nt_5e+19%7C_Et_1.2%7C..._temp_300%7C.str ("|" shown as %7C).
   make_v5test.py literal_loads(): every LOAD of a V4 file (R2GO, all E_ decks) now names the %7C file literally. Not run yet.
+- V5TEST R2GO 77 K run 2 (user screenshot, 2026-11-30): the %7C LOAD worked (structure read), then the first static solve after LOAD
+  (part 1: V4 SONOS PGM state computed WITHOUT FD, semiconductor stack, MODELS with fermidirac, 77 K) gave NaN in the n/p RHS at Newton
+  iteration 1 ("Not A Numbers found in currents", "Cannot trap"). V4 (no FD) did the same LOAD + solve prev at 77 K fine -> FD + LOADed
+  no-FD state is the trigger (not proven which term). Fix (not run): R2GO part 1 without LOAD (fresh device + 1 ns transient); R2GO part 3
+  and all E_ decks: LOAD + solve prev with ^fermidirac, then fermidirac (part 3: solve prev again; E_: the Erase transient). Open for V5:
+  LOAD + static solve of an FD-computed state at 77 K (V5 Erase start) not tested; alternative: Erase as a continued transient (no LOAD).
 

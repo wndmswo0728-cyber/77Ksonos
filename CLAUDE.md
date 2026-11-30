@@ -536,3 +536,9 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   -> dt ~1e-9 s needed (~1e5 steps at ~8 s/step): impractical. Manual METHOD QUASI (default TRUE, quasistatic approximation) is the suspect.
 - DIAG_PF7 (not run): atlas/V4/DIAG_PF7/TANOS/300/{DIAG_HF7_TANOS_300K_QOFF.in, DIAG_PF7_TANOS_300K_QOFF_PFon.in, _QOFF_PFoff.in} (make_diag_pf7.py)
   = DIAG_HF PFon / DIAG_PF PFon / DIAG_PF PFoff with ^quasi on every METHOD line (only change). Run in the V4 TANOS 300 folder.
+- DIAG_PF7 RESULT (results/atlas/V4_DIAG_PF7, ATLAS-only, verified): ^quasi changes nothing (HF and both fresh Programs byte-identical to the
+  base logs). The manual lists no other DYNASONOS time-integration option; the remaining control is METHOD DT.MAX.
+- DIAG_PF8 (not run): atlas/V4/DIAG_PF8/TANOS/300/DIAG_PF8_TANOS_300K_{ON_dt1n, OFF_dt1n, ON_dt100p}.in (make_diag_pf8.py) = DIAG_PF fresh +16 V
+  Program with the hold replaced by fixed steps: dt.max 1e-9 to 2 us (.str 0.25/0.5/1/2 us), PF on / off; ON_dt100p = dt.max 1e-10 to 0.25 us
+  (dt convergence). Purpose: conserving references for the first 2 us and whether the stored charge saturates (then 2 us fixes the 100 us
+  state). ~2000-2500 steps each (~8 s/step seen before -> ~4-6 h). LOAD nothing.

@@ -588,4 +588,9 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   from 3.3 us (up to 1.1e-8 A/um, sign changes, charge jumps, 1466 steps instead of ~300) with PF OFF -> hole runaway tied to FD, not PF;
   77 K clean, Q(100 us) -1.442e-14 C/um (no-FD 77fix -4.97e-15). V5 decks now: FERMIDIRAC only in silicon ("models material=silicon
   fermidirac temperature=@temp" after the header MODELS line), all other MODELS Boltzmann. Step check to redo with these PD50/PD100 decks.
+- V5 STEP = D50 (user, 2026-12-01: no time for D100; measured with FD on all regions, 4 runs in parallel: 300 K 10.6 s/step (PD50 1466
+  steps 4.3 h), 77 K 26.5 s/step (334 steps 2.46 h) -> full deck D50 ~4 h (300 K) / ~9.5 h (77 K), D100 ~5 / ~13 h for SONOS). make_v5.py
+  N_FULL = 50; PD50 = the full-deck Program exactly (checked for all six), PD100 = 2x finer. Step check: 300 K new PD100 vs the full
+  deck TRNS_PGM log; 77 K the running old (all-region FD) PD100 vs the finished old PD50 (and old PD50 vs the new full-deck Program
+  shows whether Si-only FD changes 77 K). D50 error ~ 2 x (Q_D50 - Q_D100).
 

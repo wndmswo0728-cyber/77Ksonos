@@ -9,8 +9,10 @@ Changes vs the V4 deck (atlas/V4/<DEV>/<T>/<DEV>_<T>K.in), and why (problem numb
      all regions gave a non-physical hole current at 300 K (SONOS PD50, 2026-12-01), so the stack stays Boltzmann.
   2. No emission during the pulses: ^pf.nitride in the Program/Erase transients and tau.n/tau.p removed (problem 2: with
      pf.nitride ATLAS loses trapped electrons at 300 K; with pf.nitride off and tau.n kept ATLAS would emit at 1e4 /s at both T).
-  3. Pulse holds with D100 steps (dt.max = end of the time decade / 100) instead of the V4 hold METHODs (problem 5: the V4
-     steps underestimated the Program charge by 5-11 %). 1 us at 0 V after each pulse with dt.max 1e-8 s (V4: 1e-3 s).
+  3. Pulse holds with D50 steps (dt.max = end of the time decade / 50, ~45 steps per decade) instead of the V4 hold METHODs
+     (problem 5: the V4 steps, ~0.4 x elapsed time, underestimated the Program charge by 5-11 %). D100 would take ~40 % longer
+     (77 K full deck ~13-14.5 h vs ~9.5-10.5 h); user decision 2026-12-01: D50, step error checked with the PD50/PD100 decks.
+     1 us at 0 V after each pulse with dt.max 1e-8 s (V4: 1e-3 s).
   4. Erase continues from the Program state in the same transient run (no LOAD + static solve; with FERMIDIRAC that gave NaN at
      77 K, V5T_R2GO_SONOS_77K run of 2026-11-30). The erase ramp and holds use RELATIVE times.
   5. Reads in part 2 with the stack as insulators in the header (problem 3: reads inside part 1 shift VT; the insulator-header
@@ -37,13 +39,17 @@ def f(x):
     return f'{m}e{int(e)}'
 
 
-def d100(t_end, t0=1e-9):
+N_FULL = 50   # step setting of the full decks (D50)
+
+
+def dsched(n, t_end, t0=1e-9):
+    """D<n>: [(dt.max, segment start, segment end)] from t0 to t_end, dt.max = end of the time decade / n."""
     out = []
     for e in (1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3):
         if t0 >= t_end * (1 - 1e-9):
             break
         stop = min(e, t_end)
-        out.append((e / 100, t0, stop))
+        out.append((e / n, t0, stop))
         t0 = stop
     return out
 
@@ -78,14 +84,13 @@ def deck(dev, t):
 
     init = v4[i_init:i_pgm]
     assert init[1] == 'models srh temperature=@temp'
-    assert init[1] == 'models srh temperature=@temp'
 
     pgm = v4[i_pgm:i_h0]
     pgm[pgm.index('models srh pf.nitride temperature=@temp')] = M_OFF
     lg = next(i for i, l in enumerate(pgm) if l.startswith('log outf=TRNS_PGM'))
     pgm[lg] = pgm[lg] + ' sonos.curr'
-    pgm += ['# hold with D100 steps (dt.max = end of the time decade / 100); replaces the V4 hold METHODs']
-    for dtmax, a, b in d100(1e-4):
+    pgm += [f'# hold with D{N_FULL} steps (dt.max = end of the time decade / {N_FULL}); replaces the V4 hold METHODs']
+    for dtmax, a, b in dsched(N_FULL, 1e-4):
         pgm += [f'method dt.max={f(dtmax)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b)} proj']
     fall = v4[i_tp + 1:i_vp]
     j = fall.index('method dt.max=1e-3 dt.min=1e-25')
@@ -101,8 +106,8 @@ def deck(dev, t):
             '# itlimit=50: team TANOS.in/TANS.in (method dt.min=1.0e-15 itlimit=50 before the erase); dt.min stays 1e-25',
             'method dt.max=5e-12 dt.min=1e-25 cx.tol=1e-4 itlimit=50',
             'solve vcgate=$ecgate ramptime=1e-9 tstep=1e-12 tstop=1e-9 relative',
-            '# hold with D100 steps, relative segments (segment ends 10 ns, 100 ns, 1 us, 10 us, 100 us, 500 us after the start)']
-    for dtmax, a, b in d100(5e-4):
+            f'# hold with D{N_FULL} steps, relative segments (segment ends 10 ns, 100 ns, 1 us, 10 us, 100 us, 500 us after the start)']
+    for dtmax, a, b in dsched(N_FULL, 5e-4):
         ers += [f'method dt.max={f(dtmax)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b - a)} relative proj']
     efall = v4[i_te + 1:i_ve]
     j = efall.index(HOLD0)
@@ -132,35 +137,18 @@ def deck(dev, t):
 
 def step_check(dev, t, n):
     """<DEV>_<T>K_PD<n>.in = part 1 of the V5 deck up to the end of the Program hold with D<n> steps; no saves.
-    PD100 = exactly the Program of the V5 deck; PD50 = same with steps 2x larger. Q(100 us) of the two logs differ by about the
-    step error of D100 -> run both first, then the full decks (user, 2026-11-30: check the step first, then run everything)."""
+    PD50 = exactly the Program of the V5 deck (D50); PD100 = same with steps 2x smaller. The difference of Q(100 us) between the two
+    is about the step error of D100, and the error of D50 is about twice that (first-order time integration)."""
     lines = deck(dev, t).split('\n')
-    i0 = lines.index('# hold with D100 steps (dt.max = end of the time decade / 100); replaces the V4 hold METHODs')
+    i0 = next(i for i, l in enumerate(lines) if l.startswith('# hold with D'))
     i1 = lines.index('solve tstop=1.0e-4 proj')
     hold = [f'# hold with D{n} steps (dt.max = end of the time decade / {n})']
-    for dtmax, a, b in d100(1e-4):
-        hold += [f'method dt.max={f(dtmax * 100 / n)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b)} proj']
+    for dtmax, a, b in dsched(n, 1e-4):
+        hold += [f'method dt.max={f(dtmax)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b)} proj']
     out = lines[:i0] + hold + ['log off', '', 'quit', '']
     out[7] = f'# {dev} {t} K step check PD{n}: Program of the V5 deck (to 100 us) with D{n} steps; no saves.'
     out = [l for l in out if not l.startswith('save outf=')]
     out = [l.replace('log outf=TRNS_PGM_', f'log outf=TRNS_PGM_D{n}_') for l in out]
-    return '\n'.join(out)
-
-
-def d50_check(dev, t):
-    """<DEV>_<T>K_PD50.in = part 1 of the V5 deck up to the end of the Program hold, with D50 instead of D100 steps (only
-    difference). Its TRNS_PGM_D50 log vs the V5 TRNS_PGM log at 100 us shows whether D100 is fine (step check, problem 5).
-    No .str saves, so it can run in the same folder as the V5 deck."""
-    lines = deck(dev, t).split('\n')
-    i0 = lines.index('# hold with D100 steps (dt.max = end of the time decade / 100); replaces the V4 hold METHODs')
-    i1 = lines.index('solve tstop=1.0e-4 proj')
-    hold = ['# hold with D50 steps (dt.max = end of the time decade / 50): the only difference vs the V5 deck Program']
-    for dtmax, a, b in d100(1e-4):
-        hold += [f'method dt.max={f(dtmax * 2)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b)} proj']
-    out = lines[:i0] + hold + ['log off', '', 'quit', '']
-    out[7] = f'# {dev} {t} K step check: V5 deck Program (to 100 us) with D50 steps instead of D100 (only difference); no saves.'
-    out = [l for l in out if not l.startswith('save outf=')]
-    out = [l.replace('log outf=TRNS_PGM_', 'log outf=TRNS_PGM_D50_') for l in out]
     return '\n'.join(out)
 
 

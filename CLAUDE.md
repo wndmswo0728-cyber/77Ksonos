@@ -584,4 +584,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - Step check FIRST, then the full decks (user, 2026-11-30): make_v5.py step_check() writes <DEV>_<T>K_PD100.in (= the V5 Program to 100 us,
   identical lines except the log name TRNS_PGM_D100_ and no saves) and _PD50.in (steps 2x). Plan: run SONOS PD50+PD100 (300/77), compare
   Q(100 us); pass (<= 1 %) -> SONOS full decks; TANOS/TANS have faster injection -> their own PD50/PD100 check before their full decks.
+- V5 SONOS PD50 with FD on every region (results/atlas/V5_SONOS_PD_allFD, ATLAS-only, verified): 300 K non-physical tunnel-oxide hole current
+  from 3.3 us (up to 1.1e-8 A/um, sign changes, charge jumps, 1466 steps instead of ~300) with PF OFF -> hole runaway tied to FD, not PF;
+  77 K clean, Q(100 us) -1.442e-14 C/um (no-FD 77fix -4.97e-15). V5 decks now: FERMIDIRAC only in silicon ("models material=silicon
+  fermidirac temperature=@temp" after the header MODELS line), all other MODELS Boltzmann. Step check to redo with these PD50/PD100 decks.
 

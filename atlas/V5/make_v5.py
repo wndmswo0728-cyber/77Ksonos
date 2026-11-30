@@ -5,7 +5,8 @@ One .in file = two ATLAS parts:
   part 2 (second `go atlas`, gate stack as insulators in the header): static reads of the three saved states.
 
 Changes vs the V4 deck (atlas/V4/<DEV>/<T>/<DEV>_<T>K.in), and why (problem numbers of atlas/PE_ISSUES_TEAM_KO.md):
-  1. FERMIDIRAC on the MODELS lines of part 1 (problem 1: without it the 77 K injection is 6x too low).
+  1. FERMIDIRAC in silicon (MODELS MATERIAL=silicon) in part 1 (problem 1: without it the 77 K injection is 6x too low); FD on
+     all regions gave a non-physical hole current at 300 K (SONOS PD50, 2026-12-01), so the stack stays Boltzmann.
   2. No emission during the pulses: ^pf.nitride in the Program/Erase transients and tau.n/tau.p removed (problem 2: with
      pf.nitride ATLAS loses trapped electrons at 300 K; with pf.nitride off and tau.n kept ATLAS would emit at 1e4 /s at both T).
   3. Pulse holds with D100 steps (dt.max = end of the time decade / 100) instead of the V4 hold METHODs (problem 5: the V4
@@ -22,7 +23,12 @@ import os
 
 V4 = '../V4/{dev}/{t}/{dev}_{t}K.in'
 TAU = ' tau.n=1.0e-4 tau.p=1.0e-4'
-M_OFF = 'models srh ^pf.nitride fermidirac temperature=@temp'
+M_OFF = 'models srh ^pf.nitride temperature=@temp'
+# FERMIDIRAC only in silicon (2026-12-01): with FD on every region (all stack materials too) the 300 K SONOS Program (PD50) showed
+# a non-physical hole current through the tunnel oxide from 3.3 us on (sign changes, charge jumps, 5x more steps); at 77 K a LOAD +
+# static solve with FD gave NaN. FD is needed for the inversion electrons in silicon (problem 1); the stack layers are wide-gap
+# 'semiconductors' only for DYNASONOS, so they keep Boltzmann statistics. MODELS MATERIAL=: manual 22.38.
+M_FD = 'models material=silicon fermidirac temperature=@temp'
 HOLD0 = 'method dt.max=1e-3 dt.min=1e-25 cx.tol=1e-4'
 
 
@@ -65,14 +71,14 @@ def deck(dev, t):
     im = [i for i, l in enumerate(h) if l.startswith('models ')]
     ic = [i for i, l in enumerate(h) if l.startswith('nitridecharge ')]
     assert len(im) == 1 and len(ic) == 1 and TAU in h[ic[0]]
-    h[im[0]] = 'models srh fermidirac temperature=@temp'
+    h[im[0]:im[0] + 1] = ['models srh temperature=@temp', '# Fermi-Dirac statistics in silicon only (see make_v5.py)', M_FD]
     i = ic[0]
     h[i:i + 1] = ['# tau.n/tau.p removed: no emission in the pulses (with pf.nitride off ATLAS would use 1/TAU.N = 1e4 /s at every T)',
                   h[i].replace(TAU, '')]
 
     init = v4[i_init:i_pgm]
     assert init[1] == 'models srh temperature=@temp'
-    init[1] = 'models srh fermidirac temperature=@temp'
+    assert init[1] == 'models srh temperature=@temp'
 
     pgm = v4[i_pgm:i_h0]
     pgm[pgm.index('models srh pf.nitride temperature=@temp')] = M_OFF

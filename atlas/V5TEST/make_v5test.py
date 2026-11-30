@@ -23,7 +23,11 @@ Tests:
   SONOS/<T>/V5T_R2GO_SONOS_<T>K.in               read in a 2nd and 3rd `go atlas` part of the same file (problem 3).
                                                   Run in the V4 SONOS <T> folder.
   TANS/<T>/V5T_PE_DTS_TANS_<T>K.in               full TANS Program + Erase with DTS steps (problem 8). Run anywhere.
-The 300 K and 77 K decks of a test differ only in `set temp`.
+  TANOS/300/V5T_{P,E}_PFTAIL_TANOS_300K.in       = P_DTS / E_DTS (unchanged up to the pulse end) + at the pulse voltage 0.2 us
+                                                  without emission (control) and 2 us with PF ON at dt.max 1e-9 s: is the
+                                                  no-emission state after a LONG pulse far from the PF state? At 300 K these
+                                                  replace P_DTS / E_DTS (not written there).
+The 300 K and 77 K decks of a test differ only in `set temp` (P_DTS/E_DTS at 77 K = PFTAIL at 300 K without the tail).
 
 Usage: python3 make_v5test.py   (run in atlas/V5TEST)
 """
@@ -156,6 +160,40 @@ def e_test(kind, pf_on, t):
     return '\n'.join(h + body), nsteps(sch)
 
 
+def pf_tail(which, t=300):
+    """PFTAIL: the DTS test (no emission over the whole long pulse) + at the end of the pulse, still at the pulse voltage:
+    0.2 us more without emission (control) and then 2 us with pf.nitride ON at dt.max 1e-9 s (converged with PF, DIAG_PF8).
+    Question: how far is the no-emission state at the end of a LONG pulse (100 us / 500 us, vs 1-5 us in Hur 2023) from the
+    state with PF? Rows with emission times > 2 us relax only partly in the tail (lower bound for them)."""
+    nm = NAME['TANOS']
+    if which == 'P':
+        txt, n = p_test('DTS', t)
+        base, old, new = 1e-4, 'V5T_P_DTS_', 'V5T_P_PFTAIL_'
+    else:
+        txt, n = e_test('DTS', False, t)
+        base, old, new = 5e-4, 'V5T_E_DTS_', 'V5T_E_PFTAIL_'
+    lines = txt.replace(old, new).split('\n')
+    assert lines[-4:] == ['log off', '', 'quit', '']
+    lines = lines[:-4]
+    pulse = '+16 V Program' if which == 'P' else '-12 V Erase'
+    lines[7] = (f'# V5 test {new[4:-1]}: = {old[4:-1]} (TANOS {t} K {pulse}, FD, no emission, DTS steps), then at the end of the pulse '
+                '0.2 us without emission (control) and 2 us with PF ON at dt.max 1e-9 s.')
+    s = lambda x: f'{x:.4e}'
+    lines += ['',
+              '######## PF tail (pulse voltage kept): how far is the no-emission state at the end of the long pulse from the PF state? ########',
+              '# control: 0.2 us more with emission still off, dt.max 1e-9 s (change without PF: injection only)',
+              'method dt.max=1.0e-9 dt.min=1e-25 cx.tol=1e-4',
+              f'solve tstop={s(base + 0.2e-6)} proj',
+              f'save outf={new}TANOS_tailctrl{nm}.str',
+              '# PF ON (only change); dt.max 1e-9 s keeps (emission rate <= 1e7 /s) x dt <= 0.01 (converged with PF on, DIAG_PF8)',
+              M_ON,
+              f'solve tstop={s(base + 0.7e-6)} proj', f'save outf={new}TANOS_tailPF0p5us{nm}.str',
+              f'solve tstop={s(base + 1.2e-6)} proj', f'save outf={new}TANOS_tailPF1us{nm}.str',
+              f'solve tstop={s(base + 2.2e-6)} proj', f'save outf={new}TANOS_tailPF2us{nm}.str',
+              'log off', '', 'quit', '']
+    return '\n'.join(lines), n + 2200
+
+
 def tans_pe(t):
     dev, nm = 'TANS', NAME['TANS']
     v4 = open(V4.format(dev=dev, t=t)).read().split('\n')
@@ -232,15 +270,21 @@ if __name__ == '__main__':
         os.makedirs(f'TANOS/{t}', exist_ok=True)
         os.makedirs(f'SONOS/{t}', exist_ok=True)
         os.makedirs(f'TANS/{t}', exist_ok=True)
-        for kind in ('REF', 'DTS', 'DTS2'):
+        # at 300 K the PFTAIL decks contain the DTS decks unchanged up to the pulse end, so P_DTS/E_DTS are not written there
+        for kind in ('REF', 'DTS2') if t == 300 else ('REF', 'DTS', 'DTS2'):
             txt, n = p_test(kind, t)
             open(f'TANOS/{t}/V5T_P_{kind}_TANOS_{t}K.in', 'w').write(txt)
             steps[f'TANOS/{t}/V5T_P_{kind}'] = n
-        for kind, on in (('REF', False), ('DTS', False)) + ((('REF', True),) if t == 300 else ()):
+        for kind, on in (('REF', False), ('REF', True)) if t == 300 else (('REF', False), ('DTS', False)):
             txt, n = e_test(kind, on, t)
             tag = f'E_{kind}_{"ON" if on else "OFF"}' if kind == 'REF' else f'E_{kind}'
             open(f'TANOS/{t}/V5T_{tag}_TANOS_{t}K.in', 'w').write(txt)
             steps[f'TANOS/{t}/V5T_{tag}'] = n
+        if t == 300:
+            for which in ('P', 'E'):
+                txt, n = pf_tail(which, t)
+                open(f'TANOS/{t}/V5T_{which}_PFTAIL_TANOS_{t}K.in', 'w').write(txt)
+                steps[f'TANOS/{t}/V5T_{which}_PFTAIL'] = n
         txt, n = tans_pe(t)
         open(f'TANS/{t}/V5T_PE_DTS_TANS_{t}K.in', 'w').write(txt)
         steps[f'TANS/{t}/V5T_PE_DTS'] = n

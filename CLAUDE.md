@@ -560,4 +560,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Erase from the V4 TANOS PGM .str (LOAD; run with that .str); SONOS R2GO = part 1 (semiconductor, LOAD V4 PGM, 1 ns transient) + 2nd go atlas
   = V3 SONOS_READ (must equal STATIC_SONOS_*) + 3rd go atlas same with FD; TANS PE_DTS full Program+Erase. check_deck: only expected flags
   (external LOAD, pulse with pf.nitride off, external-LOAD bias).
+  PFTAIL (300 K, replaces P_DTS/E_DTS there; identical up to the pulse end): + at the pulse voltage 0.2 us no emission (control) + 2 us
+  PF ON at dt.max 1e-9 (tail .str tailctrl/tailPF0p5us/1us/2us): how far is the no-emission state after a LONG pulse from the PF state
+  (Hur 2023 pulses 1-5 us vs ours 100/500 us; TANOS +16 V emission times 0.1-25 us). Batch run: deckbuild -run -ascii <in> -outfile <out>.
 

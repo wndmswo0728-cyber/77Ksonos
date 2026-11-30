@@ -69,6 +69,8 @@
 | `V5T_E_*_TANOS_<T>K` | V4 TANOS `<T>` 폴더의 `TANOS_PGM_nt_5e+19|…_temp_<T>|.str` |
 | `V5T_R2GO_SONOS_<T>K` | V4 SONOS `<T>` 폴더의 `SONOS_initial_…|.str`, `SONOS_PGM_…|.str`, `SONOS_ERS_…|.str` |
 
+**파일 이름:** 사용자 드라이브에 복사된 V4 파일은 이름의 `|`가 `%7C`로 바뀌어 있다(예: `SONOS_PGM_nt_5e+19%7C_Et_1.2%7C…_temp_300%7C.str`). 덱의 LOAD 줄은 이 `%7C` 이름을 그대로 쓴다. 이름을 바꾸지 말고 그대로 둔다.
+
 **실행:** DeckBuild에서 열고 실행하거나, 덱이 있는 폴더에서 배치로 실행한다(DeckBuild 매뉴얼 3.2절).
 
 ```

@@ -111,7 +111,8 @@ models srh fermidirac temperature=@temp
 solve init
 solve prev
 models srh ^pf.nitride fermidirac temperature=@temp
-load infile=SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
+# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
+load infile=SONOS_PGM_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_300%7C.str master
 solve prev
 # a short DYNASONOS transient at 0 V, as a V5 file has its P/E transients before the read part
 log outf=V5T_R2GO_part1_SONOS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.log
@@ -224,7 +225,8 @@ probe name=netcharge sonos.charge integrate x.min=@Lgate_left x.max=@Lgate_right
 
 ######## initial read: original range -1 -> 6 V ########
 models srh ^pf.nitride temperature=@temp
-load infile=SONOS_initial_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
+# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_initial_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
+load infile=SONOS_initial_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_300%7C.str master
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001
@@ -239,7 +241,8 @@ log off
 
 ######## PGM read: original range 1 -> 8 V ########
 models srh ^pf.nitride temperature=@temp
-load infile=SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
+# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
+load infile=SONOS_PGM_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_300%7C.str master
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001
@@ -254,7 +257,8 @@ log off
 
 ######## ERS read: original range -2 -> 7 V ########
 models srh ^pf.nitride temperature=@temp
-load infile=SONOS_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
+# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
+load infile=SONOS_ERS_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_300%7C.str master
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001
@@ -373,7 +377,8 @@ probe name=netcharge sonos.charge integrate x.min=@Lgate_left x.max=@Lgate_right
 
 ######## initial read: original range -1 -> 6 V ########
 models srh ^pf.nitride fermidirac temperature=@temp
-load infile=SONOS_initial_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
+# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_initial_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
+load infile=SONOS_initial_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_300%7C.str master
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001
@@ -388,7 +393,8 @@ log off
 
 ######## PGM read: original range 1 -> 8 V ########
 models srh ^pf.nitride fermidirac temperature=@temp
-load infile=SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
+# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_PGM_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
+load infile=SONOS_PGM_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_300%7C.str master
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001
@@ -403,7 +409,8 @@ log off
 
 ######## ERS read: original range -2 -> 7 V ########
 models srh ^pf.nitride fermidirac temperature=@temp
-load infile=SONOS_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str master
+# V4 file as copied on the user drive ("|" shown as %7C); same file as SONOS_ERS_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.str
+load infile=SONOS_ERS_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_300%7C.str master
 solve prev
 # drain to 0.1 V in small steps at Vg = 0 (one 0.1 V step diverges at 77 K)
 solve vdrain=0.0001

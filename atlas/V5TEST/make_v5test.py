@@ -179,6 +179,26 @@ def r2go(t):
     return '\n'.join(h + p1 + p2 + p3 + ['', 'quit', ''])
 
 
+# The V4 state files the tests LOAD were copied on the user's drive, where "|" in a file name appears as "%7C"
+# (user's folder listing, 2026-11-30: SONOS_PGM_nt_5e+19%7C_Et_1.2%7C..._temp_300%7C.str). ATLAS looked for the "|" name and
+# stopped ("Could not open MASTER file"). The LOAD lines therefore name these files literally, with %7C.
+LIT = {'SONOS': '_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_sio2%7C_cwf_4.05%7C_temp_{t}%7C',
+       'TANOS': '_nt_5e+19%7C_Et_1.2%7C_Tbox_0.003%7C_Nsub_1e+17%7C_toxide_Al2O3%7C_cwf_4.5%7C_temp_{t}%7C'}
+
+
+def literal_loads(txt, t):
+    out = []
+    for l in txt.split('\n'):
+        for dev in ('SONOS', 'TANOS'):
+            for state in ('initial', 'PGM', 'ERS'):
+                old = f'load infile={dev}_{state}{NAME[dev]}.str master'
+                if l == old:
+                    out.append(f'# V4 file as copied on the user drive ("|" shown as %7C); same file as {dev}_{state}{NAME[dev]}.str')
+                    l = f'load infile={dev}_{state}{LIT[dev].format(t=t)}.str master'
+        out.append(l)
+    return '\n'.join(out)
+
+
 def build():
     decks = {}
     P_SAVES = {1e-6: '1us', 1e-5: '10us', 1e-4: '100us'}
@@ -218,6 +238,8 @@ if __name__ == '__main__':
         os.remove(p)
     for p, (txt, k, t) in build().items():
         os.makedirs(os.path.dirname(p), exist_ok=True)
+        txt = literal_loads(txt, t)
+        assert 'load infile=' not in txt or all('%7C' in l for l in txt.split('\n') if l.startswith('load infile='))
         open(p, 'w').write(txt)
         if k:
             print(f'{p:42s} ~{k:5d} steps  ~{k * SEC_PER_STEP[t] / 3600:4.1f} h')

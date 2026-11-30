@@ -562,4 +562,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   difference); SONOS R2GO (part 1 semiconductor + 2nd go atlas = V3 SONOS_READ, must equal STATIC_SONOS_* + 3rd go atlas with FD). TANS after
   the step choice. Measured step cost: V4 300 K ~9 s, 77 K ~16 s; FD 300 K 12.6 s (estimates use 13/22 s). V5 P/E per device/T: D50 ~4/7 h,
   D100 ~6/10 h (V4 1.8/3.1 h). Batch: deckbuild -run -ascii <in> -outfile <out> (DeckBuild manual 3.2).
+- V5TEST LOAD FIX (2026-11-30): R2GO 300/77 stopped at the first LOAD ("Could not open MASTER file SONOS_PGM_...|_temp_300|.str"); the user's
+  folder (thinclient drive, Windows view) holds the copied V4 files as SONOS_PGM_nt_5e+19%7C_Et_1.2%7C..._temp_300%7C.str ("|" shown as %7C).
+  make_v5test.py literal_loads(): every LOAD of a V4 file (R2GO, all E_ decks) now names the %7C file literally. Not run yet.
 

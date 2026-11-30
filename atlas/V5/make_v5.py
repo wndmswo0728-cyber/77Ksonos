@@ -124,6 +124,23 @@ def deck(dev, t):
     return '\n'.join(part1 + part2 + ['quit', ''])
 
 
+def step_check(dev, t, n):
+    """<DEV>_<T>K_PD<n>.in = part 1 of the V5 deck up to the end of the Program hold with D<n> steps; no saves.
+    PD100 = exactly the Program of the V5 deck; PD50 = same with steps 2x larger. Q(100 us) of the two logs differ by about the
+    step error of D100 -> run both first, then the full decks (user, 2026-11-30: check the step first, then run everything)."""
+    lines = deck(dev, t).split('\n')
+    i0 = lines.index('# hold with D100 steps (dt.max = end of the time decade / 100); replaces the V4 hold METHODs')
+    i1 = lines.index('solve tstop=1.0e-4 proj')
+    hold = [f'# hold with D{n} steps (dt.max = end of the time decade / {n})']
+    for dtmax, a, b in d100(1e-4):
+        hold += [f'method dt.max={f(dtmax * 100 / n)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b)} proj']
+    out = lines[:i0] + hold + ['log off', '', 'quit', '']
+    out[7] = f'# {dev} {t} K step check PD{n}: Program of the V5 deck (to 100 us) with D{n} steps; no saves.'
+    out = [l for l in out if not l.startswith('save outf=')]
+    out = [l.replace('log outf=TRNS_PGM_', f'log outf=TRNS_PGM_D{n}_') for l in out]
+    return '\n'.join(out)
+
+
 def d50_check(dev, t):
     """<DEV>_<T>K_PD50.in = part 1 of the V5 deck up to the end of the Program hold, with D50 instead of D100 steps (only
     difference). Its TRNS_PGM_D50 log vs the V5 TRNS_PGM log at 100 us shows whether D100 is fine (step check, problem 5).
@@ -146,4 +163,5 @@ if __name__ == '__main__':
         for t in (300, 77):
             os.makedirs(f'{dev}/{t}', exist_ok=True)
             open(f'{dev}/{t}/{dev}_{t}K.in', 'w').write(deck(dev, t))
-            open(f'{dev}/{t}/{dev}_{t}K_PD50.in', 'w').write(d50_check(dev, t))
+            for n in (50, 100):
+                open(f'{dev}/{t}/{dev}_{t}K_PD{n}.in', 'w').write(step_check(dev, t, n))

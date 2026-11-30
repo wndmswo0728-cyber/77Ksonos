@@ -581,4 +581,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - V5 order corrected (user, 2026-11-30): SONOS first (agreed plan: SONOS, then TANOS). Step-check decks atlas/V5/<DEV>/<T>/<DEV>_<T>K_PD50.in
   (make_v5.py d50_check: V5 part 1 to the end of the Program hold with D50 instead of D100, only difference; no saves; log TRNS_PGM_D50_*).
   Run now: V5 SONOS 300/77 + SONOS PD50 300/77. TANOS/TANS afterwards (the V5TEST TANOS P_D50 decks are superseded by the PD50 decks).
+- Step check FIRST, then the full decks (user, 2026-11-30): make_v5.py step_check() writes <DEV>_<T>K_PD100.in (= the V5 Program to 100 us,
+  identical lines except the log name TRNS_PGM_D100_ and no saves) and _PD50.in (steps 2x). Plan: run SONOS PD50+PD100 (300/77), compare
+  Q(100 us); pass (<= 1 %) -> SONOS full decks; TANOS/TANS have faster injection -> their own PD50/PD100 check before their full decks.
 

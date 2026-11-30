@@ -542,3 +542,12 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Program with the hold replaced by fixed steps: dt.max 1e-9 to 2 us (.str 0.25/0.5/1/2 us), PF on / off; ON_dt100p = dt.max 1e-10 to 0.25 us
   (dt convergence); ON_dt1n_FD = ON_dt1n + FERMIDIRAC on the 3 MODELS lines (V5 physics; V4 has no FD). Purpose: conserving references for the first 2 us and whether the stored charge saturates (then 2 us fixes the 100 us
   state). ~2000-2500 steps each (~8 s/step seen before -> ~4-6 h). LOAD nothing.
+- DIAG_PF8 RESULT (results/atlas/V4_DIAG_PF8, ATLAS-only, verified): fresh TANOS 300 K +16 V Program with fixed steps. dt 1e-9 vs 1e-10 s: Q ratio
+  0.971 at 5 ns -> 0.9975 at 250 ns (converged). Fine steps PF on/off: Q 2 us -2.279e-14 / -2.250e-14 (on/off 1.0005/1.0019/1.0057/1.0130 at
+  0.25/0.5/1/2 us; PF on stores MORE: emitted electrons retrap toward the gate, tunnel field higher; blocking current 3e-13 vs injection 2e-9 A/um).
+  The V4 PF-on saturation (-2.229e-14 at 100 us) is the artifact. Default V4 steps (dt ~0.4 t) vs fine: PF on 0.884 (65 ns) -> 0.827 (1.8 us,
+  growing); PF off 0.890 (65 ns) -> 0.956 (1.8 us, shrinking). No saturation: +2.87e-15 C/um per doubling of t (log-linear) -> a 2 us
+  reference does not fix 100 us; 1e-9 s over 100 us = 1e5 steps (~220-350 h), not practical. ON_dt1n_FD: injection 5.6x at 1 ns, Q 1 us
+  -2.577e-14; hole runaway 172-275 ns (tunnel hole current 1e-20 -> 4.3e-7 A/um, x2.3 per step; hole traps full 1e19 in y -0.0092..-0.0061;
+  Si surface hole QFL displaced 14.3 eV, p 1e-244; reading: sub-CLIM.DD Si hole QFL used in the DYNASONOS Si VB occupation), decays by
+  500 ns; NaN at 1.529 us (log smooth, cause not identified).

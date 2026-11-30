@@ -553,14 +553,13 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   500 ns; NaN at 1.529 us (log smooth, cause not identified).
 - DECISION (user, 2026-11-30, provisional, team to confirm): P/E pulses WITHOUT emission (^pf.nitride + tau.n/tau.p removed; with PF off and
   tau kept ATLAS would emit at 1/TAU.N = 1e4 /s at both T), retention keeps PF. Team discussion doc: atlas/PE_ISSUES_TEAM_KO.md (problems 1-8).
-- V5TEST (not run): atlas/V5TEST/make_v5test.py -> atlas/V5TEST/<DEV>/<T>/V5T_*.in, plan/pass criteria atlas/V5TEST/README_KO.md. All P/E tests =
-  V4 + FERMIDIRAC on every MODELS line + no tau + ^pf.nitride in pulses (except E_REF_ON) + sonos.curr/sonos.rates; hold steps REF (1e-11/1e-10/
-  1e-9 s per decade), DTS (dt.max = decade end/200), DTS2 (/400) replace the V4 hold METHODs (dt.min 1e-8/1e-7/1e-6 forced there); DTS/DTS2
-  also limit the 1 us 0 V hold after a pulse to 1e-8 s. TANOS P_{REF(1 us),DTS,DTS2(100 us)} fresh Program; E_{REF_OFF,DTS} (+E_REF_ON 300 K)
-  Erase from the V4 TANOS PGM .str (LOAD; run with that .str); SONOS R2GO = part 1 (semiconductor, LOAD V4 PGM, 1 ns transient) + 2nd go atlas
-  = V3 SONOS_READ (must equal STATIC_SONOS_*) + 3rd go atlas same with FD; TANS PE_DTS full Program+Erase. check_deck: only expected flags
-  (external LOAD, pulse with pf.nitride off, external-LOAD bias).
-  PFTAIL (300 K, replaces P_DTS/E_DTS there; identical up to the pulse end): + at the pulse voltage 0.2 us no emission (control) + 2 us
-  PF ON at dt.max 1e-9 (tail .str tailctrl/tailPF0p5us/1us/2us): how far is the no-emission state after a LONG pulse from the PF state
-  (Hur 2023 pulses 1-5 us vs ours 100/500 us; TANOS +16 V emission times 0.1-25 us). Batch run: deckbuild -run -ascii <in> -outfile <out>.
+- V5TEST (not run, slimmed 2026-11-30 after the user objected to 10-17 h REF runs): atlas/V5TEST/make_v5test.py -> atlas/V5TEST/<DEV>/<T>/V5T_*.in,
+  plan/criteria/time estimates atlas/V5TEST/README_KO.md. All P/E tests = V4 + FERMIDIRAC on every MODELS line + no tau + ^pf.nitride in pulses
+  + sonos.curr/sonos.rates. Hold steps D<N>: dt.max = decade end / N (D50/D100/D200; error of D<N> ~ Q(D<N>) - Q(D<2N>), no fine reference).
+  TANOS P_D{50,100,200} (fresh Program 100 us) and E_D{50,100,200} (Erase 500 us from the V4 TANOS PGM .str) at both T; at 300 K D100 is
+  inside P_/E_PFTAIL (+ 0.2 us no-emission control + 1 us PF ON at dt.max 1e-9 at the pulse voltage: PF effect after a LONG pulse, Hur 2023
+  pulses 1-5 us vs ours 100/500 us, TANOS +16 V emission times 0.1-25 us); E_PFON/E_PFOFF (300 K, Erase dt.max 1e-9 to 1 us, PF the only
+  difference); SONOS R2GO (part 1 semiconductor + 2nd go atlas = V3 SONOS_READ, must equal STATIC_SONOS_* + 3rd go atlas with FD). TANS after
+  the step choice. Measured step cost: V4 300 K ~9 s, 77 K ~16 s; FD 300 K 12.6 s (estimates use 13/22 s). V5 P/E per device/T: D50 ~4/7 h,
+  D100 ~6/10 h (V4 1.8/3.1 h). Batch: deckbuild -run -ascii <in> -outfile <out> (DeckBuild manual 3.2).
 

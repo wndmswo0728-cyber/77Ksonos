@@ -551,3 +551,13 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   -2.577e-14; hole runaway 172-275 ns (tunnel hole current 1e-20 -> 4.3e-7 A/um, x2.3 per step; hole traps full 1e19 in y -0.0092..-0.0061;
   Si surface hole QFL displaced 14.3 eV, p 1e-244; reading: sub-CLIM.DD Si hole QFL used in the DYNASONOS Si VB occupation), decays by
   500 ns; NaN at 1.529 us (log smooth, cause not identified).
+- DECISION (user, 2026-11-30, provisional, team to confirm): P/E pulses WITHOUT emission (^pf.nitride + tau.n/tau.p removed; with PF off and
+  tau kept ATLAS would emit at 1/TAU.N = 1e4 /s at both T), retention keeps PF. Team discussion doc: atlas/PE_ISSUES_TEAM_KO.md (problems 1-8).
+- V5TEST (not run): atlas/V5TEST/make_v5test.py -> atlas/V5TEST/<DEV>/<T>/V5T_*.in, plan/pass criteria atlas/V5TEST/README_KO.md. All P/E tests =
+  V4 + FERMIDIRAC on every MODELS line + no tau + ^pf.nitride in pulses (except E_REF_ON) + sonos.curr/sonos.rates; hold steps REF (1e-11/1e-10/
+  1e-9 s per decade), DTS (dt.max = decade end/200), DTS2 (/400) replace the V4 hold METHODs (dt.min 1e-8/1e-7/1e-6 forced there); DTS/DTS2
+  also limit the 1 us 0 V hold after a pulse to 1e-8 s. TANOS P_{REF(1 us),DTS,DTS2(100 us)} fresh Program; E_{REF_OFF,DTS} (+E_REF_ON 300 K)
+  Erase from the V4 TANOS PGM .str (LOAD; run with that .str); SONOS R2GO = part 1 (semiconductor, LOAD V4 PGM, 1 ns transient) + 2nd go atlas
+  = V3 SONOS_READ (must equal STATIC_SONOS_*) + 3rd go atlas same with FD; TANS PE_DTS full Program+Erase. check_deck: only expected flags
+  (external LOAD, pulse with pf.nitride off, external-LOAD bias).
+

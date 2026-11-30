@@ -38,3 +38,70 @@ All tests LOAD the V4 TANOS 300 K Program state, apply +12 V and hold to 10 ms. 
 | HD3 | hole.depth=3.0 | hole PF off, electron PF on |
 | NOHT | nt.p=0 | no hole-trap system. The LOADed pt is then not used, so netcharge starts at -2.2445e-14 instead of -2.2290e-14 |
 | RATE | PF on to 1 ms, then dt.max 1e-8 to 1.001 ms + .str | per-node trap rate (difference of the two .str / 1e-6 s) vs SONOS.RATES 832 and Eq. 3-590 |
+
+# DIAG_PF6 RESULTS (ATLAS-only, verified; user upload 2026-11-30, includes the DeckBuild rto.xml run outputs)
+
+## Charge balance, +12 V hold from the V4 TANOS 300 K Program state
+| run | change | Q(10 ms) (C/um) | retained = -dQ / injected | other |
+|---|---|---|---|---|
+| PF on (ref) | - | -2.09198e-14 | -0.009 | holes +2.0e-15 C/um |
+| no emission (ref) | ^pf.nitride, tau removed | -3.81417e-14 | 0.980 | |
+| PFB3 | pf.barrier=3.0 | -3.81417e-14 | 0.980 | identical to no emission, to all printed digits |
+| HD3 | hole.depth=3.0 | -2.03897e-14 | -0.012 | holes still created (+2.75e-15 by 1 ms) |
+| NOHT | nt.p=0 | -2.28824e-14 | 0.006 | no holes; electrons still lost |
+| CAPLO | no emission, sigmat.n 1e-13 -> 1e-17 | -2.56125e-14 | 0.054 | electrons leave through the blocking insulator: integral 5.41e-14 of 6.13e-14 injected |
+
+(The deck variable xs resolves to sigmat.n = 1e-13 cm2 in the run output, not 1e-14.)
+
+Readings:
+- **The electron loss needs electron PF emission.**
+  - PFB3 switches electron PF emission off and equals the no-emission run exactly.
+  - HD3 (hole PF off) and NOHT (no hole traps) still lose the electrons.
+- **The hole build-up also needs electron PF emission and hole traps.**
+  - HD3 still creates holes; PFB3 and NOHT do not.
+  - The mechanism is not identified.
+- **Without PF the Al2O3-side node is not an absorber.** In CAPLO the electrons that reach it pile up (n 2.2e14 cm^-3 at the
+  top node), and the top row fills to 5e19. They then leave through the blocking insulator as a counted current: injected
+  6.13e-14 = stored 3.3e-15 + blocking 5.41e-14 (94 %). The terminal current sum is ~0.
+
+## RATE: what the equations do at small time steps (1 ms -> 1.001 ms, steps 8.7e-9..3.1e-8 s)
+- Trapped electrons +1.532e-17 C/um, injected +1.534e-17 C/um: **99.9 % conserved**. Holes +1.4e-18 C/um.
+- Per nitride row (x = 1.5 um, rate.py):
+  - the trap rate d(nt)/dt equals SONOS.RATES 832 within the 1 us difference accuracy;
+  - the emission rate (capture - d(nt)/dt)/nt equals Eq. 3-590 (PF.B 1e13, eps 7.5 eps0) within 1 %, from 3.4e2 /s (4.3 MV/cm)
+    to 2.2e5 /s (7.2 MV/cm).
+  - v_th from the no-emission run: 1.587e7 cm/s.
+- The same state with the default steps (1.1e-4..4.3e-4 s) keeps < 1 %. **The loss is a time-step effect, not the PF formula.**
+
+## Step-size dependence (NOHT log, no hole traps, steps grouped by size)
+| dt | retained |
+|---|---|
+| < 1e-9 s | 0.999 |
+| 1e-9..1e-8 s | 0.997 |
+| 1e-8..1e-7 s | 0.975 |
+| 1e-7..1e-6 s | 0.745 |
+| 1e-6..1e-5 s | 0.006 |
+| >= 1e-5 s | ~0 |
+
+The largest PF rate is 2.2e5 /s, so the loss sets in at emission rate x dt ~ 0.01-0.1.
+
+## Convergence residual (rto.xml, no new run)
+At accepted steps the electron-continuity RHS is 10^-13.3 A/m (PF on, 9.8 ms). These steps are accepted by the X norm; the RHS
+criterion is 5e-18. A missing flux of ~7e-7 A/m per top node would appear in that norm. The loss is therefore not an unconverged
+residual.
+
+## NOX/NOX2 explained (rto.xml)
+Every "^xnorm" METHOD line printed "Must specify either XNORM, RHSNORM, RXNORM or BOTHNORM in method statement", and the RHS criterion
+stayed 5e-18. The manual way to request RHS-only convergence is RHSNORM (with CR.TOL). Not needed any more.
+
+## Correction: the fresh +16 V Program without emission is also not fully conserving
+DIAG_PF PFoff (fresh device, +16 V):
+- Trapped electrons at 1 us are 1.876e-14 C/um against 2.339e-14 injected (step-end integration), i.e. 80 %.
+- Window by window, the trapezoid and step-end integrations bracket 0.57-0.86 for steps >= 1e-8 s.
+- The capture rate sigma*v*n reaches 1e7 /s in the rows that are filling (n up to 6e12 cm^-3 at 1 us).
+
+So the loss appears whenever an occupancy changes within a step, with capture or emission, PF or not. The earlier statement
+"PF off conserves 98 %" holds for the slow +12 V hold from a programmed state, not for the fresh Program.
+
+At +16 V the PF rate reaches 7e6..1.4e7 /s (DIAG_PF PFon .str). A step limit of rate x dt ~ 0.01 would need dt ~1e-9 s. That is
+~1e5 steps for 100 us at ~8 s per step, which is not practical. Hence the QUASI test (atlas/V4/DIAG_PF7, not run).

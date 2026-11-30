@@ -524,3 +524,15 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - DIAG_PF6 (not run): atlas/V4/DIAG_PF6/TANOS/300/DIAG_HF6_TANOS_300K_{CAPLO,PFB3,HD3,NOHT,RATE}.in (make_diag_pf6.py): CAPLO = noEmit +
   sigmat.n 1e-17 (L2 without PF); PFB3 pf.barrier=3.0 (electron PF off); HD3 hole.depth=3.0 (hole PF off); NOHT nt.p=0; RATE = PFon to 1 ms
   + 1 us at dt.max 1e-8 with .str (per-node trap rate vs 832). Run in the V4 TANOS 300 folder.
+- DIAG_PF6 RESULT (results/atlas/V4_DIAG_PF6, ATLAS-only, verified): PFB3 (pf.barrier 3) = no-emission exactly; HD3 (hole PF off) and NOHT (no hole
+  traps) still lose electrons -> electron PF drives the loss; holes created only with electron PF AND hole traps. CAPLO (no PF, sigmat.n 1e-17):
+  electrons reach the Al2O3-side node, pile up (n 2.2e14) and leave as counted blocking current (94 % balance) -> that node is not an absorber
+  without PF. RATE (1 us at dt <= 3e-8 s from the 1 ms state): trapped electrons +1.532e-17 vs injected 1.534e-17 (99.9 %); per row trap rate =
+  SONOS.RATES 832 and emission = Eq. 3-590 within 1 % -> PF formula correct; the loss is a TIME-STEP effect: NOHT retained 0.999 / 0.975 / 0.745 /
+  ~0 for dt < 1e-8 / 1e-8..1e-7 / 1e-7..1e-6 / >= 1e-6 s (max PF rate 2.2e5 /s). rto.xml: electron RHS at accepted steps 1e-13.3 A/m (X-norm
+  acceptance), far below the lost flux -> not a residual. ^xnorm lines printed "Must specify XNORM, RHSNORM, RXNORM or BOTHNORM".
+  CORRECTION: fresh +16 V Program with NO emission (DIAG_PF PFoff) keeps only ~80 % (capture sigma*v*n up to 1e7 /s in filling rows): loss
+  whenever (capture+emission)*dt >~ 0.1, PF or not. "PF off conserves 98 %" holds only for the slow +12 V hold. At +16 V PF rate 7e6..1.4e7 /s
+  -> dt ~1e-9 s needed (~1e5 steps at ~8 s/step): impractical. Manual METHOD QUASI (default TRUE, quasistatic approximation) is the suspect.
+- DIAG_PF7 (not run): atlas/V4/DIAG_PF7/TANOS/300/{DIAG_HF7_TANOS_300K_QOFF.in, DIAG_PF7_TANOS_300K_QOFF_PFon.in, _QOFF_PFoff.in} (make_diag_pf7.py)
+  = DIAG_HF PFon / DIAG_PF PFon / DIAG_PF PFoff with ^quasi on every METHOD line (only change). Run in the V4 TANOS 300 folder.

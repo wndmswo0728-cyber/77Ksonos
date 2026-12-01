@@ -609,4 +609,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   the team decks saved PGM/ERS there (band + current density during the pulse); V3-V5 had replaced it by the 0 V save (needed for the LOAD reads)
   without keeping the pulse-bias save (my omission). (2) TANOS PGM read 2 -> 9 V (team 1 -> 8). PD decks unchanged. check_deck: only the
   intended "pulse rise with pf.nitride off". Not run.
+- V5 STEP CHECK (results/atlas/V5_PD100_stepcheck, ATLAS-only, verified; tau-bug versions on both sides): Q(100 us) D50/D100 SONOS 300 K 0.9962,
+  TANOS 300 K 0.9981 -> D50 error ~0.8 % / ~0.4 %, D50 kept. Old 77 K D100 (FD everywhere) stopped at 2.2 us: from 0.58 us hole current
+  1e-69 -> 1e-22 A/um and dt stuck near 1e-9 s from 1 us (1346 steps for 1.2 us); 77 K step check not available. Watch the new 77 K full run.
 

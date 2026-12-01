@@ -139,6 +139,10 @@ method dt.max=2.0e-7 dt.min=1e-25 cx.tol=1e-4
 solve tstop=1.0e-5 proj
 method dt.max=2.0e-6 dt.min=1e-25 cx.tol=1e-4
 solve tstop=1.0e-4 proj
+# state at the end of the pulse with the gate still at the pulse voltage (the team decks saved PGM/ERS here): band diagram
+# and current density during the pulse in TonyPlot; the reads use the 0 V state saved after the fall edge
+output qfn qfp con.band val.band Band.param t.quantum
+save outf=TANS_PGM_pulse_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_Al2O3|_cwf_$cwf|_temp_$temp|.str
 # pulse fall edge as a transient (SOLVE INIT after the pulse fails at 77 K with charged nitride): mirrored rise,
 # then 1 us at 0 V; the state is saved at 0 V
 method dt.max=2e-11 dt.min=1e-25
@@ -177,6 +181,10 @@ method dt.max=2.0e-6 dt.min=1e-25 cx.tol=1e-4
 solve tstop=9.0e-5 relative proj
 method dt.max=2.0e-5 dt.min=1e-25 cx.tol=1e-4
 solve tstop=4.0e-4 relative proj
+# state at the end of the pulse with the gate still at the pulse voltage (the team decks saved PGM/ERS here): band diagram
+# and current density during the pulse in TonyPlot; the reads use the 0 V state saved after the fall edge
+output qfn qfp con.band val.band Band.param t.quantum
+save outf=TANS_ERS_pulse_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_Al2O3|_cwf_$cwf|_temp_$temp|.str
 # pulse fall edge as a transient (SOLVE INIT after the pulse fails at 77 K with charged nitride): mirrored rise,
 # then 1 us at 0 V; the state is saved at 0 V
 set ecgate_fall=$ecgate/10

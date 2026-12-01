@@ -605,4 +605,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   result; rerun. Trend check of those runs (results/atlas/V5_300K/README.md): Id-Vg rigid shifts, 1-D dVT from .str = read within 3 mV, Gauss law
   across the nitride exact, Program stored/injected 0.95-0.97; trapped holes appear with no hole current (SONOS ERS 2.3e-15 C/um, -0.72 V) ->
   probably tau.p (not proven; recheck after the rerun). .str at 0 V show no pulse current density (team saved PGM/ERS at pulse bias).
+- V5 decks (2026-12-01, user): (1) extra .str at the end of each pulse with the gate still at +16 V / -12 V (<DEV>_PGM_pulse_*, <DEV>_ERS_pulse_*):
+  the team decks saved PGM/ERS there (band + current density during the pulse); V3-V5 had replaced it by the 0 V save (needed for the LOAD reads)
+  without keeping the pulse-bias save (my omission). (2) TANOS PGM read 2 -> 9 V (team 1 -> 8). PD decks unchanged. check_deck: only the
+  intended "pulse rise with pf.nitride off". Not run.
 

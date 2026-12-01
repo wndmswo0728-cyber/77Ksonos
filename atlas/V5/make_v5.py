@@ -18,6 +18,9 @@ Changes vs the V4 deck (atlas/V4/<DEV>/<T>/<DEV>_<T>K.in), and why (problem numb
   5. Reads in part 2 with the stack as insulators in the header (problem 3: reads inside part 1 shift VT; the insulator-header
      read reproduced the team 300 K reads, V3 SONOS_READ). Reads as in V3/V4 (no FERMIDIRAC, team ranges, small drain steps).
   6. SONOS.CURR in the transient logs (tunnel-oxide and blocking currents, to check the hole runaway of problem 4).
+  7. Extra .str at the end of each pulse with the gate still at +16 V / -12 V (<DEV>_PGM_pulse_*, <DEV>_ERS_pulse_*): the team
+     decks saved their PGM/ERS .str there (band diagram and current density during the pulse); V3-V5 had only the 0 V saves.
+  8. TANOS PGM read 2 -> 9 V (team 1 -> 8 V): the V5 300 K PGM VT (7.55 V) was near the end of the team range.
 
 Usage: python3 make_v5.py   (run in atlas/V5)
 """
@@ -32,6 +35,9 @@ M_OFF = 'models srh ^pf.nitride temperature=@temp'
 # 'semiconductors' only for DYNASONOS, so they keep Boltzmann statistics. MODELS MATERIAL=: manual 22.38.
 M_FD = 'models material=silicon fermidirac temperature=@temp'
 HOLD0 = 'method dt.max=1e-3 dt.min=1e-25 cx.tol=1e-4'
+OUT = 'output qfn qfp con.band val.band Band.param t.quantum'
+PULSE = ['# state at the end of the pulse with the gate still at the pulse voltage (the team decks saved PGM/ERS here): band diagram',
+         '# and current density during the pulse in TonyPlot; the reads use the 0 V state saved after the fall edge']
 
 
 def f(x):
@@ -94,6 +100,8 @@ def deck(dev, t):
     pgm += [f'# hold with D{N_FULL} steps (dt.max = end of the time decade / {N_FULL}); replaces the V4 hold METHODs']
     for dtmax, a, b in dsched(N_FULL, 1e-4):
         pgm += [f'method dt.max={f(dtmax)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b)} proj']
+    assert '_PGM_nt_' in name
+    pgm += PULSE + [OUT, name.replace('_PGM_nt_', '_PGM_pulse_nt_')]
     fall = v4[i_tp + 1:i_vp]
     j = fall.index('method dt.max=1e-3 dt.min=1e-25')
     fall[j:j + 1] = ['# 1 us at 0 V: dt.max 1e-8 s (V4: 1e-3 s)', 'method dt.max=1.0e-8 dt.min=1e-25 cx.tol=1e-4']
@@ -111,6 +119,9 @@ def deck(dev, t):
             f'# hold with D{N_FULL} steps, relative segments (segment ends 10 ns, 100 ns, 1 us, 10 us, 100 us, 500 us after the start)']
     for dtmax, a, b in dsched(N_FULL, 5e-4):
         ers += [f'method dt.max={f(dtmax)} dt.min=1e-25 cx.tol=1e-4', f'solve tstop={f(b - a)} relative proj']
+    ename = next(l for l in v4[i_ve:i_rd] if l.startswith('save outf='))
+    assert '_ERS_nt_' in ename
+    ers += PULSE + [OUT, ename.replace('_ERS_nt_', '_ERS_pulse_nt_')]
     efall = v4[i_te + 1:i_ve]
     j = efall.index(HOLD0)
     assert efall[j + 1] == 'solve tstop=1e-6 relative proj'
@@ -133,7 +144,14 @@ def deck(dev, t):
           if not (l.startswith('material material=') and l.endswith(' insulator'))
           and l != '# gate stack as insulators for the static read (manual p.318)']
     assert sum(l.startswith('load infile=') for l in rd) == 3
-    part2 = ['', '######################## part 2: reads ########################'] + h2 + [''] + rd
+    if dev == 'TANOS':   # PGM read 2 -> 9 V instead of the team 1 -> 8 V (user, 2026-12-01: V5 300 K PGM VT 7.55 V near the end)
+        for old, new in (('######## PGM read: team range 1 -> 8 V ########',
+                          '######## PGM read: 2 -> 9 V (team range 1 -> 8 V; widened: PGM VT near 8 V) ########'),
+                         ('solve vcgate=0 vstep=0.1 name=cgate vfinal=1', 'solve vcgate=0 vstep=0.1 name=cgate vfinal=2'),
+                         ('solve vcgate=1 vstep=0.1 name=cgate vfinal=8', 'solve vcgate=2 vstep=0.1 name=cgate vfinal=9')):
+            assert rd.count(old) == 1, old
+            rd[rd.index(old)] = new
+    part2 =['', '######################## part 2: reads ########################'] + h2 + [''] + rd
     nc = [l for l in part1 if l.startswith('nitridecharge ')]
     assert len(nc) == 1 and 'tau.' not in nc[0], nc
     return '\n'.join(part1 + part2 + ['quit', ''])

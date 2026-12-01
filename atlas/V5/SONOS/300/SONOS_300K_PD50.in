@@ -99,10 +99,10 @@ models srh temperature=@temp
 # Fermi-Dirac statistics in silicon only (see make_v5.py)
 models material=silicon fermidirac temperature=@temp
 
-# tau.n/tau.p removed: no emission in the pulses (with pf.nitride off ATLAS would use 1/TAU.N = 1e4 /s at every T)
 contact name=cgate workf=$cwf		
 
-nitridecharge nt.p=1.0e19 nt.n=@Nnit tau.n=1.0e-4 tau.p=1.0e-4 elec.depth=@Enit hole.depth=@Enit sigmat.n=$xs sigman.p=0.0 sigmap.n=0.0
+# tau.n/tau.p removed: no emission in the pulses (with pf.nitride off ATLAS would use 1/TAU.N = 1e4 /s at every T)
+nitridecharge nt.p=1.0e19 nt.n=@Nnit elec.depth=@Enit hole.depth=@Enit sigmat.n=$xs sigman.p=0.0 sigmap.n=0.0
 
 method carriers=2
 

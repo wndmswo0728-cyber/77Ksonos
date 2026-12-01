@@ -599,4 +599,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   atlas OK (initial VT = V3/V4 initial, SONOS gm equal 2.44e-5 for all states). No hole runaway with FD in Si only (tunnel hole current <=
   3e-20 A/um). TANOS PGM VT 7.55 V near the end of the team range 1->8 V (max gm not reached) -> widen the TANOS PGM read range before 77 K.
   Step check (PD100) not uploaded yet.
+- MY DECK BUG (2026-12-01): every V5 deck (full, PD50, PD100, also V5TEST R2GO) kept tau.n/tau.p on the part-1 NITRIDECHARGE line (make_v5.py
+  edited the line by an index that the FD MODELS insertion had shifted). So the V5 300 K runs and the V5_SONOS_PD_allFD runs had TAU emission
+  (1e4 /s) in the pulses. Fixed and regenerated (only that line changes; part-2 reads keep tau, static). V5 300 K P/E values are not the intended
+  result; rerun. Trend check of those runs (results/atlas/V5_300K/README.md): Id-Vg rigid shifts, 1-D dVT from .str = read within 3 mV, Gauss law
+  across the nitride exact, Program stored/injected 0.95-0.97; trapped holes appear with no hole current (SONOS ERS 2.3e-15 C/um, -0.72 V) ->
+  probably tau.p (not proven; recheck after the rerun). .str at 0 V show no pulse current density (team saved PGM/ERS at pulse bias).
 

@@ -593,4 +593,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   N_FULL = 50; PD50 = the full-deck Program exactly (checked for all six), PD100 = 2x finer. Step check: 300 K new PD100 vs the full
   deck TRNS_PGM log; 77 K the running old (all-region FD) PD100 vs the finished old PD50 (and old PD50 vs the new full-deck Program
   shows whether Si-only FD changes 77 K). D50 error ~ 2 x (Q_D50 - Q_D100).
+- V5 300 K RESULT (results/atlas/V5_300K, ATLAS-only, verified; decks = repo decks): SONOS 3.21 h, TANOS 3.42 h, no errors. VT 1e-9 A
+  init/PGM/ERS: SONOS 0.2458/4.6914/1.3315 V (MW 3.360; team original 1.753), TANOS 0.4961/7.5491/0.2973 V (MW 7.252). PGM charge SONOS
+  -1.352e-14 (team -8.357e-15), TANOS -4.486e-14; ERS SONOS -3.131e-15 (76.8 % removed), TANOS +1.234e-15 (over-erased). Read in the 2nd go
+  atlas OK (initial VT = V3/V4 initial, SONOS gm equal 2.44e-5 for all states). No hole runaway with FD in Si only (tunnel hole current <=
+  3e-20 A/um). TANOS PGM VT 7.55 V near the end of the team range 1->8 V (max gm not reached) -> widen the TANOS PGM read range before 77 K.
+  Step check (PD100) not uploaded yet.
 

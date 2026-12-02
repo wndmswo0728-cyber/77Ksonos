@@ -56,3 +56,13 @@ The nitride interior loses MORE at 77 K; the larger 77 K total comes only from e
 current, 2280 ~0). Nitride field in the PGM state <= 0.92 MV/cm: PF lowering ~0.27 eV (eps 7.5), so emission from 1.2 eV traps at 77 K
 ~exp(-0.93/kT) ~1e-61 times the prefactor (estimate) -> thermal emission cannot move electrons at 77 K. The path by which electrons reach
 that row at 77 K is not identified; it forms after 1e4 s, where the logged currents do not balance.
+
+## 7. Is it PF? (nfree.py, eimpl.py; RETEN .str = end of the 3e8 s transient with pf.nitride on)
+- Free electrons in the nitride CB: PGM state (static, PF off) 1e-29..1e-33 (300 K), 1e-111..1e-127 cm^-3 (77 K) = thermal; RETEN state
+  0.6..2.5e2 (300 K) and 0.1..2.5e3 cm^-3 (77 K), proportional to nt (n/nt ~1.3e-17 at 300 K, ~2.5e-17 at 77 K).
+- Capture lifetime 1/(sigma v_th (Nt-nt)) ~3e-13 s, so n is in local balance with trap emission: e = sigma v_th n (Nt-nt)/nt
+  (sigma 1e-14 cm^2, v_th = sqrt(3kT/m0), lattice T) = 7.4e-5 /s in every interior row, at 300 K and 77 K, 64-bit and -160 alike.
+- PF formula (1e13 exp(-(1.2 - PF lowering)/kT), eps 7.5, .str field 0.05-0.29 MV/cm): 2e-6..2e-5 /s at 300 K, 1e-62..1e-58 /s at 77 K.
+So the emission in the transient is a temperature- and field-independent ~7.4e-5 /s (time constant 1.35e4 s, where the redistribution
+starts), not the PF formula; it also exceeds PF at 300 K. Source not identified (not SRH: nitride ni ~0; not TAU.N 1e-4 s = 1e4 /s).
+Whether it is tied to the pf.nitride switch needs a retention transient with ^pf.nitride and tau.n/tau.p removed (not made).

@@ -677,3 +677,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   64-bit 15.3 / 9.6 %); the larger 77 K total is only the blocking-side edge row (81 % of the 77 K 3e8 s charge, 52 % at 300 K), filled
   without blocking current after 1e4 s. PF at <= 0.92 MV/cm cannot emit from 1.2 eV traps at 77 K -> mechanism not identified; the 77 K
   retention advantage in these runs rests on it.
+- RET emission check (results/atlas/RET_SONOS_P160/README.md sec. 7): RETEN .str nitride free electrons 0.1-2.5e3 cm^-3 (77 K; PGM static
+  1e-111) proportional to nt; implied trap emission sigma*v_th*n*(Nt-nt)/nt = 7.4e-5 /s in every interior row at 300 K AND 77 K (both
+  precisions), field-independent; PF formula 2e-6..2e-5 (300 K), 1e-58 (77 K). A T-independent emission (tau 1.35e4 s) drives the
+  redistribution/pile-up, not PF physics. Test (not made): retention with ^pf.nitride and tau removed.

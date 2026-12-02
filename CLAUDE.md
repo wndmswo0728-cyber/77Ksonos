@@ -673,3 +673,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   (dVT kept 23.3 %), 77 K 0.6523/3.5963/1.6629 (34.3 %); Q/Q0 3e8 s 0.271 / 0.417 (64-bit 0.279 / 0.426): 77 K > 300 K at both precisions.
   -160 removes the read floor (77 K 1e-37 A). Logged tunnel current exceeds -dQ/dt after 1e4 s at BOTH precisions (same factors), so the
   "below the solver residual" reading is wrong; cause not identified. -160 does not explain the run3 300 K 0.634.
+- RET retained-charge location (results/atlas/RET_SONOS_P160/README.md sec. 6): nitride interior keeps 13.3 % (300 K) vs 8.0 % (77 K) (-160;
+  64-bit 15.3 / 9.6 %); the larger 77 K total is only the blocking-side edge row (81 % of the 77 K 3e8 s charge, 52 % at 300 K), filled
+  without blocking current after 1e4 s. PF at <= 0.92 MV/cm cannot emit from 1.2 eV traps at 77 K -> mechanism not identified; the 77 K
+  retention advantage in these runs rests on it.

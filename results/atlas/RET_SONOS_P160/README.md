@@ -44,3 +44,15 @@ is seen by the gate as a field change; where the electrons go after 1e4 s is not
 ## 5. Other
 - -160 does not explain the run3 (make_cryo deck) 300 K value Q/Q0 3e8 s 0.634: -160 here gives 0.271 (64-bit 0.279).
 - Steps: 193 vs 190 (300 K), 214 vs 212 (77 K).
+
+## 6. Where the retained charge sits (interior.py, x = 1.5 um, rows weighted by their half-cell widths)
+| | interior rows kept (6 rows) | blocking-side edge row PGM -> 3e8 s | share of the 3e8 s charge in that row |
+|---|---|---|---|
+| -160 300 K | 13.3 % | 0 -> 0.92e19 cm^-3 nm | 52 % |
+| -160 77 K | 8.0 % | 0 -> 2.18e19 cm^-3 nm | 81 % |
+| 64-bit 300 K | 15.3 % | 0.66e19 -> 0.96e19 | 52 % |
+| 64-bit 77 K | 9.6 % | 0.66e19 -> 2.25e19 | 80 % |
+The nitride interior loses MORE at 77 K; the larger 77 K total comes only from electrons collecting in the blocking-side edge row (no blocking
+current, 2280 ~0). Nitride field in the PGM state <= 0.92 MV/cm: PF lowering ~0.27 eV (eps 7.5), so emission from 1.2 eV traps at 77 K
+~exp(-0.93/kT) ~1e-61 times the prefactor (estimate) -> thermal emission cannot move electrons at 77 K. The path by which electrons reach
+that row at 77 K is not identified; it forms after 1e4 s, where the logged currents do not balance.

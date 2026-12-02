@@ -660,4 +660,4 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   atlas/RET/SONOS/{300,77}/SONOS_RET_<T>K.in from the team deck (atlas/RET/team_original/SONOS_retention.in). Changes only: MODELS with
   temperature= before CONTACT, reads moved to a second go atlas (stack insulator, LOAD, small drain steps, team ranges), same read models
   (srh ^pf.nitride), NIT.N 66 steps, Nnit 5e19. Kept: 64-bit, no ni.min, retention 'models mos srh pf.nitride', solve init sonos, METHOD.
-  Outputs SONOS_RET_* / TRNS_RET_* with _temp_<T>|. check_deck: only line 199 (solve init sonos with PF on, kept as in the team run).
+  Outputs SONOS_RET_<kind>_..._${temp}K.<ext> (user: structure name first, temperature last; kinds initial/PGM/RETEN/TRNS_Retention). check_deck: only line 199 (solve init sonos with PF on, kept as in the team run).

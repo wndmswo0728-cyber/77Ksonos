@@ -9,7 +9,8 @@ identical except `set temp`. Changes (nothing else):
   3. the three reads use the same models: `models srh ^pf.nitride temperature=@temp` (no `mos`, PF off in static solves).
   4. NIT.N 1e17 ... 1e19 in 66 steps (two steps did not converge at 77 K, diag R1); same box as the team lines.
   5. Nnit = 5e19 (team value; the uploaded SONOS deck said 7e19).
-File names: outputs are SONOS_RET_*, TRNS_RET_* with _temp_$temp| so they do not mix with the MW (P/E) decks.
+File names (user): every output starts with the structure name and ends with the temperature, SONOS_RET_<kind>_..._${temp}K.<ext>
+(e.g. ..._cwf_4.05|_77K.str; ${var} substitution: DeckBuild manual p.107), so they do not mix with the MW (P/E) decks.
 Kept as in the team deck: plain `go atlas` (64-bit), no ni.min, `models mos srh pf.nitride` for the retention transient,
 `solve init sonos`, METHOD lte2step dt.max 1e7, tau.n/tau.p, read ranges.
 """
@@ -38,13 +39,13 @@ M_ALL = 'models srh ^pf.nitride temperature=@temp'
 
 def rename(l):
     for a, b in (('SONOS_initial_nt_', 'SONOS_RET_initial_nt_'), ('SONOS_PGM_nt_', 'SONOS_RET_PGM_nt_'),
-                 ('SONOS_RETEN_nt_', 'SONOS_RET_RETEN_nt_'), ('TRNS_Retention_nt_', 'TRNS_RET_Retention_nt_')):
+                 ('SONOS_RETEN_nt_', 'SONOS_RET_RETEN_nt_'), ('TRNS_Retention_nt_', 'SONOS_RET_TRNS_Retention_nt_')):
         l = l.replace(a, b)
-    return l.replace('_cwf_$cwf|.str', '_cwf_$cwf|_temp_$temp|.str').replace('_cwf_$cwf|.log', '_cwf_$cwf|_temp_$temp|.log')
+    return l.replace('_cwf_$cwf|.str', '_cwf_$cwf|_${temp}K.str').replace('_cwf_$cwf|.log', '_cwf_$cwf|_${temp}K.log')
 
 
 def name(kind, ext):
-    return f'SONOS_RET_{kind}_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_temp_$temp|.{ext}'
+    return f'SONOS_RET_{kind}_nt_$Nnit|_Et_$Enit|_Tbox_$Tbox|_Nsub_$Nsub|_toxide_$toxide|_cwf_$cwf|_${{temp}}K.{ext}'
 
 
 def header(temp, insulator):

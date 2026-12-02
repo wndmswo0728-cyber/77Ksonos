@@ -3,7 +3,8 @@
 - 원본: `atlas/RET/team_original/SONOS_retention.in` (팀 덱, 업로드본)
 - 생성: `python3 atlas/RET/make_ret_sonos.py` → `atlas/RET/SONOS/300/SONOS_RET_300K.in`, `atlas/RET/SONOS/77/SONOS_RET_77K.in`
   (두 덱은 `set temp` 두 줄만 다름: 1부 27줄, 2부 240줄)
-- 출력 파일 이름은 `SONOS_RET_*`, `TRNS_RET_*`이고 끝에 `_temp_77|` / `_temp_300|`가 붙음 → MW(P/E) 덱 출력과 섞이지 않음.
+- 출력 파일 이름: 모두 구조 이름으로 시작하고 온도로 끝남 → `SONOS_RET_<종류>_nt_…_cwf_4.05|_77K.str` / `_300K.str`
+  (종류: initial, PGM, RETEN, TRNS_Retention). MW(P/E) 덱 출력과 섞이지 않음. `${temp}` 치환은 DeckBuild 매뉴얼 p.107.
 
 ## 바꾼 것 (이것만)
 1. 온도: `models srh ^pf.nitride temperature=@temp`를 적층 MATERIAL 다음, CONTACT 앞에 추가(96줄). 예전 `models srh`(온도 없음) 삭제.

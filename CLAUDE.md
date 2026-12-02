@@ -635,3 +635,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   ~1.56 eV Si->nitride CB step, so with stored charge the nitride CB at the tunnel interface sits above the Si Fermi level (+0.344 / +0.077 eV
   at 300 / 77 K) -> thermally assisted injection; stored charge grows log-linearly 10 ns-100 us, slope 300/77 = 4.08 (T ratio 3.90). SONOS
   (3 nm) nitride CB 0.93 eV below Ef, slope ratio 0.94. TANOS (3 nm) expected SONOS-like (not verified).
+- TANOS 77 K V5 (results/atlas/V5_run2/README.md, ATLAS-only, verified): VT 0.8516/7.9082/0.9751 V, MW 6.933 V (300 K 7.262); 21.6 h. Program charge
+  equal at 100 us (-4.460 vs -4.459e-14): 77 K ahead 9-11 % to 10 us (nitride CB at the tunnel interface below Ef, SONOS-like, as predicted), then
+  37 % of the 77 K injection leaks through Al2O3 (blocking row full); centroid 3.34 vs 2.81 nm. Erase 97.1 vs 99.8 % (residual in the blocking row).
+  Erase 100-500 us used 2836 vs 292 steps (ATLAS step control, cause not identified).

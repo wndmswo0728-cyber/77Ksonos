@@ -80,3 +80,19 @@ Signature: TANS stored charge grows log-linearly from 10 ns to 100 us with slope
 SONOS: no log-linear regime, slope ratio 300/77 0.94. Pulse-end TunE ratio 300/77 3.3 vs (300/77)^2 exp(-dE/kT) estimate 2.7.
 Secondary at 77 K: charge travels to the blocking side (top row 5e19), 17-25 % of TunE leaves through Al2O3 from 100 ns, and charge near the
 gate gives less VT per charge (MW ratio 0.73 vs charge ratio 0.77). Not tested: how much ATLAS tunnels through the nitride part of the barrier.
+
+## TANOS 77 K (added 2026-12-02; deck = repo, part 1 21.4 h + reads 0.24 h, no errors; logs TANOS_*_temp_77.log)
+VT 1e-9 A init/PGM/ERS 0.8516 / 7.9082 / 0.9751 V, MW 6.933 V (300 K 7.262). Reads: max gm equal for the three states (2.785/2.794/2.783e-4),
+rigid shifts (PGM 7.050-7.069 V, ERS 0.123-0.136 V over 1e-12..1e-5 A; spread = interpolation over 0.1 V steps with 20 mV/dec), SS 20-21 mV/dec,
+non-monotonic points only at the 1e-33 A floor. PGM VT inside the 2 -> 9 V range (gm peak reached at 77 K; at 300 K the gm peak is at the end).
+- Program: charge at the pulse end -4.4597e-14 (300 K -4.4587e-14), after the 0 V microsecond -4.4572 / -4.4555e-14. 77 K ahead by 9-11 % from 1 ns
+  to 10 us (TunE 77/300 1.05-1.14: nitride CB at the tunnel interface -1.15 / -1.06 eV, below the Si Fermi level as in SONOS -> no thermal barrier,
+  prediction confirmed). From ~10 us the 77 K electrons reach the blocking interface (top row 5.0e19 vs 2.7e18 at 300 K) and leave through Al2O3:
+  blocking electron current 1.25e-10 (10 us) / 4.0e-11 A/um (100 us) vs <1e-15 at 300 K; 37 % of the 10-100 us injection goes to the gate (300 K 0 %),
+  so the charges meet at 100 us. Stored/(injected - to gate) 0.96-0.99 (300 K 0.95). Centroid 3.34 vs 2.81 nm from the tunnel oxide -> dVT_PGM
+  7.057 vs 7.271 V for the same charge.
+- Erase: 97.1 % removed (300 K 99.8 %); residual -1.31e-15 C/um sits in the blocking-interface row (2.0e19 vs 1.4e18 at 300 K; centroid 7.0 nm)
+  -> ERS VT 0.123 V above initial (300 K 0.009). Hole currents ~1e-21 A/um.
+- Steps: Erase 100-500 us segment 2836 steps at 77 K vs 292 at 300 K (dt 3e-8..4e-7 s, far below dt.max 2e-5: ATLAS's own step control; cause not
+  identified; smaller steps do not reduce accuracy). Other segments equal to 300 K.
+- The gate leakage at 77 K goes through Al2O3 with SiO2 band values (team decision pending), so its size depends on that choice.

@@ -706,4 +706,4 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - FLOORTEST PFB10 RESULT (results/atlas/RET_SONOS_FLOORTEST/README.md sec. 6, ATLAS-only, checked): emission 0.99996e-6 /s (PF 1.0000e-3), free
   electrons / 832 / edge-row gain exactly 1/1000 of PF, Q(t) = noPF to 6 digits; initial/PGM identical -> floor = PF.B x 1e-16. Workaround keeping
   PF (not applied): pf.b and pf.a / K, pf.barrier = Enit - kT ln K per temperature (Eq. 3-590 and 3-757 unchanged, floor / K); K 1e10 ->
-  pf.b 1e3, pf.a 1e-5, pf.barrier 1.047217 eV (77 K) / 0.604736 eV (300 K), floor 1e-13 /s.
+  pf.b 1e3, pf.a 1e-5, pf.barrier 1.047216 eV (77 K) / 0.604736 eV (300 K), floor 1e-13 /s.

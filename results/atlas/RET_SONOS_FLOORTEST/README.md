@@ -87,4 +87,4 @@ sits at the same 1e-3 /s at 300 K and 77 K.
 - Q(t)/Q0 = noPF to 6 digits (1 s: 0.920775; PF 0.920730); tunnel current at 1 s -1.920e-18 (noPF -1.919e-18, PF -2.359e-18).
 Consequence: PF can stay. Lowering PF.B by K and PF.BARRIER by kT ln K at each temperature leaves Eq. 3-590 unchanged and lowers the floor
 by K (also PF.A by K, so that the steady-state Eq. 3-757, used in the static `solve init sonos` with PF on, is unchanged too).
-K = 1e10: pf.b 1e3, pf.a 1e-5, pf.barrier 1.047217 eV (77 K) / 0.604736 eV (300 K); floor 1e-13 /s (x 3e8 s = 3e-5). Not applied yet.
+K = 1e10: pf.b 1e3, pf.a 1e-5, pf.barrier 1.047216 eV (77 K) / 0.604736 eV (300 K); floor 1e-13 /s (x 3e8 s = 3e-5). Not applied yet.

@@ -78,3 +78,13 @@ sits at the same 1e-3 /s at 300 K and 77 K.
   electrons are confined to the blocking edge more strongly; at 300 K more stay near the tunnel side, where they leak out.
   Reading (consistent with the data, no dedicated test): in these runs the 77 K retention advantage comes from kT in this
   distribution, driven by the T-independent 1e-3 /s floor, not from suppressed PF emission.
+
+## 6. PFB10: the floor is proportional to PF.B (cmp4.py, fit.py; upload test2.zip)
+`SONOS_FLT_PFB10_77K.in` = PF deck + pf.b=1e10 (only change). initial/PGM .str identical to the PF run (PF.B acts only in the retention).
+- Emission fit: 0.99996e-6 /s at 1 s, 0.9990e-6 at 1 ms (PF: 1.0000e-3 / 0.9990e-3), same k 13.588 -> the floor is PF.B x 1e-16.
+- Nitride free electrons, 832 and the blocking-side edge-row gain are exactly 1/1000 of the PF run in every row (edge row 1 s:
+  +4.7e12 vs +4.7e15 cm^-3).
+- Q(t)/Q0 = noPF to 6 digits (1 s: 0.920775; PF 0.920730); tunnel current at 1 s -1.920e-18 (noPF -1.919e-18, PF -2.359e-18).
+Consequence: PF can stay. Lowering PF.B by K and PF.BARRIER by kT ln K at each temperature leaves Eq. 3-590 unchanged and lowers the floor
+by K (also PF.A by K, so that the steady-state Eq. 3-757, used in the static `solve init sonos` with PF on, is unchanged too).
+K = 1e10: pf.b 1e3, pf.a 1e-5, pf.barrier 1.047217 eV (77 K) / 0.604736 eV (300 K); floor 1e-13 /s (x 3e8 s = 3e-5). Not applied yet.

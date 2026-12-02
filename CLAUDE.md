@@ -639,3 +639,5 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   equal at 100 us (-4.460 vs -4.459e-14): 77 K ahead 9-11 % to 10 us (nitride CB at the tunnel interface below Ef, SONOS-like, as predicted), then
   37 % of the 77 K injection leaks through Al2O3 (blocking row full); centroid 3.34 vs 2.81 nm. Erase 97.1 vs 99.8 % (residual in the blocking row).
   Erase 100-500 us used 2836 vs 292 steps (ATLAS step control, cause not identified).
+- Al2O3 band values DECIDED (team, 2026-12-02): keep the current deck values (Eg 9.0, chi 0.9 = SiO2; eps 9.3), team reasoning "Al2O3 Eg/chi similar to
+  SiO2". Deck nitride->Al2O3 CB barrier 1.7 eV (.str). Label TANOS/TANS gate-leakage results "Al2O3 with SiO2 band values".

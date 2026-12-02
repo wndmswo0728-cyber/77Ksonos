@@ -700,3 +700,6 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   side; at 3e8 s trap occupancy has one Fermi level over the blocking-side rows (nt/(Nt-nt) ~ exp(-dEc/kT)), 7.8 kT (77 K) vs 3.7 kT (300 K)
   from the edge row to the tunnel-side row -> 77 K advantage = kT of this distribution under the T-independent floor (reading, not tested).
   Web: literature/Silvaco pages blocked by the session network (search summaries only).
+- FLOORTEST PFB10 (not run): atlas/RET/SONOS/77/FLOORTEST/SONOS_FLT_PFB10_77K.in = SONOS_FLT_PF_77K.in + pf.b=1e10 on NITRIDECHARGE (only change;
+  outputs SONOS_FLT_PFB10_*). At 77 K Eq. 3-590 ~1e-58 /s, so PF.B changes only the floor: proportional -> e 1e-6 /s, nitride n ~1e3 x lower;
+  absolute -> identical to PF. Run time like the other FLOORTEST decks (~20 min measured from the .str timestamps).

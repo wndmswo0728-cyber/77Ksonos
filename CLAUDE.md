@@ -617,4 +617,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   (tau.p made them; V5_300K superseded). SONOS 77 K: charge deeper (centroid 1.71 vs 0.88 nm) -> Erase removes 45 vs 54 %. 77 K no slowdown
   (7.8 h). TANS: 1 ns ramp stores only 72-75 % of the injection (1.2e-4 A/um, dt 2e-11), Program stored/injected 0.86; 20 % lost in the 1 us
   at 0 V after the pulse (1 nm back-tunnelling). Pulse .str: tunnel-oxide |J| ~0 (tunnelling not nodal), nitride shows the electron flow.
+- TANS STEP TEST (not run): atlas/V5/TANS_STEPTEST/300/TANS_STEP_300K.in (make_tans_steptest.py) = V5 TANS 300 K part 1 up to the 0 V state after the
+  Program, with ramp 0.1-1 ns dt.max 5e-12 (V5 2e-11), 1-10 ns 5e-11 (2e-10), fall edge 5e-12 (2e-11), 1 us at 0 V in 1e-10/1e-9/1e-8 parts
+  (1e-8). Outputs *_TST_*; check_deck 0 problems. Compare with V5_run2: Q(10 ns), Q(100 us), post-pulse loss (20 % in run 2), window balances.
+  Estimates: test ~1050 steps ~3.5-4 h (300 K, 12.4 s/step from run 2); full TANS deck with all these steps ~2170 steps ~7.7 h (300 K), ~16 h (77 K).
 

@@ -54,3 +54,8 @@ Scripts: run2.py (reads), run2b.py (.str integrals, balance, steps; .str files n
 - TANOS Program fills 12 of 15 nitride rows to the trap density (5e19): the TANOS PGM state is limited by Nnit; TANS 10 rows full.
 - Lateral uniformity (x 1.05-1.95 um, rows > 1e15): max/min 1.02-1.19 (PGM), up to 1.31 (SONOS 77 K ERS) and 1.59 (TANOS ERS, few electrons).
 - 0 V .str current density: max |J| at the Si surface near a gate edge (TANS PGM 6 A/cm2, TANOS 0.8, SONOS 2e-3); nitride/blocking ~0.
+
+## Figures (plots/, plot_v5run2.py; TonyPlot-like views)
+fig1_IdVg (log Id-Vg, 3 states), fig2_netcharge (Program / Erase vs time), fig3_trapped_map (2-D trapped electrons, PGM/ERS at 0 V),
+fig4_trapped_cut (x = 1.5 um: end of the +16 V pulse, PGM 1 us later, ERS), fig5_band (Ec/Ev at x = 1.5 um: 0 V states and pulse ends),
+fig6_current_map (2-D |J| at the end of the +16 V / -12 V pulses). The .str files are read from the uploads (not stored in the repo).

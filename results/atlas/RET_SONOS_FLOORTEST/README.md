@@ -51,3 +51,30 @@ With pf.nitride on (required: PF is the temperature-dependent mechanism to be sh
 pf.barrier (DIAG_HF6 PFB3, earlier) do not switch it. Earlier analysis (RET_SONOS_P160 sec. 7-8) put the same floor above the PF
 formula value at 300 K too, so the PF-on retention runs do not isolate the PF temperature dependence. Not yet tested: a floor-only
 control (pf.nitride with pf.barrier far above Enit) at 300 K and 77 K to separate the PF part from the floor part.
+
+## 4. Size of the floor: exactly 1.000e-3 /s (fit.py)
+Fit per file of SONOS.RATES 832 = k * sigma*v_mine*n*(Nt-nt) - e*nt over the interior rows (sigma 1e-14, v_mine = sqrt(3kT/m0)):
+PF RET1s k = 13.589, e = 1.0000e-3 /s (every row 1.0000e-3..1.0001e-3, misfit 7e-5); PF RET1ms k = 13.573, e = 0.9990e-3.
+k agrees with the independent TANOS 300 K calibration (DIAG_SINK TAU, 13.6). PF formula (Eq. 3-590) at these rows: ~1e-58 /s.
+1.000e-3 = PF.B (1e13) x 1e-16: a lower limit of the exponential near 1e-16 fits, not checked (test: change PF.B only).
+Manual Eq. 3-590 and Table 3-136 (PF.A, PF.B, PF.BARRIER) state no lower limit. The steady-state ohmic term (Eq. 3-757,
+PF.A exp(-PF.BARRIER/kT)) is temperature-dependent, so it is not this floor.
+At 300 K Eq. 3-590 exceeds 1e-3 only above ~0.8 MV/cm (1.2 eV, eps 7.5); retention fields are 0.05-0.9 MV/cm, so most of the nitride
+sits at the same 1e-3 /s at 300 K and 77 K.
+
+## 5. Why the electrons go to the blocking side (ec.py, ec0.py, fd.py; P160 .str)
+- Uncharged device at 0 V (initial .str): nitride Ec falls toward the blocking side by 149 meV (77 K) / 137 meV (300 K), |E| ~0.2 MV/cm
+  (n+ poly gate 4.05 eV vs p-Si 1e17: my estimate of the flat-band voltage is about -1 V, so 0 V acts like ~+1 V on the stack).
+- PGM state (start of retention): the trapped electrons add a hump; Ec maximum at y -0.00711, 0.24 eV above the blocking edge and
+  0.074-0.077 eV above the tunnel edge; 75 % of the trapped charge lies on the blocking side of the maximum.
+- Emitted electrons drift in the nitride CB down the Ec slope (manual Fig. 3-14 process D). Tunnel side: they tunnel to Si (loss).
+  Blocking side: blocking-oxide electron current ~1e-38 A/um (FLOORTEST), so they are recaptured in the edge row.
+  1 s at 77 K: interior net loss 5.98e8 cm^-2 = edge row +3.09e8 + tunnel-out 2.7e8 (sec. 2).
+- 3e8 s (RETEN): the hump is gone; Ec falls monotonically toward the blocking edge (77 K 57 meV, 300 K 106 meV over the nitride).
+- The trap occupancy follows one Fermi level, Ec + kT ln(nt/(Nt-nt)) = const, over the blocking-side rows (77 K: 5 rows within 1.4 meV;
+  300 K: 4 rows within 14 meV), dropping only near the tunnel side (sink): the floor emission has brought the trapped electrons into
+  thermal equilibrium with the nitride CB.
+- So nt/(Nt-nt) ~ exp(-dEc/kT). Edge row to the row next to the tunnel side: 77 K 51 meV = 7.8 kT, 300 K 97 meV = 3.7 kT. At 77 K the
+  electrons are confined to the blocking edge more strongly; at 300 K more stay near the tunnel side, where they leak out.
+  Reading (consistent with the data, no dedicated test): in these runs the 77 K retention advantage comes from kT in this
+  distribution, driven by the T-independent 1e-3 /s floor, not from suppressed PF emission.

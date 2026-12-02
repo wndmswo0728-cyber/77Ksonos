@@ -693,3 +693,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   blocking-side edge row gains (+4.7e15 cm^-3 in 1 s), the rest tunnels out; noPF interior unchanged. 77 K PF formula ~1e-58 /s -> the
   floor is switched by pf.nitride, not by tau. Q(1 s) 0.920730 vs 0.920775 (first second = tunnel-side row back-tunnelling). Keeping PF
   (user requirement) keeps the floor; open: floor-only control (pf.nitride + pf.barrier >> Enit) at 300/77 K to separate the PF part.
+- FLOORTEST analysis 2 (results/atlas/RET_SONOS_FLOORTEST/README.md sec. 4-5): with PF on the 77 K trap emission is 1.0000e-3 /s in every
+  row (fit of 832 gives k 13.59 = TANOS calibration 13.6) = PF.B x 1e-16 (guess: exponential floored at 1e-16; test by changing PF.B only;
+  manual states no limit). Eq. 3-590 > 1e-3 only above ~0.8 MV/cm at 300 K -> both T mostly at the floor in retention. Blocking-side pile-up:
+  uncharged nitride Ec falls 0.14-0.15 eV toward the blocking side at 0 V (gate 4.05 eV vs p-Si); PGM hump splits the charge 75 % blocking
+  side; at 3e8 s trap occupancy has one Fermi level over the blocking-side rows (nt/(Nt-nt) ~ exp(-dEc/kT)), 7.8 kT (77 K) vs 3.7 kT (300 K)
+  from the edge row to the tunnel-side row -> 77 K advantage = kT of this distribution under the T-independent floor (reading, not tested).
+  Web: literature/Silvaco pages blocked by the session network (search summaries only).

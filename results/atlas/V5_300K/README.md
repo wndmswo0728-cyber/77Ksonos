@@ -1,4 +1,4 @@
-# V5 decks, 300 K, SONOS and TANOS (ATLAS-only)
+# V5 decks, 300 K, SONOS and TANOS (ATLAS-only) - SUPERSEDED by results/atlas/V5_run2 (tau removed)
 
 **DECK BUG (found 2026-12-01, my error): these runs still had `tau.n=1.0e-4 tau.p=1.0e-4` on the part-1 NITRIDECHARGE line.**
 make_v5.py inserted the FD MODELS lines before editing the NITRIDECHARGE line by its old index, so it edited the CONTACT line

@@ -1,0 +1,38 @@
+# V5 run 2 (tau removed, pulse-end saves, TANOS PGM read 2 -> 9 V): SONOS 300/77 K, TANOS 300 K, TANS 300 K (ATLAS-only, verified)
+
+Decks = repo atlas/V5/<DEV>/<T>/<DEV>_<T>K.in (uploaded copies identical). No ATLAS errors (one transient FlexNet licence message in the
+SONOS 77 K run, licence then obtained). Wall time (part 1 + part 2 reads): SONOS 300 K 3.30 + 0.24 h, SONOS 77 K 7.59 + 0.21 h,
+TANOS 300 K 4.16 + 0.28 h, TANS 300 K 4.38 + 0.23 h. Logs renamed <DEV>_{initial,PGM,ERS}_temp_<T>.log (reads), <DEV>_TRNS_{PGM,ERS}_temp_<T>.log.
+Scripts: run2.py (reads), run2b.py (.str integrals, balance, steps; .str files not stored here).
+
+| | SONOS 300 K | SONOS 77 K | TANOS 300 K | TANS 300 K |
+|---|---|---|---|---|
+| VT initial (1e-9 A) | 0.2458 | 0.6557 | 0.4961 | 0.4101 |
+| VT PGM | 4.7360 | 5.2395 | 7.7673 | 5.8595 |
+| VT ERS | 2.2655 | 3.0958 | 0.5051 | 0.4093 |
+| MW (1e-9 A) | 2.471 | 2.144 | 7.262 | 5.450 |
+| MW (max-gm VT) | 2.469 | 2.141 | (PGM gm peak beyond 9 V) | 5.452 |
+| Q PGM (C/um) | -1.3587e-14 | -1.4420e-14 | -4.4555e-14 | -3.5870e-14 |
+| Q ERS (C/um) | -6.207e-15 | -7.885e-15 | -9.7e-17 | -5.48e-16 |
+| removed by Erase | 54.3 % | 45.3 % | 99.8 % | 98.5 % |
+| max gm init/PGM/ERS (A/V) | 2.443/2.445/2.444e-5 | 1.921/1.923/1.921e-4 | 3.545/3.523*/3.545e-5 | 4.404/4.406/4.394e-5 |
+
+## Checks
+- Trapped holes: ~0 in every saved state (SONOS 300 K ERS 3e-8 /um, TANS ERS 32 /um) vs 587-14967 /um in the tau-bug run (V5_300K). The
+  tau.p term created the holes. With tau removed: SONOS 300 K VT_ERS 1.33 -> 2.27 V, MW 3.36 -> 2.47 V; TANOS no over-erase (VT_ERS = initial
+  + 9 mV). Program values change little (SONOS 4.69 -> 4.74 V, TANOS 7.55 -> 7.77 V).
+- Reads: every state curve is a rigid shift of the initial curve (spread <= 3 mV at 300 K, <= 22 mV at 77 K between 1e-12 and 1e-6 A),
+  max gm equal; SONOS 300 K initial = team. 77 K non-monotonic points only below 2e-32 A (numerical floor). SS 300 K: SONOS 91.8,
+  TANOS 81.9, TANS 77.7 mV/dec; 77 K SONOS 22.7-24.7.
+- 77 K: no slowdown (Program 312 steps = 300 K, Erase 585 vs 479), tunnel hole current <= 1e-22 A/um.
+- Electron balance (stored / injected, step-end rule): Program SONOS 0.980 / 1.015 (300 / 77 K), TANOS 0.978; Erase 1.01-1.04.
+- SONOS 77 K vs 300 K: Program charge +6 % at 77 K but deeper (centroid from the tunnel oxide 1.71 vs 0.88 nm; at 300 K the 5 tunnel-side
+  rows are full); Erase removes the rows next to the tunnel oxide, so 45 vs 54 % is removed and the 77 K MW is smaller (2.14 vs 2.47 V).
+- TANS 300 K: (1) during the 1 ns gate ramp the injection reaches 1.2e-4 A/um and only 72-75 % of it is stored (dt 2e-11 s); overall
+  Program stored/injected 0.86 -> TANS Program charge uncertain by up to ~15 % (ramp step, not checked). (2) In the fall edge + 1 us at
+  0 V the charge drops 25 % (-4.476 -> -3.587e-14 C/um, back-tunnelling through 1 nm SiO2, peak 4.3e-6 A/um); SONOS/TANOS lose 0.003-0.07 %.
+  The TANS PGM read is the state 1 us after the pulse.
+- TANOS PGM read 2 -> 9 V: VT(1e-9 A) 7.77 V inside the range; max gm still at the sweep end (gm-VT not valid for this state).
+- Pulse-end .str (*_pulse_*): gate at +16 / -12 V, tunnel-oxide field 7.8-10.3 MV/cm (PGM), 8.6-13.6 MV/cm (ERS). Current density map:
+  the nitride shows the injected electron flow (SONOS PGM ~1e-3 A/cm2 at the channel centre, log 3.5e-3) and the channel current; inside
+  the tunnel oxide |J| is ~0 (DYNASONOS tunnelling is not a nodal current in the oxide). The tunnelling current itself: TRNS log sonos.curr.

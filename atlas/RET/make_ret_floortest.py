@@ -8,6 +8,9 @@ Variants (only these lines differ):
   PFtau : as the RET deck (pf.nitride on in the retention MODELS line, tau.n/tau.p 1e-4 on NITRIDECHARGE)
   PF    : tau.n/tau.p removed from NITRIDECHARGE (manual default 1e300 s)
   noPF  : tau removed and ^pf.nitride on the retention MODELS line (no emission term at all)
+  PFB10 : as PF plus pf.b=1e10 on NITRIDECHARGE (default 1e13). Added 2026-12-03 after the FLOORTEST result (emission floor
+          1.000e-3 /s = PF.B x 1e-16?): at 77 K Eq. 3-590 is ~1e-58 /s, so PF.B changes only the floor. Floor proportional to PF.B
+          -> e 1e-6 /s, nitride free electrons ~1e3 x lower than PF; floor absolute -> identical to PF.
 Outputs: SONOS_FLT_<variant>_{initial,PGM,TRNS_Retention,RET1ms,RET1s}_..._77K.<ext>.
 Expected if the floor comes with pf.nitride: PFtau = PF (free electrons in the nitride ~0.1-1e3 cm^-3, n proportional to nt),
 noPF thermal (~1e-110 cm^-3).
@@ -38,6 +41,10 @@ def deck(tag):
         if l.startswith('nitridecharge') and tag in ('PF', 'noPF'):
             assert TAU in l
             out += [f'# FLT {tag}: tau.n/tau.p removed (manual default 1e300 s)', l.replace(TAU, '')]
+        elif l.startswith('nitridecharge') and tag == 'PFB10':
+            assert TAU in l and 'pf.b' not in l
+            out += ['# FLT PFB10: tau.n/tau.p removed (as PF) and pf.b=1e10 (default 1e13): does the emission floor follow PF.B?',
+                    l.replace(TAU, '') + ' pf.b=1e10']
         elif l == RET_MODELS and tag == 'noPF':
             out += ['# FLT noPF: pf.nitride off in the retention transient', l.replace(' pf.nitride', ' ^pf.nitride')]
         elif l.startswith('solve tstep=1e-6 tfinal=@Retime proj'):
@@ -64,13 +71,14 @@ def deck(tag):
     assert not any('Retime' in l for l in out if l.startswith('solve'))
     assert sum(TAU in l for l in out if l.startswith('nitridecharge')) == (1 if tag == 'PFtau' else 0)
     assert sum(l.startswith('models mos srh ^pf.nitride') for l in out) == (1 if tag == 'noPF' else 0)
+    assert sum('pf.b=' in l for l in out if l.startswith('nitridecharge')) == (1 if tag == 'PFB10' else 0)
     return out
 
 
 if __name__ == '__main__':
     d = os.path.join(R.HERE, 'SONOS', '77', 'FLOORTEST')
     os.makedirs(d, exist_ok=True)
-    for tag in ('PFtau', 'PF', 'noPF'):
+    for tag in ('PFtau', 'PF', 'noPF', 'PFB10'):
         p = os.path.join(d, f'SONOS_FLT_{tag}_77K.in')
         open(p, 'w').write('\n'.join(deck(tag)) + '\n')
         print('wrote', p)

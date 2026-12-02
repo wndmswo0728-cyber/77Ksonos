@@ -11,6 +11,7 @@ identical except `set temp`. Changes (nothing else):
   5. Nnit = 5e19 (team value; the uploaded SONOS deck said 7e19).
 File names (user): every output starts with the structure name and ends with the temperature, SONOS_RET_<kind>_..._${temp}K.<ext>
 (e.g. ..._cwf_4.05|_77K.str; ${var} substitution: DeckBuild manual p.107), so they do not mix with the MW (P/E) decks.
+Precision test decks SONOS_RET_P160_<T>K.in: only simflags="-160" on both GO lines, outputs SONOS_RET_P160_*.
 Kept as in the team deck: plain `go atlas` (64-bit), no ni.min, `models mos srh pf.nitride` for the retention transient,
 `solve init sonos`, METHOD lte2step dt.max 1e7, tau.n/tau.p, read ranges.
 """
@@ -143,10 +144,22 @@ def deck(temp):
     return pre + part1(temp) + part2(temp)
 
 
+def deck_p160(temp):
+    """precision test (user, 2026-12-02): the RET deck with only simflags="-160" on both GO lines; outputs SONOS_RET_P160_*."""
+    out = []
+    for l in deck(temp):
+        if l.strip() == 'go atlas':
+            l = 'go atlas simflags="-160"'
+        out.append(l.replace('SONOS_RET_', 'SONOS_RET_P160_'))
+    assert sum(l.startswith('go atlas simflags="-160"') for l in out) == 2
+    return out
+
+
 if __name__ == '__main__':
     for T in (300, 77):
         d = os.path.join(HERE, 'SONOS', str(T))
         os.makedirs(d, exist_ok=True)
-        p = os.path.join(d, f'SONOS_RET_{T}K.in')
-        open(p, 'w').write('\n'.join(deck(T)) + '\n')
-        print('wrote', p)
+        for fn, lines in ((f'SONOS_RET_{T}K.in', deck(T)), (f'SONOS_RET_P160_{T}K.in', deck_p160(T))):
+            p = os.path.join(d, fn)
+            open(p, 'w').write('\n'.join(lines) + '\n')
+            print('wrote', p)

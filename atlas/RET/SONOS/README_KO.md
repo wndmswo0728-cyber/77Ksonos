@@ -19,3 +19,7 @@
 (lte2step, dt.max 1e7), tau.n/tau.p, retention 시간 3e8 s.
 - 덱 검사(`atlas/V3/check_deck.py`)는 199줄 `solve init sonos`를 "PF 켠 정적 계산"으로 표시함. 팀 300 K 실행에서 이 줄은
   문제없이 지나갔고, 77 K에서는 정적 PF가 결과를 바꾸지 않았음(진단 B1) → 필수 수정에서 제외, 그대로 둠.
+
+## 정밀도 확인용 덱 (2026-12-02)
+`atlas/RET/SONOS/{300,77}/SONOS_RET_P160_<T>K.in` = 위 덱에서 두 `go atlas` 줄에 `simflags="-160"`만 추가. 출력은 `SONOS_RET_P160_*`.
+비교: 1e4 s 이후 Q(t)와 10년 VT가 64-bit 결과(results/atlas/RET_SONOS)와 같은지, 77 K 읽기의 전류 바닥(2~5e-13 A)이 사라지는지.

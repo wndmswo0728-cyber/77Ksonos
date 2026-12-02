@@ -665,3 +665,5 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   77 K 0.6520/3.5623/1.7124 V; dVT kept 24.8 vs 36.4 %, Q/Q0 0.279 vs 0.426. 77 K applied everywhere (SS 22.9), reads valid (netcharge =
   state, gm equal, rigid shifts). Retention transient identical to the team runs (4 digits). 77 K reads: 64-bit current floor 2-5e-13 A
   (VT +-20 mV). Difference forms after 1e4 s, where the balance is not checkable.
+- RET SONOS P160 (not run; user chose the precision test): atlas/RET/SONOS/{300,77}/SONOS_RET_P160_<T>K.in = RET decks with only simflags="-160"
+  on both GO lines, outputs SONOS_RET_P160_*. Question: do Q(t) after 1e4 s / the 3e8 s VT change with precision; does the 77 K read floor go.

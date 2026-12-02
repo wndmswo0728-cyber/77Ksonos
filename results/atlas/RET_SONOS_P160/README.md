@@ -66,3 +66,17 @@ that row at 77 K is not identified; it forms after 1e4 s, where the logged curre
 So the emission in the transient is a temperature- and field-independent ~7.4e-5 /s (time constant 1.35e4 s, where the redistribution
 starts), not the PF formula; it also exceeds PF at 300 K. Source not identified (not SRH: nitride ni ~0; not TAU.N 1e-4 s = 1e4 /s).
 Whether it is tied to the pf.nitride switch needs a retention transient with ^pf.nitride and tau.n/tau.p removed (not made).
+
+## 8. Same floor in earlier TANOS 300 K runs (eimpl2.py on the DIAG_SINK / DIAG_RET / DIAG_HF6 .str, not stored in the repo)
+Implied emission e = sigma*v_th*n*(Nt-nt)/nt with the same sigma*v_th estimate as sec. 7:
+- DIAG_SINK TAU (pf.nitride off, tau.n 1e-4 s -> 1/tau = 1e4 /s): 736 /s in every row -> my sigma*v_th is 13.6x lower than ATLAS's.
+- DIAG_SINK PFon 1 s / DIAG_RET PFon 1e4 s (0 V, pf.nitride on, tau present): high-field rows follow the PF formula / 12.9 (same factor);
+  low-field rows level off at 7.3-7.5e-5 /s = the SONOS RET value.
+- DIAG_SINK noEmit (pf.nitride off, tau removed): 7.5e-32 /s (thermal, no floor).
+- DIAG_HF6 PFB3 (+12 V, pf.nitride on, pf.barrier 3 eV -> PF formula ~0): full rows 4.999995e19 vs 5.000000e19 (noEmit); the 3-5e13
+  deficit gives 6-7e-5 /s -> the floor does not depend on the trap depth.
+- Earlier diag R2a/R2b (77 K, pf.nitride on, tau 1e-4 s vs removed) were identical to 1 s -> tau is probably not involved (files not rechecked).
+Reading: with pf.nitride on, ATLAS's trap emission has a lower limit independent of temperature, field and trap depth: 7.4e-5 /s in my units,
+about 1e-3 /s with the 13x calibration (time constant ~1e3 s; sec. 7 "1.35e4 s" used the uncalibrated value). The PF formula is used where
+it is larger. 1e-3 /s = 1e13 /s x 1e-16, so a limit on the exponential near 1e-16 is possible (guess, not checked). At 300 K this floor
+also exceeds the PF rate in most of the SONOS nitride during retention (PF 2e-6..2e-3 /s).

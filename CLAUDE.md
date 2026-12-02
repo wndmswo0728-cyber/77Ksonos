@@ -681,3 +681,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   1e-111) proportional to nt; implied trap emission sigma*v_th*n*(Nt-nt)/nt = 7.4e-5 /s in every interior row at 300 K AND 77 K (both
   precisions), field-independent; PF formula 2e-6..2e-5 (300 K), 1e-58 (77 K). A T-independent emission (tau 1.35e4 s) drives the
   redistribution/pile-up, not PF physics. Test (not made): retention with ^pf.nitride and tau removed.
+- EMISSION FLOOR (results/atlas/RET_SONOS_P160/README.md sec. 8): same implied floor 6-7.5e-5 /s (my sigma*v_th) in SONOS RET 300/77 K and in TANOS
+  300 K DIAG_SINK/DIAG_RET low-field rows and DIAG_HF6 PFB3 (pf.barrier 3 eV); absent with pf.nitride off (noEmit 1e-31). Calibration with
+  DIAG_SINK TAU (1/tau) and PF high-field rows: ATLAS sigma*v_th is ~13x mine -> floor ~1e-3 /s, independent of T, field and trap depth,
+  whenever pf.nitride is on. Leading hypothesis for the 77 K pile-up. Not yet confirmed by a dedicated run (PF on/off, tau on/off, 1 s, .str).

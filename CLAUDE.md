@@ -661,3 +661,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   temperature= before CONTACT, reads moved to a second go atlas (stack insulator, LOAD, small drain steps, team ranges), same read models
   (srh ^pf.nitride), NIT.N 66 steps, Nnit 5e19. Kept: 64-bit, no ni.min, retention 'models mos srh pf.nitride', solve init sonos, METHOD.
   Outputs SONOS_RET_<kind>_..._${temp}K.<ext> (user: structure name first, temperature last; kinds initial/PGM/RETEN/TRNS_Retention). check_deck: only line 199 (solve init sonos with PF on, kept as in the team run).
+- RET SONOS RESULT (results/atlas/RET_SONOS/README.md, ATLAS-only, checked; decks = repo): VT 1e-9 A init/PGM/3e8 s 300 K 0.2450/3.1564/0.9677,
+  77 K 0.6520/3.5623/1.7124 V; dVT kept 24.8 vs 36.4 %, Q/Q0 0.279 vs 0.426. 77 K applied everywhere (SS 22.9), reads valid (netcharge =
+  state, gm equal, rigid shifts). Retention transient identical to the team runs (4 digits). 77 K reads: 64-bit current floor 2-5e-13 A
+  (VT +-20 mV). Difference forms after 1e4 s, where the balance is not checkable.

@@ -631,4 +631,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   (1.3 %) -> real back-tunnelling.
 - TANS 77 K (results/atlas/V5_run2, ATLAS-only, verified): VT 0.7432/4.7428/0.7445 V, MW 3.998 V (300 K 5.450); Program -3.448e-14 at the pulse end
   (300 K -4.476e-14; equal to 10 ns, weaker slow growth after), -21.8 % in the 1 us at 0 V; Erase 98.0 %. 7.9 h. TANOS 77 K still running (user).
-
+- TANS vs SONOS Program at 77 K (results/atlas/V5_run2/README.md, ATLAS-only, from run-2 logs/.str): TANS 1 nm oxide drops only 1.0-1.2 V < the
+  ~1.56 eV Si->nitride CB step, so with stored charge the nitride CB at the tunnel interface sits above the Si Fermi level (+0.344 / +0.077 eV
+  at 300 / 77 K) -> thermally assisted injection; stored charge grows log-linearly 10 ns-100 us, slope 300/77 = 4.08 (T ratio 3.90). SONOS
+  (3 nm) nitride CB 0.93 eV below Ef, slope ratio 0.94. TANOS (3 nm) expected SONOS-like (not verified).

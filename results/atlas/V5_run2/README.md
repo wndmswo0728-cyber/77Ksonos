@@ -65,3 +65,18 @@ VT 1e-9 A init/PGM/ERS 0.7432 / 4.7428 / 0.7445 V, MW 3.998 V (300 K 5.450), SS 
 end -3.448e-14 (300 K -4.476e-14), after the 1 us at 0 V -2.697e-14 (-21.8 %; 300 K -19.9 %). Up to 10 ns 77 K = 300 K (3.10 vs 3.12e-14);
 the slow growth 10 ns - 100 us is weaker at 77 K (+0.35 vs +1.36e-14; cause not tested). Erase removes 98.0 % (300 K 98.5 %).
 Program stored/injected 0.993; Erase hole injection max 1.1e-8 A/um (as 300 K). TANS step test: V5 steps converged (V5_TANS_steptest).
+
+## Why TANS 77 K stores less but SONOS 77 K stores more (added 2026-12-02; from the logs and pulse-end .str, no new run)
+Pulse-end .str (+16 V, x = 1.5 um), energies vs the Si surface electron Fermi level (= 0 eV; FD n gives Ef - Ec 0.196 / 0.234 eV):
+| | Si Ec | nitride Ec at the tunnel interface | tunnel-oxide field |
+|---|---|---|---|
+| SONOS 300 / 77 K | -0.148 / -0.156 | -0.932 / -0.936 (below Ef) | |
+| TANS 300 / 77 K | -0.192 / -0.232 | +0.344 / +0.077 (above Ef: 13.3 / 11.6 kT) | 10.34 / 12.41 MV/cm |
+Si->nitride CB step in the decks ~1.56 eV (= nitride Ec - Si Ec + E_ox t_ox for both TANS runs). A 1 nm oxide drops only 1.0-1.2 V, so once
+charge is stored the nitride CB at the tunnel interface lies above the Si electrons and injection needs thermal energy; a 3 nm oxide drops
+more than 1.56 V (SONOS: nitride CB 0.93 eV below Ef, plain tunnelling).
+Signature: TANS stored charge grows log-linearly from 10 ns to 100 us with slope 3.36e-15 (300 K) / 8.23e-16 C/um per decade (77 K), ratio
+4.08 vs T ratio 3.90 (thermionic charging: J ~ exp(-dE/kT), dE grows with Q -> dQ/dlog t ~ kT); dQ/dE equal at both T (5.6 / 5.4e-14 C/um/V).
+SONOS: no log-linear regime, slope ratio 300/77 0.94. Pulse-end TunE ratio 300/77 3.3 vs (300/77)^2 exp(-dE/kT) estimate 2.7.
+Secondary at 77 K: charge travels to the blocking side (top row 5e19), 17-25 % of TunE leaves through Al2O3 from 100 ns, and charge near the
+gate gives less VT per charge (MW ratio 0.73 vs charge ratio 0.77). Not tested: how much ATLAS tunnels through the nitride part of the barrier.

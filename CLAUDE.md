@@ -641,3 +641,13 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Erase 100-500 us used 2836 vs 292 steps (ATLAS step control, cause not identified).
 - Al2O3 band values DECIDED (team, 2026-12-02): keep the current deck values (Eg 9.0, chi 0.9 = SiO2; eps 9.3), team reasoning "Al2O3 Eg/chi similar to
   SiO2". Deck nitride->Al2O3 CB barrier 1.7 eV (.str). Label TANOS/TANS gate-leakage results "Al2O3 with SiO2 band values".
+- 77 K MW split (results/atlas/V5_run2/README.md, no new run): dMW = PGM + ERS parts: SONOS -0.327 = +0.093 - 0.420, TANOS -0.329 = -0.215 - 0.114,
+  TANS -1.452 = -1.450 - 0.002. SONOS/TANOS loss = deeper charge at 77 K: capture rate sigma*v_th*n*(Nt-nt) with lattice v_th = sqrt(3kT/m)
+  (manual p.133/312), sigma and mun fixed; capture length mu*E/(sigma*v_th*Nt) 0.75/1.5 nm = SONOS centroids 0.82/1.68 nm. TANS = injection
+  only into the nitride CB above the channel CB (manual p.313, no direct trap tunnelling in the program lineup). Hur 2023 "MW at 77 K is
+  comparable to that at the RT": Section 3, p.3-4, Fig 4 vs Fig 6 (SONS, 4.5-6.5 V, 0.2-5 us, MW <= ~0.42 V); DC +-5 V sweep MW RT 0.91 V
+  (Sec 2) vs 77 K 0.75 V (Sec 3).
+- TEAM RETENTION 300 K (results/atlas/team_retention_300K/README.md, team decks, ATLAS-only, checked): NIT.N 1e19 start, PF on, 64-bit, 3e8 s.
+  Q/Q0 3e8 s SONOS 0.279, TANOS 0.326, TANS 1 nm 0.179. Balance OK to ~1e4 s; later currents below the solver residual. Our run3 300 K SONOS
+  retention agrees to 1e4 s (0.753 vs 0.703) but not at 3e8 s (0.634 vs 0.279), cause not identified. All three post-retention reads INVALID
+  (netcharge 0 after plain SOLVE INIT, |Id| 0.1 A flat); TANS PGM read invalid (3.3 mA flat). Use only Q(t).

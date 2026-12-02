@@ -96,3 +96,17 @@ non-monotonic points only at the 1e-33 A floor. PGM VT inside the 2 -> 9 V range
 - Steps: Erase 100-500 us segment 2836 steps at 77 K vs 292 at 300 K (dt 3e-8..4e-7 s, far below dt.max 2e-5: ATLAS's own step control; cause not
   identified; smaller steps do not reduce accuracy). Other segments equal to 300 K.
 - The gate leakage at 77 K goes through Al2O3 with SiO2 band values (team decision pending), so its size depends on that choice.
+
+## 77 K MW change split into Program and Erase parts (added 2026-12-02; reads + .str of run 2, no new run)
+dVT = VT(1e-9 A) - VT_init; dMW = dVT_PGM change - dVT_ERS change (77 K minus 300 K):
+| | dVT_PGM 300 / 77 K | dVT_ERS 300 / 77 K | dMW = PGM part + ERS part | PGM centroid from tunnel ox 300 / 77 K |
+|---|---|---|---|---|
+| SONOS | 4.490 / 4.584 | 2.020 / 2.440 | -0.327 = +0.093 - 0.420 | 0.82 / 1.68 nm (Erase removes 57.5 / 47.5 %) |
+| TANOS | 7.271 / 7.057 | 0.009 / 0.123 | -0.329 = -0.215 - 0.114 | 2.81 / 3.34 nm (residual in the blocking row) |
+| TANS | 5.449 / 4.000 | -0.001 / 0.001 | -1.452 = -1.450 - 0.002 | 3.42 / 3.99 nm |
+Model ingredients (manual DYNASONOS p.312-314): capture rate SIGMAT.N * v_th * n * (NT.N - nt), v_th = sqrt(3kT/(M.VTHN m0)) with the lattice T
+(manual p.133; nitride M.VTHN not set -> DOS mass 0.54 from nc300 1e19: v_th 1.59e7 / 8.0e6 cm/s at 300 / 77 K); sigma 1e-14 and mun 0.1 fixed.
+Capture length mu*E/(sigma*v_th*Nt) with E ~6 MV/cm: 0.75 / 1.5 nm (300 / 77 K) ~ the SONOS centroids 0.82 / 1.68 nm. Program injection
+(manual p.313): tunnelling only at energies above the channel CB into the nitride CB; "tunnelling directly into the nitride traps is not possible
+in this band lineup" -> the TANS thermal barrier. SONOS/TANOS: the 77 K MW loss comes from the deeper charge (v_th(T) assumption); TANS: from
+the injection rule + band offsets.

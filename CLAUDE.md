@@ -625,4 +625,10 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   injection 5e-18 C/um = trapped holes; TANS post-pulse loss = first ~0.8 nm of nitride emptied; SONOS 300 K Erase gate injection into the 2
   blocking-side rows (0.05 %); TANOS Erase leaves a thin band 1.3-2 nm from the tunnel oxide (same in V4, path unknown, VT effect 9 mV);
   SONOS 77 K blocking-interface pile-up; TANOS PGM fills 12/15 rows to Nnit.
+- TANS STEP TEST RESULT (results/atlas/V5_TANS_steptest, ATLAS-only, verified): 4x smaller steps give the same Q from 2 ns on (100 us and after the
+  0 V hold equal to 5-6 digits) -> V5 TANS steps converged, no rerun. The run-2 ramp "stored/injected 0.72" was integration of the logged current
+  over coarse steps (0.915 with fine steps, Q unchanged); my "TANS Program charge up to 15 % low" was wrong. Post-pulse loss 19.9 % = tunnel current
+  (1.3 %) -> real back-tunnelling.
+- TANS 77 K (results/atlas/V5_run2, ATLAS-only, verified): VT 0.7432/4.7428/0.7445 V, MW 3.998 V (300 K 5.450); Program -3.448e-14 at the pulse end
+  (300 K -4.476e-14; equal to 10 ns, weaker slow growth after), -21.8 % in the 1 us at 0 V; Erase 98.0 %. 7.9 h. TANOS 77 K still running (user).
 

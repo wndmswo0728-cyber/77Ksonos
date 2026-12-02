@@ -59,3 +59,9 @@ Scripts: run2.py (reads), run2b.py (.str integrals, balance, steps; .str files n
 fig1_IdVg (log Id-Vg, 3 states), fig2_netcharge (Program / Erase vs time), fig3_trapped_map (2-D trapped electrons, PGM/ERS at 0 V),
 fig4_trapped_cut (x = 1.5 um: end of the +16 V pulse, PGM 1 us later, ERS), fig5_band (Ec/Ev at x = 1.5 um: 0 V states and pulse ends),
 fig6_current_map (2-D |J| at the end of the +16 V / -12 V pulses). The .str files are read from the uploads (not stored in the repo).
+
+## TANS 77 K (added 2026-12-02; deck = repo, 7.91 + 0.24 h, no errors)
+VT 1e-9 A init/PGM/ERS 0.7432 / 4.7428 / 0.7445 V, MW 3.998 V (300 K 5.450), SS 20.5 mV/dec, gm equal (3.46e-4). Program charge at the pulse
+end -3.448e-14 (300 K -4.476e-14), after the 1 us at 0 V -2.697e-14 (-21.8 %; 300 K -19.9 %). Up to 10 ns 77 K = 300 K (3.10 vs 3.12e-14);
+the slow growth 10 ns - 100 us is weaker at 77 K (+0.35 vs +1.36e-14; cause not tested). Erase removes 98.0 % (300 K 98.5 %).
+Program stored/injected 0.993; Erase hole injection max 1.1e-8 A/um (as 300 K). TANS step test: V5 steps converged (V5_TANS_steptest).

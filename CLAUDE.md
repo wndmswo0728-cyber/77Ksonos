@@ -707,3 +707,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   electrons / 832 / edge-row gain exactly 1/1000 of PF, Q(t) = noPF to 6 digits; initial/PGM identical -> floor = PF.B x 1e-16. Workaround keeping
   PF (not applied): pf.b and pf.a / K, pf.barrier = Enit - kT ln K per temperature (Eq. 3-590 and 3-757 unchanged, floor / K); K 1e10 ->
   pf.b 1e3, pf.a 1e-5, pf.barrier 1.047216 eV (77 K) / 0.604736 eV (300 K), floor 1e-13 /s.
+- RET PFK decks (not run, 2026-12-03): atlas/RET/SONOS/{300,77}/SONOS_RET_PFK_<T>K.in (atlas/RET/make_ret_pfk.py) = SONOS_RET_P160_<T>K.in with
+  only: part-1 nitridecharge + pf.b=1e3 pf.a=1e-5 pf.barrier=Enit-kT ln 1e10 (0.6047357 eV 300 K, 1.0472155 eV 77 K; Eq. 3-590/3-757 unchanged,
+  floor 1e-13 /s), sonos.rates on the output before the RETEN save, outputs SONOS_RET_PFK_*. check_deck: same 1 flag as P160 (solve init sonos
+  with PF on). P160 run times (.str stamps): part 1 to PGM ~5 min, retention 32 min (300 K) / 41 min (77 K), plus reads.

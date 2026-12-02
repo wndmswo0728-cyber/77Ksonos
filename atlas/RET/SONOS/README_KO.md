@@ -23,3 +23,12 @@
 ## 정밀도 확인용 덱 (2026-12-02)
 `atlas/RET/SONOS/{300,77}/SONOS_RET_P160_<T>K.in` = 위 덱에서 두 `go atlas` 줄에 `simflags="-160"`만 추가. 출력은 `SONOS_RET_P160_*`.
 비교: 1e4 s 이후 Q(t)와 10년 VT가 64-bit 결과(results/atlas/RET_SONOS)와 같은지, 77 K 읽기의 전류 바닥(2~5e-13 A)이 사라지는지.
+
+## PF 유지 + 방출 하한 제거 덱 (2026-12-03)
+`atlas/RET/SONOS/{300,77}/SONOS_RET_PFK_<T>K.in` (생성: `python3 atlas/RET/make_ret_pfk.py`) = P160 덱 + 아래만 변경. 출력 `SONOS_RET_PFK_*`.
+1. 1부 `nitridecharge`(103-104줄)에 `pf.b=1e3 pf.a=1e-5 pf.barrier=<값>` 추가. 값 = 1.2 − kT·ln(1e10): 300 K 0.6047357 eV, 77 K 1.0472155 eV.
+   PF 식(Eq. 3-590)과 정상상태 식(Eq. 3-757)의 값은 그대로이고, ATLAS 방출 하한(PF.B × 1e-16)만 1e-3 → 1e-13 /s.
+   근거: results/atlas/RET_SONOS_FLOORTEST/README.md 4-6절(PFB10: 하한이 PF.B에 정확히 비례).
+2. RETEN 저장 앞 `output` 줄(213줄)에 `sonos.rates` 추가(3e8 s .str에 트랩 방출률 저장, 확인용).
+2부(읽기)의 `nitridecharge`는 그대로(읽기는 모두 `^pf.nitride`). check_deck: P160과 같은 1건(203줄 `solve init sonos`, PF 켬).
+확인할 것: 3e8 s .str에서 방출률 = PF 공식(77 K ~0, 300 K 전계 의존), blocking 쪽 끝 줄 쌓임이 사라지는지, Q/Q0·VT 77 K vs 300 K.

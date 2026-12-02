@@ -685,3 +685,6 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   300 K DIAG_SINK/DIAG_RET low-field rows and DIAG_HF6 PFB3 (pf.barrier 3 eV); absent with pf.nitride off (noEmit 1e-31). Calibration with
   DIAG_SINK TAU (1/tau) and PF high-field rows: ATLAS sigma*v_th is ~13x mine -> floor ~1e-3 /s, independent of T, field and trap depth,
   whenever pf.nitride is on. Leading hypothesis for the 77 K pile-up. Not yet confirmed by a dedicated run (PF on/off, tau on/off, 1 s, .str).
+- FLOORTEST decks (not run, 2026-12-03): atlas/RET/SONOS/77/FLOORTEST/SONOS_FLT_{PFtau,PF,noPF}_77K.in (make_ret_floortest.py) = SONOS_RET_P160_77K
+  part 1, retention 0 V to 1 s, .str 1 ms / 1 s with sonos.rates; PF = tau removed, noPF = tau removed + ^pf.nitride. User: PF must stay in the
+  retention (temperature dependence is the point), so the key question is PFtau vs PF (can the floor go while PF stays). Est. ~15-20 min each.

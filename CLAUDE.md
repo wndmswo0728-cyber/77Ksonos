@@ -651,3 +651,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Q/Q0 3e8 s SONOS 0.279, TANOS 0.326, TANS 1 nm 0.179. Balance OK to ~1e4 s; later currents below the solver residual. Our run3 300 K SONOS
   retention agrees to 1e4 s (0.753 vs 0.703) but not at 3e8 s (0.634 vs 0.279), cause not identified. All three post-retention reads INVALID
   (netcharge 0 after plain SOLVE INIT, |Id| 0.1 A flat); TANS PGM read invalid (3.3 mA flat). Use only Q(t).
+- TEAM RETENTION 77 K (results/atlas/team_retention_77K/README.md, team decks with set temp=77 only, ATLAS-only, checked): initial/NIT.N/PGM read
+  ran at 300 K (only the retention MODELS line has temperature=); retention transient at 77 K (z 77, RETEN .str bulk Ev-Ef 0.0171 eV) but the
+  MODELS line is after CONTACT/METHOD. Q/Q0 3e8 s 77/300 K: SONOS 0.426/0.279, TANOS 0.510/0.326, TANS 0.421/0.179; SONOS 1e4 s 0.640 vs 0.703.
+  Post-retention reads invalid. Blocking-side pile-up 3.4-3.9e19 at 77 K. Our make_cryo SONOS 77 K 0.453 agrees with the team 77 K 0.426,
+  but the 300 K values differ (0.634 vs 0.279): the 77-vs-300 verdict depends on resolving the 300 K difference (-160 test).

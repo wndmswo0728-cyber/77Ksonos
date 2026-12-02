@@ -30,7 +30,7 @@ Scripts: run2.py (reads), run2b.py (.str integrals, balance, steps; .str files n
   rows are full); Erase removes the rows next to the tunnel oxide, so 45 vs 54 % is removed and the 77 K MW is smaller (2.14 vs 2.47 V).
 - TANS 300 K: (1) during the 1 ns gate ramp the injection reaches 1.2e-4 A/um and only 72-75 % of it is stored (dt 2e-11 s); overall
   Program stored/injected 0.86 -> TANS Program charge uncertain by up to ~15 % (ramp step, not checked). (2) In the fall edge + 1 us at
-  0 V the charge drops 25 % (-4.476 -> -3.587e-14 C/um, back-tunnelling through 1 nm SiO2, peak 4.3e-6 A/um); SONOS/TANOS lose 0.003-0.07 %.
+  0 V the charge drops 20 % (-4.476 -> -3.587e-14 C/um, back-tunnelling through 1 nm SiO2, peak 4.3e-6 A/um); SONOS/TANOS lose 0.003-0.07 %.
   The TANS PGM read is the state 1 us after the pulse.
 - TANOS PGM read 2 -> 9 V: VT(1e-9 A) 7.77 V inside the range; max gm still at the sweep end (gm-VT not valid for this state).
 - Pulse-end .str (*_pulse_*): gate at +16 / -12 V, tunnel-oxide field 7.8-10.3 MV/cm (PGM), 8.6-13.6 MV/cm (ERS). Current density map:

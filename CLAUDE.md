@@ -615,6 +615,6 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - V5 RUN 2 (results/atlas/V5_run2, ATLAS-only, verified; tau removed): VT 1e-9 A init/PGM/ERS, MW: SONOS 300 K 0.2458/4.7360/2.2655 (2.471),
   SONOS 77 K 0.6557/5.2395/3.0958 (2.144), TANOS 300 K 0.4961/7.7673/0.5051 (7.262), TANS 300 K 0.4101/5.8595/0.4093 (5.450). Trapped holes ~0
   (tau.p made them; V5_300K superseded). SONOS 77 K: charge deeper (centroid 1.71 vs 0.88 nm) -> Erase removes 45 vs 54 %. 77 K no slowdown
-  (7.8 h). TANS: 1 ns ramp stores only 72-75 % of the injection (1.2e-4 A/um, dt 2e-11), Program stored/injected 0.86; 25 % lost in the 1 us
+  (7.8 h). TANS: 1 ns ramp stores only 72-75 % of the injection (1.2e-4 A/um, dt 2e-11), Program stored/injected 0.86; 20 % lost in the 1 us
   at 0 V after the pulse (1 nm back-tunnelling). Pulse .str: tunnel-oxide |J| ~0 (tunnelling not nodal), nitride shows the electron flow.
 

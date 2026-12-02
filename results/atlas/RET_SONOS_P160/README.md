@@ -1,0 +1,46 @@
+# SONOS retention, RET decks with simflags="-160" (atlas/RET/SONOS/{300,77}/SONOS_RET_P160_<T>K.in = repo), ATLAS-only, checked 2026-12-03
+
+Only difference from the RET decks: `go atlas simflags="-160"` on both GO lines (decks in the upload = repo, checked by diff).
+The 64-bit reference runs (re-uploaded, byte-identical to results/atlas/RET_SONOS) are compared here.
+Scripts (run with python3 -I <script> <folder with 300, 77, P160_300, P160_77>): cmp_ret.py (Q/Q0 vs t), str_rows.py (trapped rows,
+x = 1.5 um), reads.py (VT 1e-9 A, gm, current floor), balance.py (charge balance per decade).
+
+## 1. The two runs start from different PGM states (NIT.N box edge)
+The NIT.N box is exactly the nitride region (y -0.012 .. -0.005 um). Both runs fill 6 of the 7 nitride rows with 1e19, but not the same ones:
+64-bit fills the blocking-side interface row (y -0.012) and leaves the tunnel-side row (y -0.005) empty; -160 does the reverse.
+Which edge row is inside the box depends on rounding.
+- Q0: -1.01311e-14 (64-bit) vs -9.90896e-15 C/um (-160); ratio 0.9781 = half-cell ratio (7 - 0.655)/(7 - 0.515 nm) = 0.9784.
+- PGM VT (1e-9 A): 3.1564 vs 3.1906 V. 1-D estimate for moving the 1e19 half-cell from the blocking side to the tunnel side: +35 mV (observed +34 mV).
+- First second: -160 loses 7.9 % (the filled tunnel-side row tunnels out; its half-cell is 8.1 % of the charge), 64-bit 0.03 %
+  (tunnel current at 1 us 9.4e-14 vs 2.6e-18 A).
+So the Q/Q0 difference is mainly the initial state, not the precision of the transient. A pure precision test would need the same NIT.N rows.
+
+## 2. Results
+| | 300 K 64-bit | 300 K -160 | 77 K 64-bit | 77 K -160 |
+|---|---|---|---|---|
+| VT initial (1e-9 A) | 0.2450 | 0.2450 | 0.6520 | 0.6523 |
+| VT PGM | 3.1564 | 3.1906 | 3.5623 | 3.5963 |
+| VT after 3e8 s | 0.9677 | 0.9314 | 1.7124 | 1.6629 |
+| dVT kept | 24.8 % | 23.3 % | 36.4 % | 34.3 % |
+| Q/Q0 1 s | 0.9997 | 0.9207 | 0.9997 | 0.9207 |
+| Q/Q0 1e4 s | 0.7034 | 0.6263 | 0.6401 | 0.5893 |
+| Q/Q0 3e8 s | 0.2787 | 0.2710 | 0.4260 | 0.4168 |
+77 K keeps more charge and more dVT than 300 K at both precisions (Q/Q0 3e8 s ratio 77/300: 1.53 / 1.54).
+
+## 3. Reads
+- Current floor gone with -160: 77 K 64-bit floor 2-5e-13 A -> -160 1e-37..1e-35 A; 300 K 64-bit floor 1e-14..4e-14 A -> 6e-17 A.
+  77 K -160 RET read: 1.6 V 1.47e-12 A, 1.7 V 4.71e-8 A (VT from two clean subthreshold points; 64-bit had one point above the floor).
+- Valid: read netcharge = saved state (-9.90905e-15, RET -2.68515e-15 / -4.13036e-15), max gm equal per T (300 K 2.448/2.450/2.453e-5,
+  77 K 1.925/1.930/1.977e-4), initial reads equal to 64-bit above the floor.
+
+## 4. Charge balance after 1e4 s (not fixed by -160)
+The logged tunnel-oxide electron current (2279) equals -dQ/dt up to ~1e3 s (balance 1.00-1.05) and then exceeds it at BOTH precisions
+(integral / dQ per decade: 1e4-1e5 s 4.7 / 3.5 (300 K), 2.5 / 1.4 (77 K); 1e7-1e8 s ~4000 / ~3900 (300 K), ~5300 / ~5300 (77 K)).
+So the earlier reading "current below the solver residual" (RET_SONOS README) is not supported: with -160 the source+drain noise falls from
+~1e-14 A to ~1e-21..1e-26 A, yet 2279 still exceeds the charge loss by the same factors. What 2279 contains after 1e4 s is not identified.
+The gate current follows the charge loss at late times in all four runs (Igate / (dQ/dt) about -0.9 from 1e6 s), so the netcharge decrease
+is seen by the gate as a field change; where the electrons go after 1e4 s is not resolved by the logged currents.
+
+## 5. Other
+- -160 does not explain the run3 (make_cryo deck) 300 K value Q/Q0 3e8 s 0.634: -160 here gives 0.271 (64-bit 0.279).
+- Steps: 193 vs 190 (300 K), 214 vs 212 (77 K).

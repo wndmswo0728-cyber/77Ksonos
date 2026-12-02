@@ -21,6 +21,6 @@ Checks:
 - 300 K RET read: gm peak beyond 3 V (end of the team range), so only the 1e-9 A VT is available.
 - Retention transient identical to the team runs (same number of steps, Q/Q0 equal to 4 digits at every decade): the team transient was
   already at the intended temperature; the changes fixed the reads and the 77 K static part.
-- Balance (charge loss vs tunnel-oxide electron current): 0.84-1.00 up to 1e4 s; after 1e4 s not checkable (current below the solver
-  residual). Most of the 300 K vs 77 K difference forms after 1e4 s (Q/Q0 1e4 s 0.703 / 0.640, 3e8 s 0.279 / 0.426).
+- Balance (charge loss vs tunnel-oxide electron current): 0.84-1.00 up to 1e4 s; after 1e4 s not checkable (the logged tunnel current exceeds the
+  charge loss; CORRECTION 2026-12-03: not a solver-residual effect, the -160 runs show the same factors, see results/atlas/RET_SONOS_P160). Most of the 300 K vs 77 K difference forms after 1e4 s (Q/Q0 1e4 s 0.703 / 0.640, 3e8 s 0.279 / 0.426).
 - Saved 77 K retention state: blocking-side row 3.4e19 (start 1e19; 300 K 1.5e19); VT keeps less than Q at both T (charge moved to the gate side).

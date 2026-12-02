@@ -667,3 +667,9 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   (VT +-20 mV). Difference forms after 1e4 s, where the balance is not checkable.
 - RET SONOS P160 (not run; user chose the precision test): atlas/RET/SONOS/{300,77}/SONOS_RET_P160_<T>K.in = RET decks with only simflags="-160"
   on both GO lines, outputs SONOS_RET_P160_*. Question: do Q(t) after 1e4 s / the 3e8 s VT change with precision; does the 77 K read floor go.
+- RET SONOS P160 RESULT (results/atlas/RET_SONOS_P160/README.md, ATLAS-only, checked): NIT.N box = nitride region exactly; 64-bit fills the
+  blocking-side edge row and not the tunnel-side one, -160 the reverse (rounding) -> Q0 -1.0131e-14 vs -9.909e-15, PGM VT 3.1564 vs 3.1906 V
+  (300 K), -160 loses 7.9 % in 1 s (tunnel-side row). Not a pure precision test. VT 1e-9 A init/PGM/3e8 s -160: 300 K 0.2450/3.1906/0.9314
+  (dVT kept 23.3 %), 77 K 0.6523/3.5963/1.6629 (34.3 %); Q/Q0 3e8 s 0.271 / 0.417 (64-bit 0.279 / 0.426): 77 K > 300 K at both precisions.
+  -160 removes the read floor (77 K 1e-37 A). Logged tunnel current exceeds -dQ/dt after 1e4 s at BOTH precisions (same factors), so the
+  "below the solver residual" reading is wrong; cause not identified. -160 does not explain the run3 300 K 0.634.

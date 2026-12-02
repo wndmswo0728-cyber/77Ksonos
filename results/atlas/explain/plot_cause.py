@@ -137,7 +137,7 @@ ax.set_ylim(-2.25, 0.6); ax.set_xlim(2e-10, 1e-4)
 ax.set_xlabel('time (s)'); ax.set_ylabel('nitride 전도대 − Si 전자 페르미 준위 (eV)')
 ax.set_title('(a) 전자가 들어갈 자리의 높이 (터널 산화막 쪽)')
 ax.legend(fontsize=7, loc='lower right', ncol=2); style(ax)
-ax.text(1.5e-8, -0.6, '채운 점 = 펄스 끝 .str 값 (정확)\n선 = 저장 전하 Q(t)로 계산한 근사\n     (전하 분포 모양은 펄스 끝과 같다고 가정)', fontsize=6.5, color=INK2)
+ax.text(1.5e-8, -0.78, '채운 점 = 펄스 끝 .str 값 (정확)\n선 = 저장 전하 Q(t)로 계산한 근사\n     (전하 분포 모양은 펄스 끝과 같다고 가정)', fontsize=6.5, color=INK2)
 
 ax = axs[1]
 e = np.linspace(-0.05, 0.4, 400)

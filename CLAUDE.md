@@ -688,3 +688,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
 - FLOORTEST decks (not run, 2026-12-03): atlas/RET/SONOS/77/FLOORTEST/SONOS_FLT_{PFtau,PF,noPF}_77K.in (make_ret_floortest.py) = SONOS_RET_P160_77K
   part 1, retention 0 V to 1 s, .str 1 ms / 1 s with sonos.rates; PF = tau removed, noPF = tau removed + ^pf.nitride. User: PF must stay in the
   retention (temperature dependence is the point), so the key question is PFtau vs PF (can the floor go while PF stays). Est. ~15-20 min each.
+- FLOORTEST RESULT (results/atlas/RET_SONOS_FLOORTEST, ATLAS-only, checked): PFtau = PF byte-identical (tau unused with pf.nitride on).
+  PF vs noPF: nitride free electrons x1.000e27 in every row; with PF the interior rows lose 5.5e-6..2.9e-4 /s net (= 832) and the
+  blocking-side edge row gains (+4.7e15 cm^-3 in 1 s), the rest tunnels out; noPF interior unchanged. 77 K PF formula ~1e-58 /s -> the
+  floor is switched by pf.nitride, not by tau. Q(1 s) 0.920730 vs 0.920775 (first second = tunnel-side row back-tunnelling). Keeping PF
+  (user requirement) keeps the floor; open: floor-only control (pf.nitride + pf.barrier >> Enit) at 300/77 K to separate the PF part.

@@ -656,3 +656,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   MODELS line is after CONTACT/METHOD. Q/Q0 3e8 s 77/300 K: SONOS 0.426/0.279, TANOS 0.510/0.326, TANS 0.421/0.179; SONOS 1e4 s 0.640 vs 0.703.
   Post-retention reads invalid. Blocking-side pile-up 3.4-3.9e19 at 77 K. Our make_cryo SONOS 77 K 0.453 agrees with the team 77 K 0.426,
   but the 300 K values differ (0.634 vs 0.279): the 77-vs-300 verdict depends on resolving the 300 K difference (-160 test).
+- RET SONOS decks (not run; user: only the required changes, SONOS only, files separate from the MW decks): atlas/RET/make_ret_sonos.py ->
+  atlas/RET/SONOS/{300,77}/SONOS_RET_<T>K.in from the team deck (atlas/RET/team_original/SONOS_retention.in). Changes only: MODELS with
+  temperature= before CONTACT, reads moved to a second go atlas (stack insulator, LOAD, small drain steps, team ranges), same read models
+  (srh ^pf.nitride), NIT.N 66 steps, Nnit 5e19. Kept: 64-bit, no ni.min, retention 'models mos srh pf.nitride', solve init sonos, METHOD.
+  Outputs SONOS_RET_* / TRNS_RET_* with _temp_<T>|. check_deck: only line 199 (solve init sonos with PF on, kept as in the team run).

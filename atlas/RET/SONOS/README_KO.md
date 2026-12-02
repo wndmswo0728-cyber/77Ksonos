@@ -1,0 +1,20 @@
+# SONOS retention 덱 (팀 retention 덱 + 필수 수정만)
+
+- 원본: `atlas/RET/team_original/SONOS_retention.in` (팀 덱, 업로드본)
+- 생성: `python3 atlas/RET/make_ret_sonos.py` → `atlas/RET/SONOS/300/SONOS_RET_300K.in`, `atlas/RET/SONOS/77/SONOS_RET_77K.in`
+  (두 덱은 `set temp` 두 줄만 다름: 1부 27줄, 2부 240줄)
+- 출력 파일 이름은 `SONOS_RET_*`, `TRNS_RET_*`이고 끝에 `_temp_77|` / `_temp_300|`가 붙음 → MW(P/E) 덱 출력과 섞이지 않음.
+
+## 바꾼 것 (이것만)
+1. 온도: `models srh ^pf.nitride temperature=@temp`를 적층 MATERIAL 다음, CONTACT 앞에 추가(96줄). 예전 `models srh`(온도 없음) 삭제.
+2. 1부에서 읽기 삭제(초기 읽기, PGM 읽기와 그 뒤 `solve init`, retention 뒤 `solve init`+읽기). 저장된 initial/PGM/RETEN 상태를
+   두 번째 `go atlas`(218줄, 적층 3층 insulator)에서 LOAD해서 읽음. 드레인은 작은 단계로 0.1 V. 읽기 범위는 팀과 같음.
+3. 세 읽기 모두 `models srh ^pf.nitride temperature=@temp` (mos 없음, 정적 계산 PF 끔).
+4. NIT.N 66단계(1e17 → 1e19), 주입 범위는 팀과 같음.
+5. `set Nnit=5e19` (올라온 SONOS 덱은 7e19).
+
+## 그대로 둔 것
+`go atlas`(64-bit), ni.min 없음, retention 줄 `models mos srh pf.nitride temperature=@temp`, `solve init sonos`, METHOD
+(lte2step, dt.max 1e7), tau.n/tau.p, retention 시간 3e8 s.
+- 덱 검사(`atlas/V3/check_deck.py`)는 199줄 `solve init sonos`를 "PF 켠 정적 계산"으로 표시함. 팀 300 K 실행에서 이 줄은
+  문제없이 지나갔고, 77 K에서는 정적 PF가 결과를 바꾸지 않았음(진단 B1) → 필수 수정에서 제외, 그대로 둠.

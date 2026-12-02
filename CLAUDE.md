@@ -621,4 +621,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   Program, with ramp 0.1-1 ns dt.max 5e-12 (V5 2e-11), 1-10 ns 5e-11 (2e-10), fall edge 5e-12 (2e-11), 1 us at 0 V in 1e-10/1e-9/1e-8 parts
   (1e-8). Outputs *_TST_*; check_deck 0 problems. Compare with V5_run2: Q(10 ns), Q(100 us), post-pulse loss (20 % in run 2), window balances.
   Estimates: test ~1050 steps ~3.5-4 h (300 K, 12.4 s/step from run 2); full TANS deck with all these steps ~2170 steps ~7.7 h (300 K), ~16 h (77 K).
+- V5 run 2 other data (results/atlas/V5_run2/README.md "Other data"): Gauss law holds in all 20 .str; netcharge monotonic; TANS Erase hole
+  injection 5e-18 C/um = trapped holes; TANS post-pulse loss = first ~0.8 nm of nitride emptied; SONOS 300 K Erase gate injection into the 2
+  blocking-side rows (0.05 %); TANOS Erase leaves a thin band 1.3-2 nm from the tunnel oxide (same in V4, path unknown, VT effect 9 mV);
+  SONOS 77 K blocking-interface pile-up; TANOS PGM fills 12/15 rows to Nnit.
 

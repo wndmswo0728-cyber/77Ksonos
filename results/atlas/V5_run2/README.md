@@ -36,3 +36,21 @@ Scripts: run2.py (reads), run2b.py (.str integrals, balance, steps; .str files n
 - Pulse-end .str (*_pulse_*): gate at +16 / -12 V, tunnel-oxide field 7.8-10.3 MV/cm (PGM), 8.6-13.6 MV/cm (ERS). Current density map:
   the nitride shows the injected electron flow (SONOS PGM ~1e-3 A/cm2 at the channel centre, log 3.5e-3) and the channel current; inside
   the tunnel oxide |J| is ~0 (DYNASONOS tunnelling is not a nodal current in the oxide). The tunnelling current itself: TRNS log sonos.curr.
+
+## Other data (not Id-Vg), all 5 saved states per run (run2c.py)
+- Band bending vs charge: Gauss law across the nitride (x = 1.5 um) holds in every state incl. the pulse-bias .str (<= 1 %); pulse states:
+  PGM Si surface inverted (psi_s - psi_b +1.1..+1.3 V), ERS accumulated (-0.3..-0.5 V); 0 V PGM states accumulated, ERS between.
+- netcharge(t): monotonic in every Program/Erase; .str integrals = log values.
+- Holes: TANS Erase injects 5.0e-18 C/um of holes (peak 1.2e-8 A/um at the end of the 1 ns ramp) = trapped holes in the ERS .str (5.2e-18):
+  consistent. Other devices ~0.
+- TANS: at the pulse end all rows from the tunnel oxide to -5.2 nm are full (5e19); after the fall edge + 1 us at 0 V the rows -1.00..-1.84 nm
+  (first ~0.8 nm of nitride) are empty and -2.04 nm partly -> the 20 % post-pulse loss is back-tunnelling from these rows.
+- SONOS 300 K Erase: the two blocking-side rows gain electrons (2.4e11 -> 2.8e16, 1.2e12 -> 1.3e15 cm^-3): gate injection through 8 nm SiO2,
+  integral of the blocking current -3.4e-18 C/um (0.05 % of the Erase charge). Not at 77 K (-8.8e-20).
+- TANOS Erase: rows 1.3-2 nm from the tunnel oxide keep 1e12-8e15 cm^-3 while the deeper rows are emptied (blocking-interface row 1.4e18);
+  same shape in V4. Path that empties the deep rows not identified. Total ERS charge -9.7e-17 C/um (VT = initial + 9 mV): no effect on MW.
+- SONOS 77 K Program: deeper profile, blocking-interface row 3.5e18 above its neighbours (1.2e18): pile-up at the blocking oxide; 300 K
+  profile decays to 2.4e11 there. Cause not tested.
+- TANOS Program fills 12 of 15 nitride rows to the trap density (5e19): the TANOS PGM state is limited by Nnit; TANS 10 rows full.
+- Lateral uniformity (x 1.05-1.95 um, rows > 1e15): max/min 1.02-1.19 (PGM), up to 1.31 (SONOS 77 K ERS) and 1.59 (TANOS ERS, few electrons).
+- 0 V .str current density: max |J| at the Si surface near a gate edge (TANS PGM 6 A/cm2, TANOS 0.8, SONOS 2e-3); nitride/blocking ~0.

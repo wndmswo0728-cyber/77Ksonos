@@ -721,3 +721,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   dev, SONOS decks byte-identical) from the team atlas/original_300K/{TANOS,TANS}_Retention.in with the SONOS PFK changes. Extra: team short
   initial save name -> full name (LOADed in part 2); PGM read 1 -> 6 V (team 2 -> 6; team TANOS 300 K PGM VT 2.006 V). check_deck: same 1 flag.
   Untested: NIT.N injection / -160 / 77 K for these stacks in this deck form.
+- RET PFK TANOS/TANS RESULT (results/atlas/RET_TANOS_TANS_PFK/README.md, ATLAS-only, checked; decks = repo, 40-68 min each): VT 1e-9 A
+  init/PGM/3e8 s: TANOS 300 K 0.4955/2.0739/0.9670, 77 K 0.8490/2.4293/1.8070 (dVT kept 29.9 vs 60.6 %); TANS 300 K 0.4098/1.9882/0.6260,
+  77 K 0.7411/2.3202/1.2462 (13.7 vs 32.0 %); Q/Q_PGM 3e8 s TANOS 0.400/0.680, TANS 0.169/0.404. Reads valid (gm equal per T). 300 K row
+  emission = Eq. 3-590 within ~1 %, 77 K at the 1e-13 floor; no 77 K pile-up. TANS loses ~10 % before 1 us and 42 % by 1e3 s at both T
+  (1 nm oxide). 77 K balance 0.96-1.13; 300 K logged current vs dQ mismatch after 1e4 s in all three devices (cause not identified).

@@ -711,3 +711,9 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   only: part-1 nitridecharge + pf.b=1e3 pf.a=1e-5 pf.barrier=Enit-kT ln 1e10 (0.6047357 eV 300 K, 1.0472155 eV 77 K; Eq. 3-590/3-757 unchanged,
   floor 1e-13 /s), sonos.rates on the output before the RETEN save, outputs SONOS_RET_PFK_*. check_deck: same 1 flag as P160 (solve init sonos
   with PF on). P160 run times (.str stamps): part 1 to PGM ~5 min, retention 32 min (300 K) / 41 min (77 K), plus reads.
+- RET PFK RESULT (results/atlas/RET_SONOS_PFK/README.md, ATLAS-only, checked; decks = repo, ~42 min each): VT 1e-9 A init/PGM/3e8 s 300 K
+  0.2450/3.1906/1.1277, 77 K 0.6523/3.5963/2.4251 V; dVT kept 30.0 vs 60.2 %, Q/Q0 3e8 s 0.349 vs 0.647 (P160 0.271/0.417). Init/PGM reads
+  = P160, gm equal. RETEN .str: 300 K row emission = Eq. 3-590 within ~1 % (7e-7..5e-5 /s), 77 K 1e-13 /s (new floor; formula 1e-50..):
+  PF kept with its own T dependence. 77 K no blocking-side pile-up (edge row 1.4e14), loss = tunnel-side rows emptied; charge balance with
+  the logged tunnel current 1.00-1.08 in every decade (P160 late excess came from the floor). 300 K edge row 35.8 % of the charge; logged
+  current vs dQ mismatch after 1e4 s remains (0.26..114), cause not identified.

@@ -730,3 +730,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   (int 830 + 832) imply 52-138x the actual last-step charge change at 300 K (77 K 1.02x); logged 2279 = int 830. The 300 K balance leaves 1 as
   e*dt grows past ~0.01 (dt ~0.17 t), as in DIAG_PF6 -> step size, so 300 K Q/VT after ~1e3-1e4 s are step-dependent (direction unknown);
   77 K unaffected (e*dt <= 1e-6). Test not made: 300 K TANOS retention to 3e4 s with dt.max 30 s (~2.3 h).
+- DTTEST (not run, 2026-12-03): atlas/RET/TANOS/300/DTTEST/TANOS_RET_DTT_300K.in (make_ret_dttest.py) = TANOS_RET_PFK_300K part 1, retention with
+  dt.max 10 s to 3e3 s and 30 s to 3e4 s (only change; same steps as PFK to ~60 s), .str 1e4/3e4 s with sonos.rates, no reads; ~1280 steps
+  ~3 h. Pass = balance ~1 in every window and Q(1e4/3e4 s) different from PFK. Full 3e8 s run with such steps: 3e6-1e7 steps (~1-2.6 years),
+  impossible -> if confirmed, the 300 K 10-year value needs another method.

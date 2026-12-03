@@ -726,3 +726,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   77 K 0.7411/2.3202/1.2462 (13.7 vs 32.0 %); Q/Q_PGM 3e8 s TANOS 0.400/0.680, TANS 0.169/0.404. Reads valid (gm equal per T). 300 K row
   emission = Eq. 3-590 within ~1 %, 77 K at the 1e-13 floor; no 77 K pile-up. TANS loses ~10 % before 1 us and 42 % by 1e3 s at both T
   (1 nm oxide). 77 K balance 0.96-1.13; 300 K logged current vs dQ mismatch after 1e4 s in all three devices (cause not identified).
+- 300 K PFK mismatch CAUSE (reading, results/atlas/RET_TANOS_TANS_PFK/README.md sec. 6, no new run): in the 3e8 s .str ATLAS's own trap rates
+  (int 830 + 832) imply 52-138x the actual last-step charge change at 300 K (77 K 1.02x); logged 2279 = int 830. The 300 K balance leaves 1 as
+  e*dt grows past ~0.01 (dt ~0.17 t), as in DIAG_PF6 -> step size, so 300 K Q/VT after ~1e3-1e4 s are step-dependent (direction unknown);
+  77 K unaffected (e*dt <= 1e-6). Test not made: 300 K TANOS retention to 3e4 s with dt.max 30 s (~2.3 h).

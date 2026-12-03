@@ -66,3 +66,16 @@ With PF kept at its own temperature dependence (300 K emission 7e-7..7e-5 /s at 
 more of the window at 77 K after 3e8 s: dVT kept SONOS 60.2 vs 30.0 %, TANOS 60.6 vs 29.9 %, TANS 32.0 vs 13.7 % (77 vs 300 K,
 ATLAS-only). The tunnelling part (first 1e3 s) is nearly the same at both T (Q/Q0 differs by <= 0.008 at 1e3 s); TANS loses 42 % in it (1 nm oxide), SONOS/TANOS 18 / 16 %.
 Open: 300 K logged tunnel current vs dQ after 1e4 s (all three devices).
+
+## 6. Cause of the 300 K mismatch: time step vs trap exchange time (reading from the existing files, not confirmed by a run)
+- rates.py: in the 3e8 s .str the nitride-integrated trap rates (830 tunnelling + 832 trap<->CB, ATLAS's own rates) give a charge loss
+  rate 138x (TANOS), 52x (SONOS), 69x (TANS) the actual change of the last step at 300 K; the logged tunnel current = integral of 830
+  (TANOS -1.746e-22 vs -1.654e-22 A/um). At 77 K rates = actual change (1.02x). So the logged current follows the rates; the stored
+  trap charge does not change as the rates say over the large late steps.
+- steps.py: the 300 K ratio (logged current x dt / dQ) moves away from 1 as e*dt grows (TANOS 0.99 / 0.96 / 0.88 / 0.66 / 0.13 / 0.13 /
+  0.63 / 2.7 / 170 for e*dt 3e-4 ... 500; ATLAS steps dt ~0.17 t, e ~5e-5 /s, up to ~3e-3 /s at the PGM fields of ~1 MV/cm). At 77 K
+  e*dt <= 1e-6 throughout and the balance holds.
+- Same symptom as DIAG_PF6 (Program): the DYNASONOS trap update is not conserving once (capture + emission) x dt reaches ~0.01-0.1.
+- Consequence: 300 K Q(t) and VT after ~1e3-1e4 s are affected by the step size (direction not known), not only "unconfirmed".
+  The 77 K results are not affected. Confirmation test (not made): 300 K TANOS retention to 3e4 s with dt.max 30 s (~1000 steps, ~2.3 h
+  at the measured 8.3 s/step), compare Q(3e4 s) and the balance with this run. A full 3e8 s run with e*dt << 1 would need >= 1e5 steps.

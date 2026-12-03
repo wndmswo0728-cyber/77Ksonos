@@ -32,3 +32,11 @@
 2. RETEN 저장 앞 `output` 줄(213줄)에 `sonos.rates` 추가(3e8 s .str에 트랩 방출률 저장, 확인용).
 2부(읽기)의 `nitridecharge`는 그대로(읽기는 모두 `^pf.nitride`). check_deck: P160과 같은 1건(203줄 `solve init sonos`, PF 켬).
 확인할 것: 3e8 s .str에서 방출률 = PF 공식(77 K ~0, 300 K 전계 의존), blocking 쪽 끝 줄 쌓임이 사라지는지, Q/Q0·VT 77 K vs 300 K.
+
+## TANOS·TANS PFK 덱 (2026-12-03)
+`atlas/RET/TANOS/{300,77}/TANOS_RET_PFK_<T>K.in`, `atlas/RET/TANS/{300,77}/TANS_RET_PFK_<T>K.in` (생성: `python3 atlas/RET/make_ret_pfk.py`).
+팀 retention 덱(`atlas/original_300K/TANOS_Retention.in`, `TANS_Retention.in`)에 SONOS PFK와 같은 변경(필수 수정 1-5, -160, PF 값 3개,
+sonos.rates)을 적용. SONOS PFK 덱과의 차이는 팀 덱 차이뿐(al2o3, cwf 4.5, TaN, SiO2 터널 산화막, 게이트 도핑 주석, TANS Tbox 0.001)과 아래 2개:
+1. 팀의 짧은 초기 저장 이름 `TANOS_initial.str` → 다른 출력과 같은 전체 이름(2부에서 LOAD하므로 필요).
+2. PGM 읽기를 1 V부터(팀 2 → 6 V): 팀 TANOS 300 K PGM VT(1e-9 A) 2.006 V가 시작점 2 V에 붙어 있고 TANS는 초기 VT가 더 낮아 2 V 아래일 수 있음.
+check_deck: SONOS와 같은 1건(203줄 `solve init sonos`, PF 켬). SONOS 덱은 생성기 수정 후에도 바이트 단위로 같음(md5 확인).

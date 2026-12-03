@@ -717,3 +717,7 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   PF kept with its own T dependence. 77 K no blocking-side pile-up (edge row 1.4e14), loss = tunnel-side rows emptied; charge balance with
   the logged tunnel current 1.00-1.08 in every decade (P160 late excess came from the floor). 300 K edge row 35.8 % of the charge; logged
   current vs dQ mismatch after 1e4 s remains (0.26..114), cause not identified.
+- RET PFK TANOS/TANS decks (not run, 2026-12-03): atlas/RET/{TANOS,TANS}/{300,77}/<DEV>_RET_PFK_<T>K.in (make_ret_pfk.py; make_ret_sonos.py now takes
+  dev, SONOS decks byte-identical) from the team atlas/original_300K/{TANOS,TANS}_Retention.in with the SONOS PFK changes. Extra: team short
+  initial save name -> full name (LOADed in part 2); PGM read 1 -> 6 V (team 2 -> 6; team TANOS 300 K PGM VT 2.006 V). check_deck: same 1 flag.
+  Untested: NIT.N injection / -160 / 77 K for these stacks in this deck form.

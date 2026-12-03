@@ -734,3 +734,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   dt.max 10 s to 3e3 s and 30 s to 3e4 s (only change; same steps as PFK to ~60 s), .str 1e4/3e4 s with sonos.rates, no reads; ~1280 steps
   ~3 h. Pass = balance ~1 in every window and Q(1e4/3e4 s) different from PFK. Full 3e8 s run with such steps: 3e6-1e7 steps (~1-2.6 years),
   impossible -> if confirmed, the 300 K 10-year value needs another method.
+- DTTEST RESULT (results/atlas/RET_TANOS_DTT/README.md, ATLAS-only, checked; deck = repo, 2.6 h, 6.5 s/step): step size confirmed as the cause.
+  dt.max 10/30 s vs PFK: Q/Q0 1e4 s 0.7578 vs 0.7411, 3e4 s 0.7535 vs 0.7141 (77 K 0.7589) -> ATLAS's default step growth overestimates the
+  300 K loss; with small steps 300 K ~ 77 K up to 3e4 s (~88 % of the PFK 3e4 s gap was step error). Balance 3e3-1e4 s 0.94-0.97 (PFK 0.54-0.77),
+  1e4-3e4 s 0.64-0.77 at dt 30 s (PFK 0.08-0.22; smaller steps not tested). All ATLAS 300 K retention values after ~1e3 s (SONOS/TANOS/TANS PFK,
+  P160, team) are step-dependent; 300 K 3e8 s values unusable; 77 K unaffected. 3e8 s with dt <= 30 s = >= 1e7 steps (>= 2 years): impossible.

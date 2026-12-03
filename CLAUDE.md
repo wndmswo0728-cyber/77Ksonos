@@ -739,3 +739,8 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   300 K loss; with small steps 300 K ~ 77 K up to 3e4 s (~88 % of the PFK 3e4 s gap was step error). Balance 3e3-1e4 s 0.94-0.97 (PFK 0.54-0.77),
   1e4-3e4 s 0.64-0.77 at dt 30 s (PFK 0.08-0.22; smaller steps not tested). All ATLAS 300 K retention values after ~1e3 s (SONOS/TANOS/TANS PFK,
   P160, team) are step-dependent; 300 K 3e8 s values unusable; 77 K unaffected. 3e8 s with dt <= 30 s = >= 1e7 steps (>= 2 years): impossible.
+- BDFTEST (not run, 2026-12-03): atlas/RET/TANOS/300/BDFTEST/TANOS_RET_BDF{20,80}_300K.in (make_ret_bdf.py) = TANOS_RET_PFK_300K.in with only: retention
+  METHOD + ^2ndorder ^tauto (manual: first-order BDF1, A/L-stable; TAUTO not allowed for first order -> SOLVE TSTEP is the fixed step), 146 fixed-step
+  SOLVEs 0 -> 1e-6 -> 3e8 s (10 log segments per decade + 3e3/3e4 s, 2 or 8 steps each: 292 / 1168 steps), .str 1e4/3e4 s with sonos.rates, names
+  TANOS_RET_BDF<N>_*; part 2 reads unchanged. Question: does BDF1 conserve the trap <-> CB exchange at large e*dt (manual silent on how DYNASONOS
+  traps are integrated)? Pass = DTT Q up to 3e4 s, balance ~1 to 3e8 s, BDF20 = BDF80. check_deck: the PFK flag only. Est. 15-35 min / 1-2.3 h.

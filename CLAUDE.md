@@ -750,3 +750,6 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   mode the logged tunnel current 2279 is ~1e-31 A/um and the .str trap tunnelling rate 830 is exactly 0 in the interior nitride rows (DTT -3.6e13
   in the 2nd tunnel-side row), while Q still falls. No other DYNASONOS time option in the manual -> 300 K retention beyond ~3e4 s not computable
   in ATLAS in practical time; valid 300 K ATLAS data = DTT to 3e4 s.
+- DECISION (user, 2026-12-04): stop the 300 K step work; the presentation uses the PFK decks/results (SONOS/TANOS/TANS, 300/77 K:
+  results/atlas/RET_SONOS_PFK, RET_TANOS_TANS_PFK). My advice given: label 300 K values after ~1e3-1e4 s as step-dependent (DTT: 3e4 s 0.7535 vs
+  PFK 0.7141, ~88 % of the 3e4 s 77/300 K gap was step error); 77 K values unaffected.

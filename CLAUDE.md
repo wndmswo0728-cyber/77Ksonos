@@ -744,3 +744,9 @@ ERS -12 V 500 us, read VD = 0.1 V, retention 3e8 s at 0 V.
   SOLVEs 0 -> 1e-6 -> 3e8 s (10 log segments per decade + 3e3/3e4 s, 2 or 8 steps each: 292 / 1168 steps), .str 1e4/3e4 s with sonos.rates, names
   TANOS_RET_BDF<N>_*; part 2 reads unchanged. Question: does BDF1 conserve the trap <-> CB exchange at large e*dt (manual silent on how DYNASONOS
   traps are integrated)? Pass = DTT Q up to 3e4 s, balance ~1 to 3e8 s, BDF20 = BDF80. check_deck: the PFK flag only. Est. 15-35 min / 1-2.3 h.
+- BDFTEST RESULT (results/atlas/RET_TANOS_BDF/README.md, ATLAS-only, checked; decks = repo, 44 min / 2.0 h): ^2ndorder (first order) NOT usable.
+  Still step-dependent: Q/Q0 3e4 s DTT 0.7535 > BDF80 0.7432 > BDF20 0.7261 > PFK 0.7141 (larger steps -> more loss); 3e8 s BDF20 0.409 vs BDF80 0.464;
+  BDF20 gains charge 1e7 -> 1e8 s. Where both schemes are step-converged (< 1e3 s) BDF differs from TR-BDF2 (1e3 s 0.866 vs 0.842). In first-order
+  mode the logged tunnel current 2279 is ~1e-31 A/um and the .str trap tunnelling rate 830 is exactly 0 in the interior nitride rows (DTT -3.6e13
+  in the 2nd tunnel-side row), while Q still falls. No other DYNASONOS time option in the manual -> 300 K retention beyond ~3e4 s not computable
+  in ATLAS in practical time; valid 300 K ATLAS data = DTT to 3e4 s.

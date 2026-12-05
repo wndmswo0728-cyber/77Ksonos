@@ -80,7 +80,7 @@ for d in ('SONOS', 'TANOS', 'TANS'):
             hb, Bd = txt(f'{Z}/05_Band_diagram/Band_{d}_during_{pulse}.txt'); hf, F = txt(f'{Z}/06_Electric_field/Field_{d}_during_{pulse}.txt')
             yb = Bd[:, 0]; chk(np.array_equal(yb, F[:, 0]), f'y band=field {d}{pulse}')
             Ec, Ev = Bd[:, hb.index(f'Ec_{T}K (eV)')], Bd[:, hb.index(f'Ev_{T}K (eV)')]
-            Efn = Bd[:, hb.index(f'Efn_{T}K (eV)')]; Efp = Bd[:, hb.index(f'Efp_{T}K (eV)')]; E = F[:, hf.index(f'E_magnitude_{T}K (MV/cm)')]; Ey = F[:, hf.index(f'Ey_{T}K (MV/cm)')]
+            Efn = Bd[:, hb.index(f'QFL_{T}K (eV)')]; Efp = Efn; E = F[:, hf.index(f'E_magnitude_{T}K (MV/cm)')]; Ey = F[:, hf.index(f'Ey_{T}K (MV/cm)')]
             blk = (yb >= BLK_TOP[d]) & (yb <= NIT_TOP[d]); si = yb > 0
             # band gaps (first node of each layer), gate barrier, field = dEc/dy in the blocking oxide
             gap = lambda m: (Ec - Ev)[m][len(Ec[m]) // 2]
@@ -96,6 +96,6 @@ for d in ('SONOS', 'TANOS', 'TANS'):
             chk(abs(abs(slope) - np.median(E[blk][1:-1])) < 0.01 * np.median(E[blk][1:-1]) + 1e-3, f'field vs band slope {d}{T}{pulse}')
             chk(abs(barrier - (PHI[d] - 0.9)) < 0.05, f'gate barrier {d}{T}{pulse}')
             inside = yb < -1e-6
-            chk(np.all(np.isnan(Efn[inside])) and np.all(np.isnan(Efp[inside])), f'QFL in stack {d}{T}{pulse}')
+            chk(np.all(np.isnan(Efn[inside])) and not np.any(np.isnan(Efn[~inside])), f'QFL stack blank / Si complete {d}{T}{pulse}')
             chk(np.nanmax(np.abs(np.r_[Efn, Efp])) < 1e-3, f'QFL value {d}{T}{pulse}')
 print('PROBLEMS:', bad if bad else 'none')

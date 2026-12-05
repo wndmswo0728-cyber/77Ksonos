@@ -34,12 +34,13 @@ Origin에서 여는 법: File > Import > Single ASCII. 탭 구분, 첫 줄 = 열
 05_Band_diagram/Band_<소자>_during_Program.txt, _during_Erase.txt (6개)
                                               밴드 다이어그램         y (nm)           에너지 (eV)
    펄스 끝 상태 (Program +16 V, Erase -12 V 인가 중). 팀 원본 덱의 PGM/ERS .str과 같은 시점.
-   열: Ec, Ev, Efn, Efp (300 K / 77 K)
-   - Efn, Efp(준페르미 준위)는 Si 안에서, 그 캐리어 농도가 4.5e13 cm-3 이상인 곳만 넣었습니다
-     (4.5e13 = ATLAS CLIM.DD 기본값, 이보다 낮으면 ATLAS가 수렴을 보장하지 않음). 두 온도에 같은 규칙.
-     이유: 산화막/nitride 안 값은 의미 없음 (예: Efp +20 eV), 77 K Erase의 Si 안 Efn은 0.6~1.1 eV로 나오는데
-     전자 농도가 1e-16~1e-2 cm-3이라 계산 잡음입니다 (물리적으로는 Efn = Efp = 0).
-     결과: Program은 표면 반전층에 Efn, 깊은 Si에 Efp / Erase는 Si 전체에 Efp만. 표시된 값은 모두 0 eV ± 1e-9.
+   열: Ec (conduction band), Ev (valence band), QFL (준페르미 준위) - TonyPlot의 cond / val / qfl - 300 K / 77 K
+   - QFL은 Si 안에서, 그 위치에 실제로 있는 캐리어의 준페르미 준위입니다 (반전층은 전자, 나머지는 정공).
+     값은 모든 경우 0 eV (기판 페르미 준위와 같음, 차이 < 1e-9 eV).
+   - 산화막/nitride 안은 비워 둠: 캐리어가 없어서 ATLAS 값이 의미 없음 (예: nitride에서 정공 QFL +20 eV).
+   - 캐리어가 거의 없는 쪽의 QFL은 쓰지 않음: 77 K Erase에서 전자 QFL이 Si 안에서 0.6~1.1 eV로 나오는데
+     전자 농도가 1e-16~1e-2 cm-3이라 계산 잡음입니다 (물리적으로는 0 eV).
+   - 게이트 페르미 준위는 -Vg (Program -16 eV, Erase +12 eV): 필요하면 수평선으로 추가.
    - nitride/산화막 경계는 같은 y가 두 번 (경계 양쪽 값) -> 밴드 오프셋이 수직선으로 그려짐.
 
 06_Electric_field/Field_<소자>_during_Program.txt, _during_Erase.txt (6개)

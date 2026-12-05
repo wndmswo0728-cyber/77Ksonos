@@ -19,7 +19,6 @@ DEVS, TS = ('SONOS', 'TANOS', 'TANS'), (300, 77)
 X_GATE = 1.5          # um, gate centre (cut line)
 Y_SI_MAX = 0.1        # um, cut line ends 100 nm into the silicon
 REG = {3: 'blocking', 4: 'nitride', 5: 'tunnel', 6: 'Si'}
-CLIM = 4.5e13        # cm-3, ATLAS METHOD CLIM.DD default
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -116,13 +115,13 @@ for dev in DEVS:
                 y_ref = c['y']
                 bands.append(('y (nm)', y_ref)); field.append(('y (nm)', y_ref))
             assert np.allclose(c['y'], y_ref)
-            # quasi-Fermi levels only in Si and only where that carrier density >= CLIM.DD (4.5e13 cm-3, ATLAS default; below it
-            # ATLAS does not enforce convergence): stack values are arbitrary (e.g. Efp +20 eV in the nitride) and the 77 K Erase
-            # minority-electron Efn in accumulated Si is 0.6-1.1 eV with n 1e-16..1e-2 cm-3 (numerical; physically Efn = Efp = 0)
+            # one quasi-Fermi level column (TonyPlot cond / val / qfl): in Si the QFL of the carrier that is present (electrons where
+            # n >= p, i.e. the inversion layer; holes elsewhere). The other QFL is not used: where its carriers are ~0 ATLAS does not
+            # converge it (77 K Erase: electron QFL 0.6-1.1 eV with n 1e-16..1e-2 cm-3). Stack (oxide/nitride): no carriers, left blank
+            # (ATLAS values there are arbitrary, e.g. hole QFL +20 eV in the nitride).
             si = c['reg'] == 6
-            efn = np.where(si & (c[106] >= CLIM), c[111], np.nan)
-            efp = np.where(si & (c[107] >= CLIM), c[112], np.nan)
-            bands += [(f'Ec_{T}K (eV)', c[114]), (f'Ev_{T}K (eV)', c[113]), (f'Efn_{T}K (eV)', efn), (f'Efp_{T}K (eV)', efp)]
+            qfl = np.where(si, np.where(c[106] >= c[107], c[111], c[112]), np.nan)
+            bands += [(f'Ec_{T}K (eV)', c[114]), (f'Ev_{T}K (eV)', c[113]), (f'QFL_{T}K (eV)', qfl)]
             field += [(f'E_magnitude_{T}K (MV/cm)', c[103] / 1e6), (f'Ey_{T}K (MV/cm)', c[121] / 1e6)]
         write(f'05_Band_diagram/Band_{dev}_{lab}.txt', bands)
         write(f'06_Electric_field/Field_{dev}_{lab}.txt', field)

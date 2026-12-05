@@ -22,8 +22,7 @@ Origin: File > Import > Single ASCII. 탭 구분, 첫 줄 = 열 이름(단위). 
 
 05_Band_diagram/Band_<소자>_during_Program.txt, _during_Erase.txt (6개)
    _PGM_pulse / _ERS_pulse .str (팀 원본 덱의 PGM/ERS .str과 같은 시점), x = 1.5 um 세로선:
-   Ec (conduction band), Ev (valence band), Electron_QFL, Hole_QFL (eV)
-   - .str에는 준페르미 준위가 전자(qfn), 정공(qfp) 두 개로 따로 있어서 둘 다 넣었습니다.
+   Ec (conduction band), Ev (valence band), Electron_QFL (electron quasi-Fermi level) (eV)
 
 06_Electric_field/Field_<소자>_during_Program.txt, _during_Erase.txt (6개)
    같은 .str, 같은 세로선: electric field 크기, electric field y 성분 (V/cm)

@@ -96,7 +96,7 @@ for dev in DEVS:
             cols.append((f'nt_{lab}_{T}K (cm-3)', c[169]))
     write(f'04_Trapped_electrons/TrappedElectrons_{dev}.txt', cols)
 
-# 05/06 band diagram (con.band 114, val.band 113, electron QFL 111, hole QFL 112) and field (|E| 103, Ey 121) at the pulse end
+# 05/06 band diagram (con.band 114, val.band 113, electron QFL 111) and field (|E| 103, Ey 121) at the pulse end
 for dev in DEVS:
     for kind, lab in (('PGM_pulse', 'during_Program'), ('ERS_pulse', 'during_Erase')):
         bands, field, y_ref = [], [], None
@@ -106,8 +106,7 @@ for dev in DEVS:
                 y_ref = c['y']
                 bands.append(('y (um)', y_ref)); field.append(('y (um)', y_ref))
             assert np.array_equal(c['y'], y_ref)
-            bands += [(f'Ec_{T}K (eV)', c[114]), (f'Ev_{T}K (eV)', c[113]),
-                      (f'Electron_QFL_{T}K (eV)', c[111]), (f'Hole_QFL_{T}K (eV)', c[112])]
+            bands += [(f'Ec_{T}K (eV)', c[114]), (f'Ev_{T}K (eV)', c[113]), (f'Electron_QFL_{T}K (eV)', c[111])]   # user: cond, val, electron qfl
             field += [(f'E_field_magnitude_{T}K (V/cm)', c[103]), (f'E_field_y_{T}K (V/cm)', c[121])]
         write(f'05_Band_diagram/Band_{dev}_{lab}.txt', bands)
         write(f'06_Electric_field/Field_{dev}_{lab}.txt', field)

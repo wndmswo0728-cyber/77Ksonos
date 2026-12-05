@@ -46,7 +46,7 @@ for d in ('SONOS', 'TANOS', 'TANS'):
         for T in (300, 77):
             B, ix = stcut(T, kind)
             eq(f'band y {d}', Bd[:, 0], B[:, 1]); eq(f'field y {d}', F[:, 0], B[:, 1])
-            for nm, k in (('Ec', 114), ('Ev', 113), ('Electron_QFL', 111), ('Hole_QFL', 112)):
+            for nm, k in (('Ec', 114), ('Ev', 113), ('Electron_QFL', 111)):
                 eq(f'band {d}{T}{lab} {nm}', Bd[:, hb.index(f'{nm}_{T}K (eV)')], B[:, ix[k]])
             for nm, k in (('E_field_magnitude', 103), ('E_field_y', 121)):
                 eq(f'field {d}{T}{lab} {nm}', F[:, hf.index(f'{nm}_{T}K (V/cm)')], B[:, ix[k]])

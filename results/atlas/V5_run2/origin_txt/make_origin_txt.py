@@ -19,6 +19,7 @@ DEVS, TS = ('SONOS', 'TANOS', 'TANS'), (300, 77)
 X_GATE = 1.5          # um, gate centre (cut line)
 Y_SI_MAX = 0.1        # um, cut line ends 100 nm into the silicon
 REG = {3: 'blocking', 4: 'nitride', 5: 'tunnel', 6: 'Si'}
+CLIM = 4.5e13        # cm-3, ATLAS METHOD CLIM.DD default
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -59,7 +60,7 @@ def cut(dev, T, kind):
     # the Si/SiO2 interface is a single node: drop its copy listed under the tunnel oxide (it carries the Si values)
     keep = ~((B[:, ix[513]] == 5) & np.isin(np.round(B[:, 1], 9), np.round(B[B[:, ix[513]] == 6, 1], 9)))
     B = B[keep]
-    return {'y': B[:, 1] * 1e3, 'reg': B[:, ix[513]], **{c: B[:, ix[c]] for c in (114, 113, 111, 112, 103, 121, 169)}}
+    return {'y': B[:, 1] * 1e3, 'reg': B[:, ix[513]], **{c: B[:, ix[c]] for c in (114, 113, 111, 112, 103, 121, 169, 106, 107)}}
 
 
 # 01 Id-Vg (2nd go atlas static reads, VD 0.1 V): gate bias = code 2, drain current = code 22
@@ -84,9 +85,11 @@ for dev in DEVS:
                 t0 = log(one(f'{SRC}/{dev}_{T}/TRNS_PGM_nt_*.log'))[61][-1]
                 assert abs(t[0] - t0) < 1e-6 * t0
                 t = t - t0
+            # currents with the ATLAS sign (as TonyPlot shows them): the sign flips inside some files (TANS: back-tunnelling
+            # after the Program pulse), so absolute values would hide the direction
             cols += [(f'time_{T}K (s)', t), (f'Vg_{T}K (V)', L[2]), (f'charge_{T}K (C)', L[3000]),
-                     (f'I_tunnel_electron_{T}K (A)', np.abs(L[2279])), (f'I_tunnel_hole_{T}K (A)', np.abs(L[2281])),
-                     (f'I_blocking_electron_{T}K (A)', np.abs(L[2280]))]
+                     (f'I_tunnel_electron_{T}K (A)', L[2279]), (f'I_tunnel_hole_{T}K (A)', L[2281]),
+                     (f'I_blocking_electron_{T}K (A)', L[2280])]
         write(f'{folder}/{name}_{dev}.txt', cols)
 
 # 04 trapped electrons in the nitride nt(y): 0 V state used by the reads, then the pulse end (gate at +16 / -12 V)
@@ -113,9 +116,12 @@ for dev in DEVS:
                 y_ref = c['y']
                 bands.append(('y (nm)', y_ref)); field.append(('y (nm)', y_ref))
             assert np.allclose(c['y'], y_ref)
-            si = c['reg'] == 6                                     # quasi-Fermi levels only in Si (no carriers in the stack:
-            efn = np.where(si, c[111], np.nan)                       # ATLAS values there are arbitrary, e.g. Efp +20 eV)
-            efp = np.where(si, c[112], np.nan)
+            # quasi-Fermi levels only in Si and only where that carrier density >= CLIM.DD (4.5e13 cm-3, ATLAS default; below it
+            # ATLAS does not enforce convergence): stack values are arbitrary (e.g. Efp +20 eV in the nitride) and the 77 K Erase
+            # minority-electron Efn in accumulated Si is 0.6-1.1 eV with n 1e-16..1e-2 cm-3 (numerical; physically Efn = Efp = 0)
+            si = c['reg'] == 6
+            efn = np.where(si & (c[106] >= CLIM), c[111], np.nan)
+            efp = np.where(si & (c[107] >= CLIM), c[112], np.nan)
             bands += [(f'Ec_{T}K (eV)', c[114]), (f'Ev_{T}K (eV)', c[113]), (f'Efn_{T}K (eV)', efn), (f'Efp_{T}K (eV)', efp)]
             field += [(f'E_magnitude_{T}K (MV/cm)', c[103] / 1e6), (f'Ey_{T}K (MV/cm)', c[121] / 1e6)]
         write(f'05_Band_diagram/Band_{dev}_{lab}.txt', bands)

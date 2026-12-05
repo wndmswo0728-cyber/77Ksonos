@@ -1,4 +1,4 @@
-Vg_initial(V)	|Id|_initial(A)	Vg_PGM(V)	|Id|_PGM(A)	Vg_ERS(V)	|Id|_ERS(A)
+Vg_initial (V)	Id_initial (A)	Vg_after_PGM (V)	Id_after_PGM (A)	Vg_after_ERS (V)	Id_after_ERS (A)
 -1.000000e+00	5.959951e-17	2.000000e+00	5.943373e-17	-2.000000e+00	5.945763e-17
 -9.000000e-01	5.968475e-17	2.100000e+00	5.943394e-17	-1.900000e+00	5.946053e-17
 -8.000000e-01	5.980450e-17	2.200000e+00	5.943415e-17	-1.800000e+00	5.946400e-17

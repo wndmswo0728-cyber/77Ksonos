@@ -40,8 +40,9 @@ def log(p):
 
 
 def write(name, cols):
-    """cols: list of (header, 1-D array); shorter columns padded with empty cells."""
+    """name: '<folder>/<file>'; cols: list of (header, 1-D array); shorter columns padded with empty cells."""
     n = max(len(a) for _, a in cols)
+    os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
     with open(os.path.join(OUT, name), 'w', newline='') as f:
         f.write('\t'.join(h for h, _ in cols) + '\r\n')
         for i in range(n):
@@ -61,19 +62,20 @@ def cut(dev, T, kind):
     return {'y': B[:, 1] * 1e3, 'reg': B[:, ix[513]], **{c: B[:, ix[c]] for c in (114, 113, 111, 112, 103, 121, 169)}}
 
 
-# 1. Id-Vg (2nd go atlas static reads, VD 0.1 V): gate bias = code 2, drain current = code 22
+# 01 Id-Vg (2nd go atlas static reads, VD 0.1 V): gate bias = code 2, drain current = code 22
+STATE = {'initial': 'initial', 'PGM': 'after_PGM', 'ERS': 'after_ERS'}
 for dev in DEVS:
     for T in TS:
         cols = []
         for st in ('initial', 'PGM', 'ERS'):
             L = log(one(f'{SRC}/{dev}_{T}/{dev}_{st}_nt_*.log'))
             assert np.allclose(L[4], 0.1), (dev, T, st)          # drain bias 0.1 V on every logged point
-            cols += [(f'Vg_{st}(V)', L[2]), (f'|Id|_{st}(A)', np.abs(L[22]))]
-        write(f'{dev}_IdVg_{T}K.txt', cols)
+            cols += [(f'Vg_{STATE[st]} (V)', L[2]), (f'Id_{STATE[st]} (A)', np.abs(L[22]))]
+        write(f'01_IdVg/IdVg_{dev}_{T}K.txt', cols)
 
-# 2./3. Program and Erase transients: time, gate bias, nitride net charge, |currents| (SONOS.CURR, A, width 1 um)
+# 02/03 Program and Erase vs time: time, gate bias, nitride charge, |currents| (SONOS.CURR, A, width 1 um)
 for dev in DEVS:
-    for pulse in ('PGM', 'ERS'):
+    for pulse, folder, name in (('PGM', '02_Program_vs_time', 'Program'), ('ERS', '03_Erase_vs_time', 'Erase')):
         cols = []
         for T in TS:
             L = log(one(f'{SRC}/{dev}_{T}/TRNS_{pulse}_nt_*.log'))
@@ -82,47 +84,44 @@ for dev in DEVS:
                 t0 = log(one(f'{SRC}/{dev}_{T}/TRNS_PGM_nt_*.log'))[61][-1]
                 assert abs(t[0] - t0) < 1e-6 * t0
                 t = t - t0
-            d = 'in' if pulse == 'PGM' else 'out'
-            cols += [(f't_{T}K(s)', t), (f'Vg_{T}K(V)', L[2]), (f'Q_nitride_{T}K(C)', L[3000]),
-                     (f'|I_tunnel_e|_{T}K_e_{d}(A)', np.abs(L[2279])), (f'|I_tunnel_h|_{T}K(A)', np.abs(L[2281])),
-                     (f'|I_blocking_e|_{T}K(A)', np.abs(L[2280]))]
-        write(f'{dev}_{pulse}_transient.txt', cols)
+            cols += [(f'time_{T}K (s)', t), (f'Vg_{T}K (V)', L[2]), (f'charge_{T}K (C)', L[3000]),
+                     (f'I_tunnel_electron_{T}K (A)', np.abs(L[2279])), (f'I_tunnel_hole_{T}K (A)', np.abs(L[2281])),
+                     (f'I_blocking_electron_{T}K (A)', np.abs(L[2280]))]
+        write(f'{folder}/{name}_{dev}.txt', cols)
 
-# 4. trapped electrons in the nitride nt(y): pulse end (gate at +16 / -12 V) and the 0 V state used by the reads
+# 04 trapped electrons in the nitride nt(y): 0 V state used by the reads, then the pulse end (gate at +16 / -12 V)
 for dev in DEVS:
     cols, y_ref = [], None
-    for kind in ('PGM_pulse', 'PGM', 'ERS_pulse', 'ERS'):
+    for kind, lab in (('PGM', 'after_PGM'), ('ERS', 'after_ERS'), ('PGM_pulse', 'PGM_pulse_end'), ('ERS_pulse', 'ERS_pulse_end')):
         for T in TS:
             c = cut(dev, T, kind)
             m = c['reg'] == 4
             if y_ref is None:
                 y_ref = c['y'][m]
-                cols.append(('y(nm)', y_ref))
+                cols.append(('y (nm)', y_ref))
             assert np.allclose(c['y'][m], y_ref)
-            cols.append((f'nt_{kind}_{T}K(cm-3)', c[169][m]))
-    write(f'{dev}_nt_y.txt', cols)
+            cols.append((f'nt_{lab}_{T}K (cm-3)', c[169][m]))
+    write(f'04_Trapped_electrons/TrappedElectrons_{dev}.txt', cols)
 
-# 5./6. band diagram and electric field at the pulse end (team decks saved PGM/ERS here), 300 and 77 K in one file
+# 05/06 band diagram and electric field at the pulse end (team decks saved PGM/ERS here), 300 and 77 K in one file
 for dev in DEVS:
-    for kind in ('PGM_pulse', 'ERS_pulse'):
+    for kind, lab in (('PGM_pulse', 'during_Program'), ('ERS_pulse', 'during_Erase')):
         bands, field, y_ref = [], [], None
         for T in TS:
             c = cut(dev, T, kind)
             if y_ref is None:
                 y_ref = c['y']
-                bands.append(('y(nm)', y_ref)); field.append(('y(nm)', y_ref))
+                bands.append(('y (nm)', y_ref)); field.append(('y (nm)', y_ref))
             assert np.allclose(c['y'], y_ref)
             si = c['reg'] == 6                                     # quasi-Fermi levels only in Si (no carriers in the stack:
             efn = np.where(si, c[111], np.nan)                       # ATLAS values there are arbitrary, e.g. Efp +20 eV)
             efp = np.where(si, c[112], np.nan)
-            bands += [(f'Ec_{T}K(eV)', c[114]), (f'Ev_{T}K(eV)', c[113]), (f'Efn_{T}K(eV)', efn), (f'Efp_{T}K(eV)', efp)]
-            field += [(f'|E|_{T}K(MV/cm)', c[103] / 1e6), (f'Ey_{T}K(MV/cm)', c[121] / 1e6)]
-        tag = kind.replace('_pulse', 'pulse')
-        write(f'{dev}_band_{tag}.txt', bands)
-        write(f'{dev}_field_{tag}.txt', field)
+            bands += [(f'Ec_{T}K (eV)', c[114]), (f'Ev_{T}K (eV)', c[113]), (f'Efn_{T}K (eV)', efn), (f'Efp_{T}K (eV)', efp)]
+            field += [(f'E_magnitude_{T}K (MV/cm)', c[103] / 1e6), (f'Ey_{T}K (MV/cm)', c[121] / 1e6)]
+        write(f'05_Band_diagram/Band_{dev}_{lab}.txt', bands)
+        write(f'06_Electric_field/Field_{dev}_{lab}.txt', field)
 
-
-# 7. VT / MW summary (VT at |Id| = 1e-9 A, log interpolation; same rule as run2.py)
+# 07 VT / MW table (VT at |Id| = 1e-9 A, log interpolation; same rule as run2.py)
 def vt(vg, i, c=1e-9):
     k = np.where((i[:-1] < c) & (i[1:] >= c))[0]
     if not len(k):
@@ -139,10 +138,11 @@ for dev in DEVS:
             L = log(one(f'{SRC}/{dev}_{T}/{dev}_{st}_nt_*.log'))
             v[st] = vt(L[2], np.abs(L[22]))
         rows.append((dev, T, v['initial'], v['PGM'], v['ERS'], v['PGM'] - v['ERS']))
-with open(os.path.join(OUT, 'MW_summary.txt'), 'w', newline='') as f:
+os.makedirs(os.path.join(OUT, '07_VT_MW_table'), exist_ok=True)
+with open(os.path.join(OUT, '07_VT_MW_table', 'VT_MW_table.txt'), 'w', newline='') as f:
     f.write('device\tT(K)\tVT_initial(V)\tVT_PGM(V)\tVT_ERS(V)\tMW(V)\r\n')
     for r in rows:
         f.write(f'{r[0]}\t{r[1]}\t{r[2]:.4f}\t{r[3]:.4f}\t{r[4]:.4f}\t{r[5]:.4f}\r\n')
-print('wrote MW_summary.txt')
+print('wrote 07_VT_MW_table/VT_MW_table.txt')
 for r in rows:
     print('  ', r[0], r[1], ' '.join(f'{x:.4f}' for x in r[2:]))

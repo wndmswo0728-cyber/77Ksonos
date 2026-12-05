@@ -1,4 +1,4 @@
-t_300K(s)	Vg_300K(V)	Q_nitride_300K(C)	|I_tunnel_e|_300K_e_in(A)	|I_tunnel_h|_300K(A)	|I_blocking_e|_300K(A)	t_77K(s)	Vg_77K(V)	Q_nitride_77K(C)	|I_tunnel_e|_77K_e_in(A)	|I_tunnel_h|_77K(A)	|I_blocking_e|_77K(A)
+time_300K (s)	Vg_300K (V)	charge_300K (C)	I_tunnel_electron_300K (A)	I_tunnel_hole_300K (A)	I_blocking_electron_300K (A)	time_77K (s)	Vg_77K (V)	charge_77K (C)	I_tunnel_electron_77K (A)	I_tunnel_hole_77K (A)	I_blocking_electron_77K (A)
 1.000000e-12	1.600000e-02	-3.753565e-34	3.932264e-22	1.520454e-52	1.649650e-58	1.000000e-12	1.600000e-02	-5.227503e-52	6.326896e-40	8.145604e-77	1.333378e-88
 3.000000e-12	4.800000e-02	-1.363341e-33	5.414961e-22	4.666822e-53	1.200689e-58	3.000000e-12	4.800000e-02	-3.955517e-51	2.468905e-39	7.679553e-79	1.070545e-90
 7.000000e-12	1.120000e-01	-4.791624e-33	1.025503e-21	6.956177e-54	6.406560e-59	7.000000e-12	1.120000e-01	-8.237842e-50	3.756721e-38	1.529801e-80	1.763606e-92
